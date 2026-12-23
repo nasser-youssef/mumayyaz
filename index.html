@@ -729,8 +729,10 @@
   if (form) {
     var status = document.getElementById('form-status');
     var startedAt = Date.now();
+    var busy = false;
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (busy) return;
       var name = form.elements.name.value.trim().slice(0, 60);
       var service = form.elements.service.value;
       var when = form.elements.when.value.trim().slice(0, 40);
@@ -757,9 +759,14 @@
         (name ? (brief ? contactField : form.elements.brief) : form.elements.name).focus();
         return;
       }
-      if (honey || Date.now() - startedAt < 2500) {
+      if (honey) {
         status.className = 'form-note err';
         status.textContent = 'الرسالة مااتبعتتش. جرّب تاني.';
+        return;
+      }
+      if (Date.now() - startedAt < 2500) {
+        status.className = 'form-note err';
+        status.textContent = 'استنى ثانية وحاول تبعت تاني.';
         return;
       }
 
@@ -771,6 +778,7 @@
       }
 
       var button = form.querySelector('button[type=submit]');
+      busy = true;
       button.disabled = true;
       status.className = 'form-note';
       status.textContent = 'بيتبعت…';
@@ -801,6 +809,7 @@
         status.className = 'form-note err';
         status.textContent = 'الإرسال مافيش. جرّب تاني، أو ابعت على واتساب من الزورار اللي فوق.';
       }).then(function () {
+        busy = false;
         button.disabled = false;
       });
     });
