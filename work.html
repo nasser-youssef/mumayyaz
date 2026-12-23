@@ -95,6 +95,12 @@
   .hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end;
     min-height: calc(100svh - 215px); padding: 16px 0 30px; }
   @media (min-width: 768px) { .hero { justify-content: center; min-height: calc(100svh - 235px); padding: 8px 0 40px; } }
+  @media (max-width: 767px) {
+    .hero { min-height: auto; justify-content: flex-start; padding: 18px 0 14px; }
+    .hero .intro { margin-bottom: 14px; font-size: 12.5px; }
+    .hero h1 { margin-bottom: 14px; }
+    .stamp { margin-top: 16px; }
+  }
   .hero .intro {
     margin: 0 0 26px; font-size: clamp(13px, 3vw, 18px); line-height: 1.4;
     color: rgba(253,196,3,.9); filter: blur(2.2px); pointer-events: none; user-select: none;
@@ -180,6 +186,15 @@
     padding: 4px 10px; border-radius: 999px; opacity: 0; transform: translateY(-6px);
     transition: opacity .3s ease, transform .3s ease;
   }
+
+  .card .real-badge {
+    position: absolute; inset-inline-start: 8px; inset-block-start: 8px;
+    z-index: 3; font: 600 10.5px/1 var(--font, system-ui, sans-serif);
+    letter-spacing: .04em; padding: 5px 8px; border-radius: 999px;
+    background: #FDC403; color: #121328; border: 1px solid rgba(18,19,40,.22);
+    box-shadow: 0 2px 6px rgba(18,19,40,.18); pointer-events: none;
+  }
+  @media (max-width: 700px) { .card .real-badge { font-size: 9.5px; padding: 4px 7px; } }
   @media (hover: hover) and (pointer: fine) {
     .card:hover, .card:focus-visible {
       transform: translateY(-10px) translateZ(70px) scale(1.015);
@@ -401,6 +416,13 @@
     peek.textContent = 'اعرضه';
     thumb.appendChild(peek);
 
+    if (item.real) {
+      var badge = document.createElement('span');
+      badge.className = 'real-badge';
+      badge.textContent = 'من شغله';
+      thumb.appendChild(badge);
+    }
+
     var meta = document.createElement('div');
     meta.className = 'meta';
     var t = document.createElement('p');
@@ -408,9 +430,7 @@
     t.textContent = item.title || cat.ar;
     var c = document.createElement('p');
     c.className = 'c';
-    var styleLabel = '';
-    (data.styles || []).forEach(function (style) { if (style.id === item.style) styleLabel = style.ar; });
-    c.textContent = cat.ar + (styleLabel ? ' · ' + styleLabel : '') + (item.note ? ' · ' + item.note : '');
+    c.textContent = cat.ar + (item.real ? ' · من شغله' : ' · نموذج') + (item.note ? ' · ' + item.note : '');
     meta.appendChild(t);
     meta.appendChild(c);
 
@@ -427,8 +447,11 @@
     var list = data.items.filter(function (item) {
       return (active === 'all' || item.category === active) && (activeStyle === 'all' || item.style === activeStyle);
     });
+    list = list.slice().sort(function (a, b) { return (b.real ? 1 : 0) - (a.real ? 1 : 0); });
     if (countEl) {
-      countEl.innerHTML = '<b>' + list.length + '</b> نموذج';
+      var realCount = list.filter(function (item) { return item.real; }).length;
+      countEl.innerHTML = '<b>' + list.length + '</b> ' + (realCount === list.length ? 'من شغله' : 'نموذج')
+        + (realCount && realCount < list.length ? ' · <b>' + realCount + '</b> من شغله' : '');
     }
     if (!list.length) {
       var cat = active === 'all' ? null : byId[active];
@@ -452,7 +475,7 @@
   function openViewer(item, cat) {
     viewerImg.src = 'assets/work/' + item.file;
     viewerImg.alt = (item.title || cat.ar) + ' — ' + cat.ar;
-    viewerCap.textContent = (item.title || cat.ar) + (item.note ? ' · ' + item.note : '');
+    viewerCap.textContent = (item.title || cat.ar) + (item.real ? ' · من شغله' : ' · نموذج') + (item.note ? ' · ' + item.note : '');
     var small = document.createElement('small');
     small.textContent = cat.ar + (cat.en ? ' · ' + cat.en : '');
     viewerCap.appendChild(small);
