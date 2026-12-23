@@ -20,7 +20,7 @@ Folders:
 | --- | --- |
 | `poster/` | بوسترات — medicine, engineering, space, events, awareness |
 | `presentation/` | عروض تقديمية — slides, decks, charts |
-| `brochure/` | بروشورات |
+| `brochure/` | بروشورات — flat tri-folds, `a4l` ratio, made by `design/brochure-gen/` |
 | `banner/` | بانرات |
 | `flyer/` | فلايرز |
 | `business-card/` | كروت شخصية |
@@ -44,7 +44,7 @@ items: [
 
 - `title` shows under the thumbnail and in the big view.
 - `note` is optional.
-- `ratio` is `4:5` (default), `16:9`, `1:1` or `a4`. It only reserves the space so the grid does not jump while loading.
+- `ratio` is `4:5` (default), `16:9`, `1:1`, `a4` (portrait) or `a4l` (landscape, for flat tri-fold spreads). It only reserves the space so the grid does not jump while loading.
 
 ## Generating the 800 px thumbnail
 
