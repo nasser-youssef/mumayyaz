@@ -1784,31 +1784,36 @@ body { background: #FAF2DB !important; }
 <script>
 (function(){
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sel = '.inner > *:not(script):not(style), .hero-inner > *, .card, .slot, .reason, .cat, .price-row, .sec-head, .foot-grid > *';
-  var els = Array.prototype.slice.call(document.querySelectorAll(sel));
-  els = els.filter(function(el){ return !el.hasAttribute('data-rv') && el.offsetParent !== null; });
-  els.forEach(function(el, i){
-    var kind = 'up';
-    if (el.classList.contains('card') || el.classList.contains('slot')) kind = 'scale';
-    el.setAttribute('data-rv', kind);
-    el.style.transitionDelay = ((i % 6) * 45) + 'ms';
+  var sel = '.inner > *:not(script):not(style), .card, .slot, .reason, .cat, .sec-head, .foot-grid > *, .hz-nav > *, .hz-copy > *, .hz-aside > *, .hz-obj';
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  panels.forEach(function(p){
+    Array.prototype.slice.call(p.querySelectorAll(sel)).forEach(function(el, i){
+      if (el.hasAttribute('data-rv') || el.offsetParent === null) return;
+      el.setAttribute('data-rv', (el.classList.contains('card') || el.classList.contains('slot')) ? 'scale' : 'up');
+      el.style.transitionDelay = ((i % 7) * 55) + 'ms';
+    });
   });
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function(el){ el.classList.add('rv-in'); });
-    return;
+  function reveal(panel){
+    Array.prototype.slice.call(panel.querySelectorAll('[data-rv]')).forEach(function(el){
+      el.classList.add('rv-in');
+    });
   }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); }
-    });
-  }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  els.forEach(function(el){ io.observe(el); });
-  window.addEventListener('load', function(){
-    els.forEach(function(el){
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.92) el.classList.add('rv-in');
+  var seen = {};
+  function onActive(panel){
+    if (!panel || seen[panel.id]) return;
+    seen[panel.id] = 1;
+    reveal(panel);
+  }
+  var mo = new MutationObserver(function(ms){
+    ms.forEach(function(m){
+      if (m.target.classList && m.target.classList.contains('active')) onActive(m.target);
     });
   });
+  panels.forEach(function(p){
+    mo.observe(p, { attributes: true, attributeFilter: ['class'] });
+    if (p.classList.contains('active')) onActive(p);
+  });
+  window.addEventListener('load', function(){ onActive(document.querySelector('.panel.active')); });
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./assets/brand/3d/three.module.js"}}</script>
