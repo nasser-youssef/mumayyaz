@@ -60,5 +60,15 @@ window.MUMAYYAZ_WORK = {
       title: "بروشور باقة ستريمنج", note: "بنفسجي · إطلاق منتج" },
     { category: 'brochure', real: true, style: 'corporate', file: 'brochure/brochure-12-digital-career.jpg', thumb: 'brochure/brochure-12-digital-career-800.jpg', ratio: 'a4l', w: 882, h: 624,
       title: "بروشور كورس برمجة", note: "أخضر غامق · كورس أونلاين" },
+    { category: 'poster', real: true, style: 'bold', file: 'poster/poster-01-ramen.jpg', thumb: 'poster/poster-01-ramen-600.jpg', ratio: 'a4', w: 880, h: 1248,
+      title: "بوستر رامن حار — خصم ٢٠٪", note: "مطعم · أحمر ونار" },
+    { category: 'poster', real: true, style: 'minimal', file: 'poster/poster-02-cookies.jpg', thumb: 'poster/poster-02-cookies-600.jpg', ratio: 'a4', w: 880, h: 1248,
+      title: "بوستر كوكيز منزلي — مخبز لارانا", note: "هادئ · أزرق وبيج" },
+    { category: 'poster', real: true, style: 'editorial', file: 'poster/poster-03-concert.jpg', thumb: 'poster/poster-03-concert-600.jpg', ratio: 'a4', w: 880, h: 1248,
+      title: "بوستر حفلة — جولة ٢٠٣٢", note: "تايبوجرافي كبير · أحمر" },
+    { category: 'poster', real: true, style: 'bold', file: 'poster/poster-04-movie.jpg', thumb: 'poster/poster-04-movie-600.jpg', ratio: 'a4', w: 880, h: 1248,
+      title: "بوستر فيلم — ROGUE", note: "سينمائي · أحمر وبرتقالي" },
+    { category: 'poster', real: true, style: 'corporate', file: 'poster/poster-05-cyberbullying.jpg', thumb: 'poster/poster-05-cyberbullying-600.jpg', ratio: 'a4', w: 880, h: 1248,
+      title: "إنفوجرافيك التنمّر الإلكتروني", note: "توعية · أزرق داكن" },
   ]
 };
