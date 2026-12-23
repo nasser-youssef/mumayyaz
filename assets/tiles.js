@@ -32,7 +32,7 @@
   var OUT_MS = plain ? 120 : T(300);                 /* tiles land */
   var OUT_NAV = plain ? 90 : T(330);                 /* navigate here, loaded or not */
   var IN_MS = plain ? 140 : T(380);                  /* tiles lift away */
-  var DEADLINE = plain ? 140 : 420;                  /* hard cap on waiting for a thumbnail */
+  var READY_CAP = plain ? 90 : 260;                  /* longest we wait for pictures to decode */
 
   var stats = { frames: 0, ms: 0, tiles: 0, plain: plain, skipped: 0 };
   window.__mmzTiles = stats;
@@ -41,7 +41,7 @@
   function thumbs() {
     var out = [], w = window.MUMAYYAZ_WORK;
     if (w && w.items) {
-      for (var i = 0; i < w.items.length && out.length < 60; i++) {
+      for (var i = 0; i < w.items.length && out.length < 18; i++) {
         var it = w.items[i];
         if (it && it.thumb) out.push('assets/work/' + it.thumb);
       }
@@ -51,6 +51,18 @@
     }
     return out;
   }
+
+  /* ---------- warm the pictures before they are needed ---------- */
+  function warm() {
+    var pics = thumbs();
+    for (var i = 0; i < pics.length; i++) {
+      var im = new Image();
+      im.decoding = 'async';
+      im.src = pics[i];
+    }
+  }
+  if (document.readyState === 'complete') setTimeout(warm, 350);
+  else window.addEventListener('load', function () { setTimeout(warm, 250); });
 
   /* ---------- the grid ---------- */
   function layout() {
@@ -164,18 +176,24 @@
 
     var box = build();
     document.body.appendChild(box);
-    /* if a thumbnail is slow, we still go at the deadline */
-    var t0 = performance.now();
-    (function kick() {
-      if (performance.now() - t0 > DEADLINE && !box.classList.contains('on')) {
+    /* the tiles are only worth showing with pictures in them: wait for the first
+       few to decode, but never past READY_CAP */
+    var imgs = box.querySelectorAll('img');
+    var ready = 0, need = Math.min(imgs.length, 6), t0 = performance.now();
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].complete && imgs[i].naturalWidth) ready++;
+      else imgs[i].addEventListener('load', function () { ready++; });
+    }
+    (function wait() {
+      var waited = performance.now() - t0;
+      if (ready >= need || waited >= READY_CAP) {
         box.classList.add('on');
+        watch(box, OUT_MS + 120);
+        setTimeout(function () { location.href = href; }, Math.max(60, navAt - waited));
         return;
       }
-      if (!box.classList.contains('on')) { box.classList.add('on'); }
+      requestAnimationFrame(wait);
     })();
-    requestAnimationFrame(function () { box.classList.add('on'); });
-    watch(box, OUT_MS + 120);
-    setTimeout(function () { location.href = href; }, navAt);
   }
 
   document.addEventListener('click', function (e) {
