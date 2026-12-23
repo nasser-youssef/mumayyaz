@@ -1,0 +1,52 @@
+name: Keep the Supabase project awake
+
+# Supabase Free pauses a project after a week with no activity, and a quiet week
+# is exactly what this site looks like before it has clients. One API call a day
+# is real activity, so the project never reaches the pause timer, and the form
+# never dies in front of a client.
+#
+# The key below is the public anon key that already ships in
+# assets/supabase-config.js. Row level security allows INSERT only, so it cannot
+# read, list or change any request. Nothing secret lives in this file.
+#
+# If the project is ever paused or the API stops answering, this run fails and
+# GitHub emails the repository owner, so the failure is not silent either.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'   # every day, 06:17 UTC (08:17 Cairo)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the project API
+        env:
+          SUPABASE_URL: https://rgakboerwjsqhogdkevo.supabase.co
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJnYWtib2Vyd2pzcWhvZ2RrZXZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMDY4NzksImV4cCI6MjExMzU4Mjg3OX0.gLYHrlFfy5mfXQBNN6CBmHBJqSY829cYSG7gG2y2l74
+        run: |
+          set -euo pipefail
+          fail=0
+          # two independent services, so a single flaky endpoint does not fail the run
+          for path in "auth/v1/health" "storage/v1/version"; do
+            code=$(curl -sS -o /tmp/out.json -w '%{http_code}' \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              "$SUPABASE_URL/$path")
+            echo "$path -> HTTP $code"
+            [ "$code" = "200" ] || fail=1
+          done
+          # and the REST gateway itself, which is the one the form posts to
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X OPTIONS \
+            -H "apikey: $SUPABASE_ANON_KEY" "$SUPABASE_URL/rest/v1/requests")
+          echo "rest/v1/requests (OPTIONS) -> HTTP $code"
+          [ "$code" = "200" ] || fail=1
+          if [ "$fail" != "0" ]; then
+            echo "::error::Supabase did not answer normally - the project may be paused or down"
+            exit 1
+          fi
+          echo "Project is awake."
