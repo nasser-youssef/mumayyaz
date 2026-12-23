@@ -78,6 +78,15 @@
     font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
     border-bottom: 1px solid rgba(19,19,19,.16); }
   .bar-nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 760px) {
+    /* one row that fits whole on a phone: services and contact are covered by the
+       home page and the start-a-project button, so they step out here */
+    .bar .row { flex-wrap: nowrap; gap: 8px; align-items: center; }
+    .bar-nav { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .bar-nav::-webkit-scrollbar { display: none; }
+    .bar-nav a[href$="#contact"], .bar-nav a[href$="#services"] { display: none; }
+    .back { font-size: 9.5px; padding: 7px 11px; letter-spacing: .08em; white-space: nowrap; flex: none; }
+  }
   .tool { background: var(--card); border: 1px solid rgba(19,19,19,.12); border-radius: 20px; padding: 20px;
     box-shadow: 0 18px 40px -34px rgba(19,19,19,.55); }
   .tool h2 { font-size: 19px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
