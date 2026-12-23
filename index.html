@@ -599,37 +599,35 @@
 </style>
 
 <style id="cream-theme">
-/* CREAM VARIANT - behind a flag. Turn on with ?theme=cream, or by adding
-   class="theme-cream" to <html>. One line either way; dark stays the default
-   until ناصر picks. Same composition, same objects, same motion. */
-html.theme-cream .hero {
+/* CREAM HERO - now the default. The reference is a light page with dark objects
+   and cropped type, so the hero is cream. */
+.hero {
   background: radial-gradient(120% 92% at 76% 4%, #FFF9EA 0%, #FAF2DB 46%, #F3E7C8 100%) !important;
 }
-html.theme-cream .hero-veil { opacity: 0 !important; }
-html.theme-cream .hero-inner h1,
-html.theme-cream .hero-inner .lede,
-html.theme-cream .hero-inner .kicker { text-shadow: none !important; }
-html.theme-cream .hero h1 { color: #12100E; }
-html.theme-cream .hero h1 em { color: #B3111C; }
-html.theme-cream .hero .kicker { color: #B3111C !important; }
-html.theme-cream .hero .lede { color: #3A3226; }
-html.theme-cream .hero .scroll-hint { color: rgba(18,16,14,.55); }
-html.theme-cream .hero .orn-c,
-html.theme-cream .hero .orn-mark { color: #B3111C; opacity: .16 !important; }
-html.theme-cream .hero-inner .o-band { color: #B3111C; opacity: .55; }
-html.theme-cream .hero .cta .btn,
-html.theme-cream .hero .cta a[class*="btn"] { box-shadow: 0 18px 40px rgba(40,20,10,.18); }
-html.theme-cream .hero-obj,
-html.theme-cream .hero-seq { filter: drop-shadow(0 34px 60px rgba(60,30,10,.22)); }
-html.theme-cream .hero .cta .btn:not([class*="ghost"]):not([class*="outline"]) { background:#12100E !important; color:#FAF2DB !important; border-color:#12100E !important; }
-html.theme-cream .hero .cta .btn { box-shadow: 0 14px 34px rgba(40,20,10,.18) !important; }
-html.theme-cream .hero .cta .btn + .btn,
-html.theme-cream .hero .cta .btn.ghost,
-html.theme-cream .hero .cta .btn.outline { background:transparent !important; color:#12100E !important; border:1px solid rgba(18,16,14,.45) !important; }
+.hero-veil { opacity: 0 !important; }
+.hero-inner h1,
+.hero-inner .lede,
+.hero-inner .kicker { text-shadow: none !important; }
+.hero h1 { color: #12100E; }
+.hero h1 em { color: #B3111C; }
+.hero .kicker { color: #B3111C !important; }
+.hero .lede { color: #3A3226; }
+.hero .scroll-hint { color: rgba(18,16,14,.55); }
+.hero .orn-c,
+.hero .orn-mark { color: #B3111C; opacity: .16 !important; }
+.hero-inner .o-band { color: #B3111C; opacity: .55; }
+.hero .cta .btn,
+.hero .cta a[class*="btn"] { box-shadow: 0 18px 40px rgba(40,20,10,.18); }
+.hero-obj,
+.hero-seq { filter: drop-shadow(0 34px 60px rgba(60,30,10,.22)); }
+.hero .cta .btn:not([class*="ghost"]):not([class*="outline"]) { background:#12100E !important; color:#FAF2DB !important; border-color:#12100E !important; }
+.hero .cta .btn { box-shadow: 0 14px 34px rgba(40,20,10,.18) !important; }
+.hero .cta .btn + .btn,
+.hero .cta .btn.ghost,
+.hero .cta .btn.outline { background:transparent !important; color:#12100E !important; border:1px solid rgba(18,16,14,.45) !important; }
 </style>
-<script>
-(function(){ try { if (location.search.indexOf('theme=cream') > -1) document.documentElement.classList.add('theme-cream'); } catch(e){} })();
 </script>
+
 </head>
 <body>
 <svg id="orn-sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="o-star8" viewBox="0 0 120 120">
