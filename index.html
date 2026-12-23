@@ -580,6 +580,22 @@
   .hero-seq.on { opacity: 1; }
   .hero-seq.on + .hero-obj, .hero-obj.off { opacity: 0; }
   @media (prefers-reduced-motion: reduce) { .hero-seq { display: none; } }
+  /* depth: two objects at different distances, and the type between them.
+     Pointer and scroll move each layer by a different amount, so the eye reads depth. */
+  .hero-obj-b { left: -12%; right: auto; top: auto; bottom: 2%; width: min(19vw, 210px);
+    opacity: .9; z-index: 1; filter: drop-shadow(0 26px 40px rgba(0,0,0,.55)); }
+  .hero-seq { z-index: 2; }
+  @media (max-width: 760px) { .hero-obj-b { display: none; } }
+  .par { transition: transform .18s ease-out; will-change: transform; }
+  @media (prefers-reduced-motion: reduce) { .par { transition: none; transform: none !important; } }
+  /* the headline reads as three balanced lines on a phone, never five with orphans */
+  @media (max-width: 760px) {
+    .hero h1 { font-size: clamp(26px, 7.2vw, 33px) !important; line-height: 1.22;
+      max-width: 20ch; margin-inline: auto; text-wrap: balance; }
+  }
+  @media (max-width: 400px) {
+    .hero h1 { font-size: 27px !important; max-width: 19ch; }
+  }
 </style>
 </head>
 <body>
@@ -697,6 +713,7 @@
   <div class="hero-veil" aria-hidden="true"></div>
   <img class="hero-obj" src="assets/brand/3d/chain.webp" alt="" aria-hidden="true" width="1000" height="1000" />
   <canvas class="hero-obj hero-seq" id="chainSeq" width="440" height="440" aria-hidden="true"></canvas>
+  <img class="hero-obj hero-obj-b" src="assets/brand/3d/star.webp" alt="" aria-hidden="true" width="1000" height="1000" />
   <svg class="o orn-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-star8"/></svg>
 <svg class="o orn-c tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c br" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg>
   <div class="wrap hero-inner">
@@ -1428,6 +1445,41 @@
   function boot() { for (var k = 0; k < 6; k++) load(k); }
   if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 2500 }); else setTimeout(boot, 1200);
   window.addEventListener('load', function () { setTimeout(boot, 600); });
+})();
+</script>
+
+<script>
+/* parallax: pointer (desktop) and scroll move the two objects by different amounts,
+   the type by a third, so the hero reads as a space rather than a flat card.
+   Reduced motion turns it off completely. */
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
+  var chain = document.querySelector('.hero-seq');
+  var star = document.querySelector('.hero-obj-b');
+  var inner = document.querySelector('.hero-inner');
+  if (!chain || !inner) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, running = false;
+  function apply() {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    chain.style.transform = 'translate3d(' + (cx * 22).toFixed(2) + 'px,' + (cy * 16).toFixed(2) + 'px,0) rotate(' + (cx * 1.2).toFixed(2) + 'deg)';
+    if (star) star.style.transform = 'translate3d(' + (cx * -14).toFixed(2) + 'px,' + (cy * -10).toFixed(2) + 'px,0)';
+    inner.style.transform = 'translate3d(' + (cx * 6).toFixed(2) + 'px,' + (cy * 4).toFixed(2) + 'px,0)';
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) { raf = requestAnimationFrame(apply); }
+    else { running = false; }
+  }
+  function kick() { if (!running) { running = true; raf = requestAnimationFrame(apply); } }
+  window.addEventListener('pointermove', function (e) {
+    tx = (e.clientX / window.innerWidth) * 2 - 1;
+    ty = (e.clientY / window.innerHeight) * 2 - 1;
+    kick();
+  }, { passive: true });
+  window.addEventListener('deviceorientation', function (e) {
+    if (e.gamma == null) return;
+    tx = Math.max(-1, Math.min(1, e.gamma / 35));
+    ty = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 45));
+    kick();
+  }, { passive: true });
 })();
 </script>
 </body>
