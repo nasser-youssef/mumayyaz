@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>طلبات مُمَيّز | لوحة خاصة</title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#121328" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src https://rgakboerwjsqhogdkevo.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" />
+<meta name="referrer" content="no-referrer" />
+<link rel="icon" href="assets/brand/logo-small.png" />
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<link rel="stylesheet" href="assets/fonts/plex.css" />
+<style>
+  :root { --bg:#121328; --line:#2B2D4F; --ink:#FAF2DB; --muted:#C9BFA1; --dim:#8E8467; --yellow:#FDC403; --red:#B3111C;
+    --sans:"Plex Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif; --mono: ui-monospace, Menlo, monospace; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height:1.7; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 20px 18px 60px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 22px; }
+  header img { height: 30px; width:auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { color: var(--dim); font-size: 13.5px; margin: 0 0 18px; }
+  .card { background: linear-gradient(165deg,#1C1E3D,#16172F); border:1px solid var(--line); border-radius:18px; padding:20px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 5px; }
+  input, select { width:100%; padding:11px 13px; border-radius:11px; border:1px solid var(--line); background:#101226; color:var(--ink); font-family:var(--sans); font-size:15px; }
+  button { margin-top:14px; padding:12px 18px; border:0; border-radius:12px; background:var(--yellow); color:#121328; font-weight:700; font-family:var(--sans); font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.55; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .msg { margin-top:12px; font-size:13.5px; color:var(--muted); min-height:1.3em; }
+  .msg.err { color:#FF8A7A; }
+  .req { border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; background:#191B36; }
+  .req h3 { margin:0 0 2px; font-size:16px; }
+  .req .meta { font-size:12.5px; color:var(--dim); font-family:var(--mono); direction:ltr; text-align:right; }
+  .req p { margin:8px 0 0; white-space:pre-wrap; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .row select { width:auto; min-width:150px; }
+  .row button { margin-top:0; padding:8px 14px; font-size:13.5px; }
+  .tag { font-size:12px; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .tag.new { border-color: rgba(253,196,3,.5); color: var(--yellow); }
+  .tag.won { border-color: rgba(120,220,140,.5); color:#9BE3A8; }
+  a { color: var(--yellow); }
+  .hidden { display:none !important; }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/brand/logo.png" alt="مُمَيّز" />
+    <a href="./index.html" style="font-size:13.5px; color:var(--muted)">الموقع</a>
+  </header>
+
+  <section id="login" class="card">
+    <h1>طلبات العملاء</h1>
+    <p class="sub">لوحة خاصة. الدخول بإيميلك وكلمة السر.</p>
+    <label for="email">الإيميل</label>
+    <input id="email" type="email" autocomplete="username" dir="ltr" />
+    <label for="password">كلمة السر</label>
+    <input id="password" type="password" autocomplete="current-password" dir="ltr" />
+    <button id="signin" type="button">دخول</button>
+    <p class="msg" id="login-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="bar">
+      <div>
+        <h1>الطلبات</h1>
+        <p class="sub" id="count"></p>
+      </div>
+      <div>
+        <button class="ghost" id="refresh" type="button">تحديث</button>
+        <button class="ghost" id="signout" type="button">خروج</button>
+      </div>
+    </div>
+    <div id="list"></div>
+    <p class="msg" id="panel-msg" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<script src="assets/supabase-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var db = window.MUMAYYAZ_DB;
+  var token = null;
+  var STATUS = { new: 'جديد', contacted: 'اتواصلنا', quoted: 'عرض سعر', won: 'تم', lost: 'مقفول' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function api(path, options) {
+    options = options || {};
+    options.headers = Object.assign({
+      'apikey': db.anonKey,
+      'Authorization': 'Bearer ' + (token || db.anonKey),
+      'Content-Type': 'application/json'
+    }, options.headers || {});
+    return fetch(db.url + path, options).then(function (response) {
+      if (!response.ok) {
+        return response.text().then(function (text) {
+          throw new Error('HTTP ' + response.status + ' ' + text.slice(0, 120));
+        });
+      }
+      return response.status === 204 ? null : response.json();
+    });
+  }
+
+  function signIn() {
+    var email = $('email').value.trim();
+    var password = $('password').value;
+    if (!email || !password) { $('login-msg').className = 'msg err'; $('login-msg').textContent = 'اكتب الإيميل وكلمة السر.'; return; }
+    $('signin').disabled = true;
+    $('login-msg').className = 'msg';
+    $('login-msg').textContent = 'بيدخل…';
+    api('/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (data) {
+      token = data.access_token;
+      sessionStorage.setItem('mm_token', token);
+      sessionStorage.setItem('mm_refresh', data.refresh_token || '');
+      $('login-msg').textContent = '';
+      showPanel();
+    }).catch(function (error) {
+      $('login-msg').className = 'msg err';
+      $('login-msg').textContent = 'الدخول مافيش. اتأكد من الإيميل وكلمة السر.';
+      console.warn(error.message);
+    }).then(function () { $('signin').disabled = false; });
+  }
+
+  function signOut() {
+    token = null;
+    sessionStorage.removeItem('mm_token');
+    sessionStorage.removeItem('mm_refresh');
+    $('panel').classList.add('hidden');
+    $('login').classList.remove('hidden');
+    $('password').value = '';
+  }
+
+  function showPanel() {
+    $('login').classList.add('hidden');
+    $('panel').classList.remove('hidden');
+    load();
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function load() {
+    $('panel-msg').className = 'msg';
+    $('panel-msg').textContent = 'بيحمّل…';
+    api('/rest/v1/requests?select=*&order=created_at.desc&limit=200').then(function (rows) {
+      var list = $('list');
+      list.innerHTML = '';
+      $('count').textContent = rows.length ? (rows.length + ' طلب') : 'مفيش طلبات لسه.';
+      $('panel-msg').textContent = '';
+      rows.forEach(function (row) {
+        var card = el('article', 'req');
+        card.appendChild(el('h3', '', row.name));
+        var meta = el('div', 'meta', new Date(row.created_at).toLocaleString('ar-EG'));
+        card.appendChild(meta);
+        var line = el('div', 'meta', (row.contact || '') + ' · ' + (row.service || ''));
+        card.appendChild(line);
+        card.appendChild(el('p', '', row.message || ''));
+        var actions = el('div', 'row');
+        var tag = el('span', 'tag ' + row.status, STATUS[row.status] || row.status);
+        actions.appendChild(tag);
+        var select = el('select');
+        Object.keys(STATUS).forEach(function (key) {
+          var option = el('option', '', STATUS[key]);
+          option.value = key;
+          if (key === row.status) option.selected = true;
+          select.appendChild(option);
+        });
+        var save = el('button', '', 'حفظ');
+        save.type = 'button';
+        save.addEventListener('click', function () {
+          save.disabled = true;
+          api('/rest/v1/requests?id=eq.' + row.id, {
+            method: 'PATCH',
+            headers: { 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ status: select.value })
+          }).then(function () {
+            tag.className = 'tag ' + select.value;
+            tag.textContent = STATUS[select.value];
+            $('panel-msg').textContent = 'اتحدّث.';
+          }).catch(function (error) {
+            $('panel-msg').className = 'msg err';
+            $('panel-msg').textContent = 'التحديث مافيش.';
+            console.warn(error.message);
+          }).then(function () { save.disabled = false; });
+        });
+        actions.appendChild(select);
+        actions.appendChild(save);
+        card.appendChild(actions);
+        list.appendChild(card);
+      });
+    }).catch(function (error) {
+      $('panel-msg').className = 'msg err';
+      $('panel-msg').textContent = 'مش قادر أجيب الطلبات. جرّب تحديث أو خروج ودخول تاني.';
+      console.warn(error.message);
+    });
+  }
+
+  $('signin').addEventListener('click', signIn);
+  $('password').addEventListener('keydown', function (e) { if (e.key === 'Enter') signIn(); });
+  $('refresh').addEventListener('click', load);
+  $('signout').addEventListener('click', signOut);
+
+  var saved = sessionStorage.getItem('mm_token');
+  if (saved) { token = saved; showPanel(); }
+})();
+</script>
+</body>
+</html>

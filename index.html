@@ -6,7 +6,7 @@
 <title>مُمَيّز | مكان واحد لكل شغل التصميم والملفات اللي محتاجه</title>
 <meta name="description" content="مُمَيّز: فيديوهات، تصميم، عروض وجداول، أبحاث وتقارير، شغل تعليمي، وصفحات ومواقع. تصميم خاص بيك لوحدك ومش بيتكرر." />
 <meta name="theme-color" content="#121328" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src https://rgakboerwjsqhogdkevo.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta property="og:title" content="مُمَيّز | مكان واحد لكل شغل التصميم والملفات اللي محتاجه" />
 <meta property="og:description" content="فيديوهات، تصميم، عروض وجداول، أبحاث وتقارير، شغل تعليمي، وصفحات ومواقع. تصميم خاص بيك لوحدك ومش بيتكرر." />
@@ -258,6 +258,7 @@
   }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
   .form-note { margin: 0; font-size: 13px; color: var(--dim); max-width: 52ch; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-note.ok { color: #FAF2DB; }
   .form-note.err { color: var(--pink); }
 
@@ -543,6 +544,7 @@
 
       <form class="brief" id="brief" novalidate>
         <div class="fields">
+          <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
           <div class="field">
             <label for="f-name">اسمك</label>
             <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required />
@@ -561,6 +563,10 @@
           <div class="field">
             <label for="f-when">محتاجه امتى؟</label>
             <input id="f-when" name="when" type="text" maxlength="40" placeholder="مثلاً: خلال أسبوع" />
+          </div>
+          <div class="field">
+            <label for="f-contact">تليفون أو إيميل</label>
+            <input id="f-contact" name="contact" type="text" autocomplete="email" maxlength="120" required />
           </div>
           <div class="field full">
             <label for="f-brief">المطلوب</label>
@@ -586,6 +592,7 @@
   </div>
 </footer>
 
+<script src="assets/supabase-config.js"></script>
 <script>
 (function () {
  try {
@@ -692,27 +699,70 @@
   var form = document.getElementById('brief');
   if (form) {
     var status = document.getElementById('form-status');
+    var startedAt = Date.now();
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var name = form.elements.name.value.trim().slice(0, 60);
       var service = form.elements.service.value;
       var when = form.elements.when.value.trim().slice(0, 40);
       var brief = form.elements.brief.value.trim().slice(0, 800);
-      if (!name || !brief) {
+      var honey = form.elements.company ? form.elements.company.value : '';
+      var contactField = document.getElementById('f-contact');
+      var contact = contactField ? contactField.value.trim().slice(0, 120) : '';
+
+      if (!name || !brief || !contact) {
         status.className = 'form-note err';
-        status.textContent = 'اكتب اسمك والمطلوب الأول.';
-        (name ? form.elements.brief : form.elements.name).focus();
+        status.textContent = 'اكتب اسمك ووسيلة تواصل والمطلوب.';
+        (name ? (brief ? contactField : form.elements.brief) : form.elements.name).focus();
         return;
       }
-      var subject = 'مشروع جديد: ' + service + ' - ' + name;
-      var body = 'الاسم: ' + name + '\n' + 'الخدمة: ' + service + '\n' + 'الوقت المطلوب: ' + (when || 'غير محدد') + '\n\n' + brief;
-      var link = 'mailto:nassernaser2418514@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      window.location.href = link;
-      status.className = 'form-note ok';
-      status.textContent = 'جهزنا الرسالة وفتحنا برنامج الإيميل. لو مفتحش، ابعت على واتساب من الزرار اللي فوق.';
+      if (honey || Date.now() - startedAt < 2500) {
+        status.className = 'form-note err';
+        status.textContent = 'الرسالة مااتبعتتش. جرّب تاني.';
+        return;
+      }
+
+      var db = window.MUMAYYAZ_DB;
+      if (!db || !db.url) {
+        status.className = 'form-note err';
+        status.textContent = 'الإرسال مش متاح دلوقتي. ابعت على واتساب من الزرار اللي فوق.';
+        return;
+      }
+
+      var button = form.querySelector('button[type=submit]');
+      button.disabled = true;
+      status.className = 'form-note';
+      status.textContent = 'بيتبعت…';
+
+      fetch(db.url + '/rest/v1/requests', {
+        method: 'POST',
+        headers: {
+          'apikey': db.anonKey,
+          'Authorization': 'Bearer ' + db.anonKey,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          name: name,
+          contact: contact,
+          service: service,
+          message: brief + (when ? '\n\nالوقت المطلوب: ' + when : ''),
+          source: 'site'
+        })
+      }).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        status.className = 'form-note ok';
+        status.textContent = 'وصلت. هيرد عليك في أقرب وقت.';
+        form.reset();
+        startedAt = Date.now();
+      }).catch(function () {
+        status.className = 'form-note err';
+        status.textContent = 'الإرسال مافيش. جرّب تاني، أو ابعت على واتساب من الزورار اللي فوق.';
+      }).then(function () {
+        button.disabled = false;
+      });
     });
   }
-
   var targets = document.querySelectorAll('.reveal');
   document.documentElement.classList.add('js');
   if ('IntersectionObserver' in window && !reduced) {
