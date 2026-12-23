@@ -61,3 +61,19 @@ mogrify -path poster -resize 800x800\> -quality 82 -suffix -800 poster/*.jpg
 ```
 
 Until a category has pieces, its gallery shows a designed empty state, so the page never looks broken.
+
+
+## The variety rule
+
+No category may be one look repeated. Each category covers six styles, roughly six pieces each by the time it reaches ~35:
+
+| style id | بالعربي |
+| --- | --- |
+| `minimal` | هادئ ومينيمال |
+| `bold` | جريء وملوّن |
+| `corporate` | مؤسسي ونظيف |
+| `playful` | مرح وخفيف |
+| `editorial` | تحريري وتايبوجرافي |
+| `arabic` | عربي أولاً — layout designed in Arabic, not a translated Western one |
+
+Tag every piece with one `style` in the manifest. The gallery shows a second filter row for style, with counts, so the mix is visible at a glance and a lopsided category is obvious.

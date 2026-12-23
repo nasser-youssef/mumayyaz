@@ -17,10 +17,23 @@ window.MUMAYYAZ_WORK = {
     { id: 'documents',    ar: 'ملفات وتقارير',  en: 'Documents' }
   ],
 
-  /* items: { category, file, title, note, ratio }
+  /* every category must cover the range, not repeat one look:
+     roughly 6 per style per category once a category reaches ~35 pieces.
+     tag each piece with its style so the mix stays visible. */
+  styles: [
+    { id: 'minimal',   ar: 'هادئ ومينيمال' },
+    { id: 'bold',      ar: 'جريء وملوّن' },
+    { id: 'corporate', ar: 'مؤسسي ونظيف' },
+    { id: 'playful',   ar: 'مرح وخفيف' },
+    { id: 'editorial', ar: 'تحريري وتايبوجرافي' },
+    { id: 'arabic',    ar: 'عربي أولاً' }
+  ],
+
+  /* items: { category, style, file, title, note, ratio }
      - file: path under assets/work/, e.g. 'poster/poster-01-medicine.jpg'
      - title: what it is, in his words
      - note: optional one-liner (client type, year, technique)
+     - style: one of the ids above; spread pieces across all six
      - ratio: '4:5' (default), '16:9', '1:1' or 'a4' - keeps the grid from jumping */
   items: []
 };
