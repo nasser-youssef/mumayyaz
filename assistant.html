@@ -126,13 +126,20 @@
   .half.machine h2 { color: #6E6459; }
   .micro { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
     color: var(--muted); direction: ltr; text-align: left; margin: 16px 0 0; }
+  /* the plan card drops to the headline's baseline instead of floating at the top */
+  .first { align-items: end; }
+  .start { align-self: end; }
   @media (max-width: 760px) {
+    .first { align-items: start; }
     .bar .row { flex-wrap: nowrap; gap: 8px; }
     .bar nav { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
     .bar nav::-webkit-scrollbar { display: none; }
     .bar nav a[href$="#contact"]:not(.cta), .bar nav a[href$="#services"] { display: none; }
     .bar nav a { font-size: 9.5px; padding: 7px 11px; white-space: nowrap; flex: none; }
   }
+  /* nothing may be cut at the narrowest phones: drop one pill per step */
+  @media (max-width: 430px) { .bar nav a[href$="./work.html"] { display: none; } }
+  @media (max-width: 350px) { .bar nav a[href$="./tools.html"] { display: none; } }
 </style>
 </head>
 <body>
