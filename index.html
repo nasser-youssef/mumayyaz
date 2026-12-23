@@ -308,6 +308,17 @@
   .copy:hover { background: rgba(253,196,3,.12); }
   .copy.done { border-color: #4ADE80; color: #4ADE80; }
 
+
+  .cats { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0,1fr)); margin: 8px 0 18px; }
+  @media (min-width: 760px) { .cats { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .cat { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 14px; background: linear-gradient(160deg,#1C1E3D,#14152B); transition: transform .2s ease, border-color .2s ease; }
+  .cat:hover { transform: translateY(-3px); border-color: rgba(253,196,3,.5); }
+  .cat b { display: block; font-size: 15.5px; }
+  .cat small { display: block; color: var(--dim); font-size: 12px; margin-top: 3px; font-family: var(--mono); direction: ltr; text-align: right; }
+  .cat .cnum { display: inline-block; margin-top: 9px; font-size: 12px; color: var(--cyan); }
+  .cats-cta { margin: 0 0 8px; }
+
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-note.ok { color: #FAF2DB; }
   .form-note.err { color: var(--pink); }
@@ -507,50 +518,11 @@
     <div class="head reveal">
       <span class="num">02 / WORK</span>
       <h2>أعمالنا</h2>
-      <p>أماكن الشغل جاهزة، وبتمتلي أول ما الملفات توصل. مفيش صورة جاهزة واقفة مكان شغل حقيقي.</p>
+      <p>كل خدمة ليها قسم لوحده في المعرض، وكل قسم بياخد شغل بالعشرات. اضغط على القسم تشوف اللي فيه.</p>
     </div>
 
-    <div class="slots">
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-01.jpg" alt="Poster من تصميم مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>01</b><i>Poster</i></span>
-      </div><figcaption>Poster <span>print</span></figcaption></figure>
-
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-02.jpg" alt="Banner من تصميم مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>02</b><i>Banner</i></span>
-      </div><figcaption>Banner <span>social</span></figcaption></figure>
-
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-03.jpg" alt="Brochure من تصميم مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>03</b><i>Brochure</i></span>
-      </div><figcaption>Brochure <span>print</span></figcaption></figure>
-
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-04.jpg" alt="Business Card من تصميم مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>04</b><i>Business Card</i></span>
-      </div><figcaption>Business Card <span>print</span></figcaption></figure>
-
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-05.jpg" alt="Logo من تصميم مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>05</b><i>Logo</i></span>
-      </div><figcaption>Logo <span>mark</span></figcaption></figure>
-
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-06.jpg" alt="Invitation من تصميم مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>06</b><i>Invitation</i></span>
-      </div><figcaption>Invitation <span>print</span></figcaption></figure>
-
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-07.jpg" alt="Certificate من تصميم مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>07</b><i>Certificate</i></span>
-      </div><figcaption>Certificate <span>print</span></figcaption></figure>
-
-      <figure class="slot reveal"><div class="frame">
-        <img src="assets/work/work-08.jpg" alt="Reel أو فيديو من شغل مُمَيّز" loading="lazy" onerror="var s=this.closest('.slot');this.remove();s.classList.add('empty')" />
-        <span class="ph"><b>08</b><i>Reel</i></span>
-      </div><figcaption>Reel <span>video</span></figcaption></figure>
-    </div>
+    <div class="cats" id="cats"></div>
+    <p class="cats-cta"><a class="btn solid" href="work.html">شوف كل الأعمال</a></p>
     <p class="work-note">بنعرض شغل العملا بعد إذنهم.</p>
   </div>
 </section>
@@ -663,6 +635,7 @@
   </div>
 </footer>
 
+<script src="assets/work/manifest.js"></script>
 <script src="assets/supabase-config.js"></script>
 <script>
 (function () {
@@ -1000,6 +973,28 @@
         });
       }, { passive: true });
     }
+  })();
+
+
+  (function () {
+    var host = document.getElementById('cats');
+    var data = window.MUMAYYAZ_WORK;
+    if (!host || !data) return;
+    data.categories.forEach(function (cat) {
+      var count = data.items.filter(function (item) { return item.category === cat.id; }).length;
+      var a = document.createElement('a');
+      a.className = 'cat';
+      a.href = 'work.html?c=' + encodeURIComponent(cat.id);
+      var b = document.createElement('b');
+      b.textContent = cat.ar;
+      var en = document.createElement('small');
+      en.textContent = cat.en;
+      var num = document.createElement('span');
+      num.className = 'cnum';
+      num.textContent = count ? (count + ' شغلانة') : 'لسه بيتملي';
+      a.appendChild(b); a.appendChild(en); a.appendChild(num);
+      host.appendChild(a);
+    });
   })();
 
   var targets = document.querySelectorAll('.reveal');
