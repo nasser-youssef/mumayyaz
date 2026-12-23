@@ -665,7 +665,8 @@
 .hero-wordmark { opacity: 1 !important; font-size: clamp(110px, 22vw, 320px) !important;
                  bottom: -4.2vw !important; color: #12100E !important; }
 body { background: #FAF2DB !important; }
-@media (max-width: 760px) { .hero-wordmark { opacity: .14 !important; } }
+@media (max-width: 760px) { .hero-wordmark { opacity: 1 !important; color: #12100E !important;
+  font-size: 30vw !important; bottom: -3vw !important; } }
 
 /* dev hook: ?still=1 shows the hero fully revealed with no intro animation,
    for screenshots. It changes nothing for a visitor. */
@@ -695,6 +696,91 @@ body { background: #FAF2DB !important; }
 /* the WebGL field canvas is what painted the red over the cream hero in a real
    browser - it never ran in the headless checks. Cream hero: field off. */
 .hero #field { display: none !important; }
+</style>
+<style id="ref-pass-3">
+/* REFERENCE PASS 3 - measured against the video's own screen:
+   the frame is flat (no tilted deck showing the red body behind it), the red
+   ring is the colour mass with the black star standing in it, and the chains
+   run across the frame diagonally instead of sitting in one corner. */
+.deck { transform: none !important; }
+
+/* the reference has no faint decorative flourishes in the hero - the ring and
+   the objects are the ornament */
+.hero .orn-mark,
+.hero .orn-c,
+.hero-inner .o-band { display: none !important; }
+
+/* red ring: bigger, the mass the eye lands on */
+.hero-ring {
+  width: min(42vw, 560px) !important;
+  left: -4vw !important;
+  bottom: -14vw !important;
+  z-index: 5 !important;
+}
+
+/* the star stands inside the ring, same centre */
+.hero-obj-b {
+  display: block !important;
+  left: 4vw !important;
+  bottom: -6vw !important;
+  top: auto !important;
+  width: min(26vw, 350px) !important;
+  z-index: 6 !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transform: rotate(-8deg) !important;
+}
+
+/* chains: larger, running diagonally across the frame */
+.hero-obj:not(.hero-obj-b),
+.hero-seq {
+  width: min(62vw, 820px) !important;
+  left: -24vw !important;
+  right: auto !important;
+  top: -10vw !important;
+  height: auto !important;
+}
+@keyframes chainFloat {
+  0%, 100% { transform: rotate(-34deg) translateY(0); }
+  50%      { transform: rotate(-31deg) translateY(-14px); }
+}
+.hero-obj:not(.hero-obj-b),
+.hero-seq { animation: chainFloat 16s ease-in-out infinite !important; }
+.still .hero-obj:not(.hero-obj-b),
+.still .hero-seq { transform: rotate(-34deg) !important; animation: none !important; }
+
+/* a second chain run: the reference's chains sweep across the frame, they are
+   not one object parked in a corner */
+.hero-obj.hero-obj-c {
+  left: auto !important;
+  right: -18vw !important;
+  top: auto !important;
+  bottom: -26vw !important;
+  width: min(52vw, 700px) !important;
+  z-index: 6 !important;
+  animation: chainFloatB 19s ease-in-out infinite !important;
+  transform: rotate(28deg) !important;
+  opacity: .92 !important;
+}
+@keyframes chainFloatB {
+  0%, 100% { transform: rotate(28deg) translateY(0); }
+  50%      { transform: rotate(25deg) translateY(14px); }
+}
+.still .hero-obj.hero-obj-c { transform: rotate(28deg) !important; animation: none !important; }
+
+@media (max-width: 760px) {
+  /* phone: the chain rides the top edge, the copy sits under it, the ring and
+     star sit low right where the wordmark is cropped */
+  .hero-obj:not(.hero-obj-b),
+  .hero-seq { width: 86vw !important; left: -30vw !important; top: -22vw !important; }
+  .hero-inner { padding-top: 30vw; }
+  .hero-ring { width: 54vw !important; left: auto !important; right: -16vw !important; bottom: -6vw !important; }
+  .hero-obj-b { width: 30vw !important; left: auto !important; right: -3vw !important; bottom: 0vw !important; }
+  .hero .scroll-hint { margin-bottom: 26vw; }
+  .still .hero-obj:not(.hero-obj-b),
+  .still .hero-seq { transform: rotate(-28deg) !important; }
+  .hero-obj.hero-obj-c { display: none !important; }
+}
 </style>
 </script>
 
@@ -817,12 +903,13 @@ body { background: #FAF2DB !important; }
   <img class="hero-obj" src="assets/brand/3d/chain.webp?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
   <canvas class="hero-obj hero-seq" id="chainSeq" width="440" height="440" aria-hidden="true"></canvas>
   <img class="hero-obj hero-obj-b" src="assets/brand/3d/star.webp?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
+  <img class="hero-obj hero-obj-c" src="assets/brand/3d/chain.webp?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
   <svg class="o orn-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-star8"/></svg>
 <svg class="o orn-c tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c br" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg>
   <div class="wrap hero-inner">
     <svg class="o o-band" viewBox="0 0 240 28" aria-hidden="true"><use href="#o-band"/></svg>
     <p class="kicker">design &middot; video &middot; documents</p>
-    <h1><bdi dir="ltr">No AI.</bdi> كل <em><bdi dir="ltr">design</bdi></em> بيتعمل <bdi dir="ltr">handmade</bdi>، ومخصوص ليك انت.</h1>
+    <h1><bdi dir="ltr">No AI.</bdi> كل <em><bdi dir="ltr">design</bdi></em> بيتعمل <bdi dir="ltr">handmade،</bdi> ومخصوص ليك انت.</h1>
     <p class="lede">
       إحنا ما بنستخدمش <bdi dir="ltr">AI</bdi> خالص. كل حاجة بتتبني من الصفر، <bdi dir="ltr">custom</bdi> على مقاسك، عشان انت مميز.
     </p>
