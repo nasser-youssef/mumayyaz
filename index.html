@@ -548,7 +548,7 @@
     animation-duration: 19s; animation-direction: reverse; }
   @keyframes objFloat { 0%,100% { transform: rotate(-13deg) translateY(0) } 50% { transform: rotate(-10deg) translateY(-18px) } }
   @media (max-width: 820px) {
-    .hero-obj { width: 70vw; right: -24%; top: 3%; opacity: .55; }
+    .hero-obj { width: 52vw; right: -12%; top: 0; opacity: .88; }
     .hero-obj.b { display: none; }
     .hero h1 { font-size: clamp(34px, 10.6vw, 64px); }
   }
@@ -575,6 +575,11 @@
   .prices .deposit { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line);
     font-size: 14px; color: var(--ink); }
   .prices .deposit::before { content: "◆ "; color: var(--gold); }
+  /* the chain moves: 24 pre-rendered frames of the same object, same lighting as the render */
+  .hero-seq { opacity: 0; transition: opacity .5s ease; image-rendering: auto; }
+  .hero-seq.on { opacity: 1; }
+  .hero-seq.on + .hero-obj, .hero-obj.off { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .hero-seq { display: none; } }
 </style>
 </head>
 <body>
@@ -691,6 +696,7 @@
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-veil" aria-hidden="true"></div>
   <img class="hero-obj" src="assets/brand/3d/chain.webp" alt="" aria-hidden="true" width="1000" height="1000" />
+  <canvas class="hero-obj hero-seq" id="chainSeq" width="440" height="440" aria-hidden="true"></canvas>
   <svg class="o orn-mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-star8"/></svg>
 <svg class="o orn-c tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg><svg class="o orn-c br" viewBox="0 0 120 120" aria-hidden="true"><use href="#o-corner"/></svg>
   <div class="wrap hero-inner">
@@ -1371,6 +1377,57 @@
   }
   if (data.note) noteEl.textContent = data.note; else noteEl.remove();
   host.hidden = false;
+})();
+</script>
+
+<script>
+/* chain: 24 frames, same three.js render and lighting as the still.
+   Nothing loads until the page is idle, the first 6 frames are enough to start,
+   and it stops when the hero leaves the screen or the tab is hidden. */
+(function () {
+  var cv = document.getElementById('chainSeq');
+  var still = cv && cv.previousElementSibling;
+  if (!cv || !cv.getContext) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = cv.getContext('2d', { alpha: true });
+  var N = 24, frames = new Array(N), loaded = 0, ready = 0;
+  var i = 0, drawn = 0, playing = false, visible = true, raf = 0, last = 0, FPS = 15, step = 1000 / FPS;
+  function load(k) {
+    var im = new Image();
+    im.decoding = 'async';
+    im.onload = function () {
+      frames[k] = im; loaded++;
+      if (loaded === 6) { start(); }
+    };
+    im.src = 'assets/brand/3d/chainseq/' + (k < 10 ? '0' + k : k) + '.webp';
+  }
+  function start() {
+    if (playing) return;
+    playing = true;
+    cv.classList.add('on');
+    if (still) still.classList.add('off');
+    raf = requestAnimationFrame(tick);
+    for (var k = 0; k < N; k++) if (!frames[k]) load(k);
+  }
+  function stop() { playing = false; cancelAnimationFrame(raf); }
+  function tick(t) {
+    if (!playing) return;
+    raf = requestAnimationFrame(tick);
+    if (t - last < step) return;
+    last = t;
+    var f = frames[i % N];
+    if (f) { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(f, 0, 0, cv.width, cv.height); }
+    i = (i + 1) % N;
+    cv.dataset.frame = String(i); cv.dataset.drawn = String(++drawn);
+  }
+  function kick() { if (visible && !document.hidden && loaded >= 6) start(); else stop(); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }, { threshold: 0.01 }).observe(cv);
+  }
+  document.addEventListener('visibilitychange', kick);
+  function boot() { for (var k = 0; k < 6; k++) load(k); }
+  if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 2500 }); else setTimeout(boot, 1200);
+  window.addEventListener('load', function () { setTimeout(boot, 600); });
 })();
 </script>
 </body>
