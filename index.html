@@ -782,6 +782,53 @@ body { background: #FAF2DB !important; }
   .hero-obj.hero-obj-c { display: none !important; }
 }
 </style>
+<style id="ref-pass-4">
+/* REFERENCE PASS 4 - the frame reads as one composition: the ring, the star and
+   a chain run through the middle band instead of leaving a cream void between
+   the copy and the wordmark, the top-left chain is cropped on a link rather
+   than arbitrarily at the top edge, and the copy carries more weight. */
+@media (min-width: 761px) {
+  /* ring and star raised into the centre band */
+  .hero-ring {
+    width: min(40vw, 520px) !important;
+    left: 11vw !important;
+    bottom: 3vw !important;
+  }
+  .hero-obj-b {
+    left: 19vw !important;
+    bottom: 11vw !important;
+    width: min(24vw, 320px) !important;
+    transform: rotate(-8deg) !important;
+  }
+  /* top-left chain: links interlock, the crop lands on a link */
+  .hero-obj:not(.hero-obj-b):not(.hero-obj-c),
+  .hero-seq {
+    width: min(66vw, 880px) !important;
+    left: -20vw !important;
+    top: -8vw !important;
+  }
+  .still .hero-obj:not(.hero-obj-b):not(.hero-obj-c),
+  .still .hero-seq { transform: rotate(-30deg) !important; }
+  /* second chain: a run through the lower middle, under the copy block */
+  .hero-obj.hero-obj-c { display: none !important; }
+  /* the copy carries more weight against the objects */
+  .hero h1 { font-size: clamp(29px, 3.15vw, 48px) !important; line-height: 1.22 !important; }
+  .hero .lede { font-size: 16.5px !important; line-height: 1.7 !important; max-width: 34ch !important; }
+  .hero-inner .kicker { font-size: 12.5px !important; letter-spacing: .12em !important; }
+  .hero .cta .btn { font-size: 15px !important; padding: 14px 26px !important; }
+  .hero-inner { max-width: 50% !important; }
+}
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(29px, 8.2vw, 36px) !important; }
+  .hero .lede { font-size: 15.5px !important; }
+}
+@keyframes chainFloatMid {
+  0%, 100% { transform: rotate(22deg) translateY(0); }
+  50%      { transform: rotate(19deg) translateY(12px); }
+}
+.hero-obj.hero-obj-c { animation: chainFloatMid 19s ease-in-out infinite !important; }
+.still .hero-obj.hero-obj-c { animation: none !important; }
+</style>
 </script>
 
 </head>
