@@ -328,9 +328,19 @@
     left: 2% !important; top: 6px !important; opacity: .95; }
   .brand img, a.brand img { width: auto !important; height: clamp(34px, 4vw, 46px) !important; max-width: none; object-fit: contain; display: block; }
   @media (max-width: 760px) {
-    .scene-obj.right { width: 74vw !important; right: -26% !important; left: auto !important;
-      top: -40px !important; opacity: .6; }
+    /* on a phone the headline owns the hero; the slabs cannot sit anywhere in it
+       without crossing a letter, so they step out on small screens */
+    .scene-obj.right { display: none !important; }
+    /* five destinations, one tidy row: the bar scrolls sideways instead of wrapping
+       or pushing the page wide */
+    .bar .row { flex-wrap: nowrap; gap: 8px; align-items: center; }
+    .bar .tools { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; padding-bottom: 2px; min-width: 0; }
+    .bar .tools::-webkit-scrollbar { display: none; }
+    .bar .tools .count { order: -1; white-space: nowrap; }
+    .back { font-size: 12.5px; padding: 5px 11px; white-space: nowrap; flex: none; }
   }
+  html, body { max-width: 100%; overflow-x: hidden; }
 </style>
 </head>
 <body>
@@ -416,6 +426,10 @@
       <div class="tools">
         <span class="count" id="count"></span>
         <a class="back" href="./index.html">Home</a>
+        <a class="back" href="./index.html#services">Services</a>
+        <a class="back" href="./tools.html">Tools</a>
+        <a class="back" href="./assistant.html">Assistant</a>
+        <a class="back" href="./index.html#contact">Contact</a>
       </div>
     </div>
     <div id="progress" aria-hidden="true"></div>

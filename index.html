@@ -561,6 +561,17 @@
   @media (max-width: 760px) { .scene-obj { width: 44vw; opacity: .85; } .scene-obj.right { right: -14%; top: -4%; } }
   @media (prefers-reduced-motion: reduce) { .scene-obj { animation: none; } }
   #p-start { background: #150509; }
+  /* ---------- prices (data-driven, hidden until published) ---------- */
+  .prices { margin: 34px 0 0; border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: rgba(18,19,40,.32); }
+  .prices[hidden] { display: none; }
+  .prices-h { margin: 0 0 12px; font-size: 18px; }
+  .price-groups { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .price-groups { grid-template-columns: 1fr 1fr; } }
+  .price-group h4 { margin: 0 0 6px; font-size: 14px; color: var(--gold); letter-spacing: .02em; }
+  .price-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .price-group li { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+  .price-group li b { font-weight: 700; white-space: nowrap; }
+  .prices-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -649,23 +660,24 @@
       <span class="lat">MUMAYYAZ</span>
     </div>
     <nav aria-label="أقسام الصفحة">
+      <a href="work.html">Work</a>
       <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#why">Why مميز</a>
+      <a href="tools.html">Tools</a>
+      <a href="assistant.html">Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn" href="tools.html">PDF tools</a>
+    <a class="btn" href="tools.html">Tools</a>
     <a class="btn solid" href="#contact">Start a project</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="القائمة">
       <span></span>
     </button>
   </div>
   <nav class="mnav" id="mnav" aria-label="أقسام الصفحة — القائمة">
+    <a href="work.html">Work</a>
     <a href="#services">Services</a>
-    <a href="#work">Work</a>
-    <a href="#why">Why مميز</a>
+    <a href="tools.html">Tools</a>
+    <a href="assistant.html">Assistant</a>
     <a href="#contact">Contact</a>
-    <a href="tools.html">PDF tools</a>
     <a href="#contact">Start a project</a>
   </nav>
 </div>
@@ -757,6 +769,12 @@
       </article></div>
     </div>
   </div>
+
+    <div class="prices" id="prices" hidden>
+      <h3 class="prices-h">الأسعار</h3>
+      <div class="price-groups"></div>
+      <p class="prices-note">الأسعار بالجنيه المصري. أي تعديل بيظهر هنا على طول.</p>
+    </div>
 </section>
 </section>
 
@@ -1308,5 +1326,43 @@
 </script>
 <script src="assets/deck.js"></script>
 <script src="assets/assistant.js"></script>
+
+<script src="assets/prices.js"></script>
+<script>
+/* الأسعار: البلوك بيظهر بس لما published تبقى true وكل صف ليه رقم.
+   الأرقام بتيجي من assets/prices.js بس، ومفيش رقم بيتكتب هنا. */
+(function () {
+  var data = window.MUMAYYAZ_PRICES;
+  var host = document.getElementById('prices');
+  if (!data || !host || !data.published) return;
+  var groups = (data.groups || []).filter(function (g) {
+    return (g.items || []).some(function (it) { return typeof it.from === 'number' && it.from > 0; });
+  });
+  if (!groups.length) return;
+  var wrap = host.querySelector('.price-groups');
+  groups.forEach(function (g) {
+    var sec = document.createElement('div');
+    sec.className = 'price-group';
+    var h = document.createElement('h4');
+    h.textContent = g.label;
+    sec.appendChild(h);
+    var ul = document.createElement('ul');
+    (g.items || []).forEach(function (it) {
+      if (typeof it.from !== 'number' || it.from <= 0) return;
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.textContent = it.name + (it.unit ? ' · ' + it.unit : '');
+      var price = document.createElement('b');
+      price.textContent = 'من ' + it.from.toLocaleString('ar-EG') + ' ' + (data.currency || 'EGP');
+      li.appendChild(name); li.appendChild(price);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    wrap.appendChild(sec);
+  });
+  if (data.note) host.querySelector('.prices-note').textContent = data.note;
+  host.hidden = false;
+})();
+</script>
 </body>
 </html>

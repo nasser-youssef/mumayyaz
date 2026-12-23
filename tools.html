@@ -51,6 +51,10 @@
   .privacy b { color: var(--yellow); font-weight: 700; }
   .grid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-bottom: 30px; }
   @media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
+  .grid > .group { grid-column: 1 / -1; margin: 10px 0 -4px; padding-bottom: 8px;
+    font-size: 15px; letter-spacing: .02em; color: var(--yellow);
+    border-bottom: 1px solid rgba(250,242,219,.18); }
+  .bar-nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
   .tool { background: linear-gradient(165deg, #1C1E3D, #16172F); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
   .tool h2 { font-size: 19px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
   .tool h2 svg { width: 22px; height: 22px; stroke: var(--yellow); fill: none; stroke-width: 1.7; }
@@ -112,7 +116,13 @@
     <a class="brand" href="./index.html">
       <img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" />
     </a>
-    <a class="back" href="./index.html">الرئيسية</a>
+    <nav class="bar-nav" aria-label="أقسام الموقع">
+      <a class="back" href="./index.html">Home</a>
+      <a class="back" href="./work.html">Work</a>
+      <a class="back" href="./index.html#services">Services</a>
+      <a class="back" href="./assistant.html">Assistant</a>
+      <a class="back" href="./index.html#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
@@ -122,6 +132,8 @@
   <p class="privacy"><b>خصوصية:</b> مفيش ملف بيطلع من جهازك. الصفحة مابترفعش ولا بتخزّن أي حاجة.</p>
 
   <div class="grid">
+
+    <h2 class="group">الصور</h2>
 
     <!-- 1. images -> pdf -->
     <section class="tool" aria-labelledby="t1">

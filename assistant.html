@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>المساعد — مُمَيّز</title>
+<meta name="description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
+<link rel="icon" href="assets/brand/logo.png" />
+<style>
+  :root {
+    --bg: #B3111C; --deep: #7d0b13; --ink: #FAF2DB; --muted: rgba(250,242,219,.74);
+    --navy: #121328; --gold: #FDC403; --line: rgba(250,242,219,.18);
+    --sans: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+    line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: min(100% - 36px, 1080px); margin-inline: auto; }
+  .skip { position: absolute; inset-inline-start: -9999px; }
+  .skip:focus { inset-inline-start: 12px; top: 12px; background: var(--ink); color: var(--navy);
+    padding: 8px 14px; border-radius: 8px; z-index: 50; }
+
+  header.bar { position: sticky; top: 0; z-index: 30; background: rgba(179,17,28,.94);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+  .bar .row { display: flex; align-items: center; gap: 16px; padding: 10px 0; }
+  .brand img { height: 44px; width: auto; display: block; }
+  .bar nav { display: flex; gap: 16px; flex-wrap: wrap; margin-inline-start: auto; align-items: center; }
+  .bar nav a { text-decoration: none; font-size: 14.5px; color: var(--muted); }
+  .bar nav a:hover, .bar nav a[aria-current="page"] { color: var(--ink); }
+  .bar nav a.cta { background: var(--gold); color: var(--navy); font-weight: 700;
+    padding: 7px 15px; border-radius: 999px; }
+
+  main { padding: clamp(22px, 4vw, 46px) 0 70px; }
+  h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lede { font-size: clamp(15px, 1.7vw, 18px); color: var(--muted); max-width: 46ch; margin: 0 0 22px; }
+
+  .first { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 860px) { .first { grid-template-columns: 1.15fr .85fr; gap: 30px; } }
+
+  .start { background: rgba(18,19,40,.55); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; }
+  .start .price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; }
+  .start .price b { font-size: 22px; }
+  .start .price span { color: var(--muted); font-size: 14px; }
+  .start .note { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 12px 22px;
+    font-weight: 700; font-size: 15.5px; background: var(--gold); color: var(--navy); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-inline-start: 8px; }
+
+  .split { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 34px 0 0; }
+  @media (min-width: 720px) { .split { grid-template-columns: 1fr 1fr; } }
+  .half { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .half h2 { font-size: 16px; margin: 0 0 6px; letter-spacing: .01em; }
+  .half p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .half.hands h2 { color: var(--gold); }
+  .half.machine h2 { color: #8fd0ff; }
+
+  .does { margin: 34px 0 0; }
+  .does h2 { font-size: 20px; margin: 0 0 12px; }
+  .does ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .does ul { grid-template-columns: 1fr 1fr; } }
+  .does li { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .does li b { color: var(--gold); font-weight: 700; }
+  .does li small { display: block; color: var(--muted); font-size: 13px; }
+
+  .tiers { margin: 34px 0 0; }
+  .tiers h2 { font-size: 20px; margin: 0 0 6px; }
+  .tiers p.sub { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
+  .tier-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .tier-grid { grid-template-columns: repeat(3, 1fr); } }
+  .tier { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: rgba(18,19,40,.35); }
+  .tier h3 { margin: 0 0 4px; font-size: 16px; }
+  .tier .amt { font-size: 20px; font-weight: 700; color: var(--ink); }
+  .tier .amt small { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+  .tier ul { margin: 10px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; }
+
+  .honest { margin: 30px 0 0; border-inline-start: 3px solid var(--gold); padding-inline-start: 14px;
+    color: var(--muted); font-size: 14.5px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: 14px; }
+  footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="bar">
+  <div class="wrap row">
+    <a class="brand" href="./index.html"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /></a>
+    <nav aria-label="أقسام الموقع">
+      <a href="./work.html">Work</a>
+      <a href="./index.html#services">Services</a>
+      <a href="./tools.html">Tools</a>
+      <a href="./assistant.html" aria-current="page">Assistant</a>
+      <a href="./index.html#contact">Contact</a>
+      <a class="cta" href="./index.html#contact">ابدأ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="first">
+    <div>
+      <h1>المساعد: <em>AI</em> بيشتغل ليك انت.</h1>
+      <p class="lede">ارفع شغلك، والمساعد يرتّب النص، يعدّل الصور، ويجهّز العروض. انت بتقود، وهو بينفّذ.</p>
+    </div>
+    <div class="start">
+      <p class="price"><b>اشتراك شهري</b> <span>الأسعار بتتحدد قريب</span></p>
+      <p class="note">بتختار الباقة، وتدفع شهري، وتلغي وقت ما تحب.</p>
+      <a class="btn" href="./index.html#contact">اطلب المساعد</a>
+      <a class="btn ghost" href="./tools.html">شوف الأدوات</a>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="half hands">
+      <h2>التصميم بيده</h2>
+      <p>كل تصميم على الموقع ده handmade، من غير <bdi dir="ltr">AI</bdi>. بيده، على مقاسك.</p>
+    </div>
+    <div class="half machine">
+      <h2>المساعد بيد الآلة</h2>
+      <p>ده الجزء اللي بتستخدم فيه <bdi dir="ltr">AI</bdi> بنفسك: أدوات بتشتغل ليك، جوه المتصفح، والسعر ثابت بالشهر.</p>
+    </div>
+  </div>
+
+  <section class="does" aria-labelledby="does-h">
+    <h2 id="does-h">بيعمل إيه</h2>
+    <ul>
+      <li><span><b>يرتّب النص</b><small>يجيب الفكرة في سطور قصيرة، ويظبط العنوان.</small></span></li>
+      <li><span><b>يعدّل الصور</b><small>يشيل الخلفية، يحسّن الصورة، ويطلعها PNG نضيف.</small></span></li>
+      <li><span><b>يجهّز العروض</b><small>عرض من صفحتين لخمسة، من نصك انت.</small></span></li>
+      <li><span><b>يجاوب على شغل</b><small>أسئلة سريعة عن الملفات والمقاسات والطباعة.</small></span></li>
+    </ul>
+  </section>
+
+  <section class="tiers" aria-labelledby="tiers-h">
+    <h2 id="tiers-h">الباقات</h2>
+    <p class="sub">التلات باقات جاهزة، والأرقام بتتحط قبل الإطلاق.</p>
+    <div class="tier-grid">
+      <div class="tier">
+        <h3>أساسي</h3>
+        <p class="amt">— <small>شهريًا</small></p>
+        <ul><li>أدوات الصور</li><li>ترتيب النص</li></ul>
+      </div>
+      <div class="tier">
+        <h3>شغل</h3>
+        <p class="amt">— <small>شهريًا</small></p>
+        <ul><li>كل أدوات الأساسي</li><li>تجهيز العروض</li><li>معاينة على منتج</li></ul>
+      </div>
+      <div class="tier">
+        <h3>مميز</h3>
+        <p class="amt">— <small>شهريًا</small></p>
+        <ul><li>كل حاجة في شغل</li><li>نقد التصميم</li><li>أولوية في الرد</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="honest">اللي مش هيشتغل مش هنكتبه. كل أداة على الموقع بتشتغل في متصفحك، ومفيش ملف بيطلع من جهازك.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="أقسام الموقع">
+      <a href="./index.html">الرئيسية</a>
+      <a href="./work.html">Work</a>
+      <a href="./index.html#services">Services</a>
+      <a href="./tools.html">Tools</a>
+      <a href="./index.html#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
