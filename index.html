@@ -889,7 +889,7 @@ body { background: #FAF2DB !important; }
 .hz-obj canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
 .hz-chain-wrap { position: absolute; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
 .hz-chain.b { left: 34%; top: 62%; width: 72%; animation-duration: 34s; }
-.hz-chain { position: absolute; left: 30%; top: 6%; width: 66%; max-width: none;
+.hz-chain { position: absolute; left: 38%; top: 6%; width: 66%; max-width: none;
   animation: hz-chain-run 26s linear infinite; will-change: transform; }
 @keyframes hz-chain-run {
   from { transform: translate3d(0,0,0) rotate(-19deg); }
@@ -899,6 +899,9 @@ body { background: #FAF2DB !important; }
 .hz-mark { position: absolute; left: 50%; right: auto; transform: translateX(-50%); bottom: .01em; color: #0F0E0C;
   font-size: min(28vw, 400px); line-height: 1.0; letter-spacing: -.025em; font-weight: 600;
   white-space: nowrap; z-index: 4; }
+@media (min-width: 821px) and (max-width: 1080px) {
+  .hz-chain { left: 42%; top: 3%; width: 62%; }
+}
 @media (max-width: 820px) {
   .hz-nav { padding: 14px 16px; gap: 10px; }
   .hz-links { display: none; }
