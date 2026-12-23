@@ -112,6 +112,7 @@
   .hero h1 .w { display: inline-block; }
   .js .hero h1 .w { opacity: 0; transform: translateY(.16em); animation: wIn .7s cubic-bezier(.2,.8,.2,1) forwards; }
   @keyframes wIn { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .hero h1 .w { opacity: 1; transform: none; animation: none; } }
   .hero .lede { color: var(--muted); max-width: 46ch; margin: 0; font-size: clamp(14.5px, 2.3vw, 17px); }
   .stamp {
     margin: 26px 0 0; font-family: var(--mono); direction: ltr; text-align: right;
@@ -671,11 +672,30 @@
 
   /* ---- hero: word reveal, typed stamp, filters after a beat ---- */
   var heroH1 = document.getElementById('hero-h1');
-  if (heroH1) {
-    var words = heroH1.innerHTML.split(/\s+/);
-    heroH1.innerHTML = words.map(function (w, i) {
-      return '<span class="w" style="animation-delay:' + (140 + i * 120) + 'ms">' + w + '</span>';
-    }).join(' ');
+  if (heroH1 && !reduce) {
+    /* wrap each word in its own span, walking text nodes only so <bdi> and <em>
+       survive intact - splitting innerHTML tore the bidi isolates apart and
+       spilled raw markup into the headline. */
+    var wi = 0;
+    (function wrapWords(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.nodeValue.split(/(\s+)/).forEach(function (tok) {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }
+            var span = document.createElement('span');
+            span.className = 'w';
+            span.style.animationDelay = (140 + wi++ * 120) + 'ms';
+            span.textContent = tok;
+            frag.appendChild(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) {
+          wrapWords(child);
+        }
+      });
+    })(heroH1);
   }
   var stampTxt = document.getElementById('stamp-txt');
   var stampCaret = document.getElementById('stamp-caret');
