@@ -102,6 +102,37 @@
   footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: 14px; }
   footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
   footer a { text-decoration: none; }
+
+  /* ---- light-field language, same as the hero, work and tools ---- */
+  :root { --bg:#F2F0EC; --deep:#EDEAE3; --ink:#131313; --muted:#6E6459; --navy:#131313; --gold:#B3111C;
+    --line:rgba(19,19,19,.16); --mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  body { background:
+      radial-gradient(900px 520px at 88% -12%, rgba(179,17,28,.05), transparent 62%),
+      radial-gradient(760px 480px at 4% -6%, rgba(19,19,19,.035), transparent 70%),
+      var(--bg); color: var(--ink); }
+  header.bar { background: rgba(242,240,236,.82); border-bottom-color: rgba(19,19,19,.12); }
+  .bar nav a { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    direction: ltr; color: var(--ink); border: 1px solid rgba(19,19,19,.22); background: rgba(255,255,255,.55);
+    padding: 8px 15px; border-radius: 999px; text-decoration: none; }
+  .bar nav a:hover, .bar nav a[aria-current="page"] { border-color: #131313; background: #fff; color: #131313; }
+  .bar nav a.cta { background: #131313; color: #FAF2EC; border-color: #131313; }
+  .skip:focus { background: #131313; color: #FAF2EC; }
+  h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.08; letter-spacing: -.02em; }
+  .start, .tier { background: #FBF9F4; border-color: rgba(19,19,19,.12);
+    box-shadow: 0 18px 40px -34px rgba(19,19,19,.55); }
+  .btn { background: #131313; color: #FAF2EC; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(19,19,19,.22); }
+  .half, .does li { border-color: rgba(19,19,19,.12); }
+  .half.machine h2 { color: #6E6459; }
+  .micro { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); direction: ltr; text-align: left; margin: 16px 0 0; }
+  @media (max-width: 760px) {
+    .bar .row { flex-wrap: nowrap; gap: 8px; }
+    .bar nav { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .bar nav::-webkit-scrollbar { display: none; }
+    .bar nav a[href$="#contact"]:not(.cta), .bar nav a[href$="#services"] { display: none; }
+    .bar nav a { font-size: 9.5px; padding: 7px 11px; white-space: nowrap; flex: none; }
+  }
 </style>
 </head>
 <body>
@@ -125,6 +156,7 @@
     <div>
       <h1>المساعد: <em>AI</em> بيشتغل ليك انت.</h1>
       <p class="lede">ارفع شغلك، والمساعد يرتّب النص، يعدّل الصور، ويجهّز العروض. انت بتقود، وهو بينفّذ.</p>
+      <p class="micro" aria-hidden="true">AI TOOLS · MONTHLY · YOUR HAND · MUMAYYAZ</p>
     </div>
     <div class="start">
       <p class="note">بتختار الباقة، وتدفع شهري، وتلغي وقت ما تحب.</p>
