@@ -71,9 +71,11 @@
     var pad = Math.max(6, Math.min(14, Math.round(w * 0.009)));
     var gap = pad;
     var cellW = (w - pad * 2 - gap * (cols - 1)) / cols;
-    var want = cols >= 5 ? 3 : (cols === 4 ? 3 : 4);       /* 5x3 desktop, 3x4 phone */
-    var fit = Math.max(2, Math.round((h - pad * 2 + gap) / (cellW + gap)));
-    var rows = Math.min(want, fit);
+    var fit = Math.max(2, Math.floor((h - pad * 2 + gap) / (cellW + gap)));
+    /* 5x3 on desktop; on a narrow screen keep the 3 columns and take as many
+       rows as the height holds, so the wall fills the screen instead of
+       floating in a band of cream. */
+    var rows = cols >= 5 ? 3 : (cols === 4 ? Math.min(3, fit) : Math.max(3, fit));
     var cellH = (h - pad * 2 - gap * (rows - 1)) / rows;
     var cell = Math.floor(Math.min(cellW, cellH));   /* square, and it fits both ways */
     return { cols: cols, rows: rows, count: cols * rows, cell: cell, pad: pad, gap: gap };
