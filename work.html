@@ -125,7 +125,7 @@
   }
   .hero .intro {
     margin: 0 0 26px; font-size: clamp(13px, 3vw, 18px); line-height: 1.4;
-    color: rgba(19,19,19,.55); filter: blur(1.6px); pointer-events: none; user-select: none;
+    color: rgba(19,19,19,.66); filter: blur(1.2px); pointer-events: none; user-select: none;
   }
   .hero h1 { font-size: clamp(40px, 8.6vw, 104px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 20px; }
   .hero h1 em { font-style: normal; color: var(--gold); }
@@ -353,7 +353,11 @@
   @media (max-width: 760px) {
     /* on a phone the headline owns the hero; the slabs cannot sit anywhere in it
        without crossing a letter, so they step out on small screens */
-    .scene-obj.right { display: none !important; }
+    /* the object is the identity, so on a phone it sits above the headline,
+       centred and smaller, with the hero making room for it */
+    .scene-obj.right { display: block !important; width: min(40vw, 190px) !important;
+      left: calc(50% - min(20vw, 95px)) !important; top: 70px !important; opacity: .95; }
+    .hero { padding-top: calc(min(40vw, 190px) + 26px) !important; }
     /* five destinations, one tidy row: the bar scrolls sideways instead of wrapping
        or pushing the page wide */
     .bar .row { flex-wrap: nowrap; gap: 8px; align-items: center; }
@@ -363,6 +367,9 @@
     .bar .tools .count { order: -1; white-space: nowrap; display: none; }
     .back { font-size: 9.5px; padding: 7px 11px; letter-spacing: .10em; }
     .back { font-size: 12.5px; padding: 5px 11px; white-space: nowrap; flex: none; }
+    /* the row must fit whole at 390: contact is covered by the Start-a-project button,
+       and services is one tap away on Home, so those two step out and the rest fit */
+    .bar .tools a[href$="#contact"], .bar .tools a[href$="#services"] { display: none; }
   }
   html, body { max-width: 100%; overflow-x: hidden; }
 </style>
