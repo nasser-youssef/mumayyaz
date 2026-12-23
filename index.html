@@ -928,6 +928,19 @@ body { background: #FAF2DB !important; }
 @media (prefers-reduced-motion: reduce) {
   [data-rv] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+.hz-micro { position: absolute; left: 36px; right: 30px; top: 11.5%; z-index: 5;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #14130F; }
+.hz-micro span { opacity: .78; white-space: nowrap; }
+.hz-micro .hz-idx { display: inline-flex; align-items: center; gap: 8px; opacity: .55; }
+.hz-micro .hz-idx::after { content: ""; display: inline-block; width: 46px; height: 1px; background: currentColor; opacity: .5; }
+.hz-micro .hz-pill { border: 1px solid rgba(20,19,15,.35); border-radius: 999px; padding: 5px 11px; opacity: .9; }
+@media (max-width: 820px) {
+  .hz-micro { left: 18px; right: 18px; top: 9.5%; font-size: 8px; letter-spacing: .14em; }
+  .hz-micro .hz-idx::after { width: 22px; }
+}
 </style>
 </head>
 <body>
@@ -1064,6 +1077,11 @@ body { background: #FAF2DB !important; }
   </div>
   <div class="hz-obj" id="hz-obj"><img src="assets/brand/3d/ring-cubes.png?v=2" alt="كرة من مكعبات حمراء عليها علامات، ونجمة سوداء في وسطها" /></div>
   <div class="hz-chain-wrap" aria-hidden="true"><img class="hz-chain a" src="assets/brand/3d/chain-3d.png?v=2" alt="" /><img class="hz-chain b" src="assets/brand/3d/chain-3d.png?v=2" alt="" /></div>
+  <div class="hz-micro" aria-hidden="true">
+    <span>مُمَيّز ® ٢٠٢٦</span>
+    <span class="hz-pill">ملف ٠٠٦</span>
+    <span>مصنوع بالإيد في الزقازيق</span>
+  </div>
   <div class="hz-mark" aria-hidden="true">مُمَيّز</div>
 </header>
 
