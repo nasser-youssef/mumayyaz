@@ -642,6 +642,54 @@
 .hero-obj, .hero-seq { z-index: 6 !important; }
 .hero-obj { right: -13% !important; }
 .hero-inner { z-index: 5 !important; }
+
+/* REFERENCE PASS 2: the reference's structure is asymmetric - a small text
+   block on the reading-start side, the objects carrying the rest of the frame,
+   chains running across it, and a solid wordmark cropped by the bottom edge.
+   Mirrored for RTL: the text sits on the right, the objects on the left. */
+@media (min-width: 761px) {
+  .hero-inner { max-width: 44% !important; margin-inline-start: 5% !important;
+                margin-inline-end: auto !important; text-align: right !important; }
+  .hero h1 { font-size: clamp(24px, 3.05vw, 44px) !important; line-height: 1.24 !important;
+             max-width: 100% !important; margin-inline: 0 !important; text-align: right !important; }
+  .hero .lede { font-size: 15.5px; line-height: 1.75; max-width: 36ch;
+                margin-inline-start: auto; text-align: right; }
+  .hero .cta { justify-content: flex-start; }
+  .hero .scroll-hint { text-align: right; }
+  .hero-inner .kicker { text-align: right; }
+  .hero-obj { left: -13% !important; right: auto !important; top: 12% !important;
+              width: min(46vw, 600px) !important; }
+  .hero-obj-b { left: 6% !important; right: auto !important; bottom: -4% !important;
+                top: auto !important; width: min(17vw, 240px) !important; }
+}
+.hero-wordmark { opacity: 1 !important; font-size: clamp(110px, 22vw, 320px) !important;
+                 bottom: -4.2vw !important; color: #12100E !important; }
+body { background: #FAF2DB !important; }
+@media (max-width: 760px) { .hero-wordmark { opacity: .14 !important; } }
+
+/* dev hook: ?still=1 shows the hero fully revealed with no intro animation,
+   for screenshots. It changes nothing for a visitor. */
+.still .hero-inner, .still .hero-obj, .still .hero-seq, .still .hero-wordmark {
+  opacity: 1 !important; transform: none !important; transition: none !important;
+}
+
+/* the reference's red colour mass: a segmented red ring behind the star */
+.hero-ring {
+  position: absolute; left: -6%; bottom: -6%; width: min(34vw, 430px); aspect-ratio: 1;
+  z-index: 5; pointer-events: none; border-radius: 50%;
+  background: conic-gradient(#B3111C 0 14deg, #E8DCC0 14deg 20deg, #B3111C 20deg 34deg,
+    #E8DCC0 34deg 40deg, #B3111C 40deg 54deg, #E8DCC0 54deg 60deg, #B3111C 60deg 74deg,
+    #E8DCC0 74deg 80deg, #B3111C 80deg 94deg, #E8DCC0 94deg 100deg, #B3111C 100deg 114deg,
+    #E8DCC0 114deg 120deg, #B3111C 120deg 134deg, #E8DCC0 134deg 140deg, #B3111C 140deg 154deg,
+    #E8DCC0 154deg 160deg, #B3111C 160deg 174deg, #E8DCC0 174deg 180deg, #B3111C 180deg 194deg,
+    #E8DCC0 194deg 200deg, #B3111C 200deg 214deg, #E8DCC0 214deg 220deg, #B3111C 220deg 234deg,
+    #E8DCC0 234deg 240deg, #B3111C 240deg 254deg, #E8DCC0 254deg 260deg, #B3111C 260deg 274deg,
+    #E8DCC0 274deg 280deg, #B3111C 280deg 294deg, #E8DCC0 294deg 300deg, #B3111C 300deg 314deg,
+    #E8DCC0 314deg 320deg, #B3111C 320deg 334deg, #E8DCC0 334deg 340deg, #B3111C 340deg 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 44%, #000 45%, #000 100%);
+  mask: radial-gradient(circle, transparent 44%, #000 45%, #000 100%);
+}
+@media (max-width: 760px) { .hero-ring { width: 52vw; left: -14%; bottom: -2%; } }
 </style>
 </script>
 
@@ -760,6 +808,7 @@
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-wordmark" aria-hidden="true">MUMAYYAZ</div>
+  <div class="hero-ring" aria-hidden="true"></div>
   <img class="hero-obj" src="assets/brand/3d/chain.webp" alt="" aria-hidden="true" width="1000" height="1000" />
   <canvas class="hero-obj hero-seq" id="chainSeq" width="440" height="440" aria-hidden="true"></canvas>
   <img class="hero-obj hero-obj-b" src="assets/brand/3d/star.webp" alt="" aria-hidden="true" width="1000" height="1000" />
@@ -1531,5 +1580,6 @@
   }, { passive: true });
 })();
 </script>
+<script>(function(){try{if(location.search.indexOf('still=1')>-1)document.documentElement.classList.add('still');}catch(e){}})();</script>
 </body>
 </html>
