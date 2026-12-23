@@ -548,7 +548,7 @@
     animation-duration: 19s; animation-direction: reverse; }
   @keyframes objFloat { 0%,100% { transform: rotate(-13deg) translateY(0) } 50% { transform: rotate(-10deg) translateY(-18px) } }
   @media (max-width: 820px) {
-    .hero-obj { width: 52vw; right: -12%; top: 0; opacity: .88; }
+    .hero-obj { width: 62vw; right: -18%; top: -1%; opacity: 1; }
     .hero-obj.b { display: none; }
     .hero h1 { font-size: clamp(34px, 10.6vw, 64px); }
   }
@@ -625,6 +625,23 @@
 .hero .cta .btn + .btn,
 .hero .cta .btn.ghost,
 .hero .cta .btn.outline { background:transparent !important; color:#12100E !important; border:1px solid rgba(18,16,14,.45) !important; }
+
+/* REFERENCE PASS: an oversized wordmark cropped hard by the frame, and the
+   chain crossing in front of the type. Both measured off the reference. */
+.hero-wordmark {
+  position: absolute; left: -7%; right: -7%; bottom: -5.4vw; z-index: 1;
+  font-family: 'Plex Arabic', system-ui, sans-serif; font-weight: 700;
+  font-size: clamp(96px, 21vw, 300px); line-height: .74; letter-spacing: -.045em;
+  color: #12100E; opacity: .2; white-space: nowrap; text-align: center;
+  pointer-events: none; user-select: none; direction: ltr;
+}
+@media (max-width: 760px) {
+  .hero-wordmark { font-size: 27vw; bottom: -1vw; opacity: .11; letter-spacing: -.03em; }
+}
+/* the objects sit in front of the headline, deliberately */
+.hero-obj, .hero-seq { z-index: 6 !important; }
+.hero-obj { right: -13% !important; }
+.hero-inner { z-index: 5 !important; }
 </style>
 </script>
 
@@ -742,6 +759,7 @@
 <header class="hero" id="hero">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-wordmark" aria-hidden="true">MUMAYYAZ</div>
   <img class="hero-obj" src="assets/brand/3d/chain.webp" alt="" aria-hidden="true" width="1000" height="1000" />
   <canvas class="hero-obj hero-seq" id="chainSeq" width="440" height="440" aria-hidden="true"></canvas>
   <img class="hero-obj hero-obj-b" src="assets/brand/3d/star.webp" alt="" aria-hidden="true" width="1000" height="1000" />
