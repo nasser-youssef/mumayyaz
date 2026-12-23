@@ -133,8 +133,13 @@
   .filters { position: sticky; top: 53px; z-index: 20; padding: 10px 0 12px;
     background: linear-gradient(180deg, rgba(179,17,28,.96) 30%, rgba(179,17,28,.82) 78%, rgba(179,17,28,0));
     backdrop-filter: blur(6px); }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
+  /* one strip, never stacked: both filter groups ride a single horizontal row */
+  .strip { display: flex; align-items: center; gap: 8px; overflow-x: auto; overflow-y: hidden;
+    padding: 2px 0 6px; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+  .strip::-webkit-scrollbar { display: none; }
+  .chips { display: flex; gap: 8px; flex: none; }
+  .chips[hidden] { display: none; }
+  .chip-sep { flex: none; width: 1px; height: 24px; background: rgba(250,242,219,.3); margin: 0 5px; }
   .chip {
     flex: none; padding: 8px 15px; border-radius: 999px; cursor: pointer;
     border: 1px solid rgba(250,242,219,.3); background: rgba(18,19,40,.28); color: var(--muted);
@@ -421,8 +426,11 @@
     </section>
 
     <div class="filters">
-      <div class="chips" id="chips" role="group" aria-label="فلترة النماذج بالقسم"></div>
-      <div class="chips row2" id="style-chips" role="group" aria-label="فلترة النماذج بالستايل" hidden></div>
+      <div class="strip" id="strip">
+        <div class="chips" id="chips" role="group" aria-label="فلترة النماذج بالقسم"></div>
+        <span class="chip-sep" aria-hidden="true"></span>
+        <div class="chips" id="style-chips" role="group" aria-label="فلترة النماذج بالستايل" hidden></div>
+      </div>
     </div>
 
     <div class="wall">
@@ -657,6 +665,8 @@
 
   var styleHost = document.getElementById('style-chips');
   var styles = data.styles || [];
+  var sep = document.querySelector('.chip-sep');
+  if (!styles.length || !data.items.length) { if (sep) sep.hidden = true; }
   if (styles.length && data.items.length) {
     styleHost.hidden = false;
     styleHost.appendChild(chip('all', 'كل الستايلات', data.items.length, 'style', stylePicker));
