@@ -67,9 +67,16 @@
   /* ---------- the grid ---------- */
   function layout() {
     var w = window.innerWidth || 1024, h = window.innerHeight || 768;
-    var cols = w < 560 ? 4 : (w < 900 ? 5 : 6);
-    var rows = Math.max(3, Math.ceil(h / (w / cols)) + 1);
-    return { cols: cols, rows: rows, count: cols * rows };
+    var cols = w < 560 ? 3 : (w < 900 ? 4 : 5);
+    var pad = Math.max(6, Math.min(14, Math.round(w * 0.009)));
+    var gap = pad;
+    var cellW = (w - pad * 2 - gap * (cols - 1)) / cols;
+    var want = cols >= 5 ? 3 : (cols === 4 ? 3 : 4);       /* 5x3 desktop, 3x4 phone */
+    var fit = Math.max(2, Math.round((h - pad * 2 + gap) / (cellW + gap)));
+    var rows = Math.min(want, fit);
+    var cellH = (h - pad * 2 - gap * (rows - 1)) / rows;
+    var cell = Math.floor(Math.min(cellW, cellH));   /* square, and it fits both ways */
+    return { cols: cols, rows: rows, count: cols * rows, cell: cell, pad: pad, gap: gap };
   }
 
   function style() {
@@ -79,8 +86,12 @@
     s.textContent = [
       'html.mmz-entering body{opacity:0!important}',
       '.mmz-tiles{position:fixed;inset:0;z-index:9999;display:grid;overflow:hidden;',
-      '  background:#FAF2DB;pointer-events:none;',
-      '  grid-template-columns:repeat(var(--c,6),1fr);grid-auto-rows:1fr;}',
+      '  background:#FAF2DB;pointer-events:none;align-content:center;',
+      '  gap:var(--gap,10px);padding:var(--pad,10px);',
+      '  grid-template-columns:repeat(var(--c,5),var(--cell,20vw));',
+      '  grid-auto-rows:var(--cell,20vw);justify-content:center;}',
+      '.mmz-tiles .scrim{position:absolute;inset:0;background:rgba(24,16,10,.16);',
+      '  pointer-events:none;z-index:2;}',
       '.mmz-tiles .t{position:relative;overflow:hidden;background:#EFE3C6;',
       '  transform:scale(.62);opacity:0;will-change:transform,opacity;',
       '  transition:transform ' + (plain ? 90 : T(300)) + 'ms cubic-bezier(.22,.9,.24,1),',
@@ -104,6 +115,9 @@
     box.className = 'mmz-tiles';
     box.setAttribute('aria-hidden', 'true');
     box.style.setProperty('--c', L.cols);
+    box.style.setProperty('--cell', L.cell + 'px');
+    box.style.setProperty('--gap', L.gap + 'px');
+    box.style.setProperty('--pad', L.pad + 'px');
     var frag = document.createDocumentFragment();
     for (var i = 0; i < L.count; i++) {
       var t = document.createElement('div');
@@ -119,6 +133,9 @@
       frag.appendChild(t);
     }
     box.appendChild(frag);
+    var scrim = document.createElement('div');
+    scrim.className = 'scrim';
+    box.appendChild(scrim);
     stats.tiles = L.count;
     return box;
   }
@@ -153,7 +170,7 @@
     if (u.origin !== location.origin) return false;
     var name = u.pathname.split('/').pop() || 'index.html';
     if (name === '') name = 'index.html';
-    return name === 'index.html' || name === 'work.html';
+    return name === 'index.html' || name === 'work.html' || name === 'tools.html' || name === 'assistant.html';
   }
 
   function leave(href) {
@@ -204,7 +221,7 @@
     var u = new URL(a.href, location.href);
     var here = (location.pathname.split('/').pop() || 'index.html');
     var there = (u.pathname.split('/').pop() || 'index.html');
-    if (here === there && !u.hash) return;   /* same page, leave it alone */
+    if (here === there) return;   /* same page: let anchors scroll, logo click is a no-op */
     e.preventDefault();
     leave(u.href);
   }, true);

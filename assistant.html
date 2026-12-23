@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>/* tile transition: hide the body for the first frames only when a tile transition
+   is actually arriving, with a safety timer so the page can never stay hidden */
+(function(){try{var t=+sessionStorage.getItem('mmz:tiles')||0;if(t&&Date.now()-t<5000){document.documentElement.classList.add('mmz-entering');setTimeout(function(){document.documentElement.classList.remove('mmz-entering');},1500);}}catch(e){}})();</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>المساعد — مُمَيّز</title>
@@ -172,5 +175,6 @@
     </nav>
   </div>
 </footer>
+<script src="assets/tiles.js" defer></script>
 </body>
 </html>
