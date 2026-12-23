@@ -273,6 +273,20 @@
   .reach-btn small { display: block; font-size: 12.5px; color: var(--muted); }
   .reach-btn.wa svg { stroke: #4ADE80; }
 
+
+  .pay { margin: 26px 0 0; padding: 18px; border-radius: 18px; background: rgba(10,13,18,.55); border: 1px solid rgba(250,242,219,.16); }
+  .pay h3 { margin: 0 0 6px; font-size: 17px; }
+  .pay-note { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+  .pay-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .pay-grid { grid-template-columns: 1fr 1fr; } }
+  .pay-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 13px; background: rgba(250,242,219,.05); border: 1px solid rgba(250,242,219,.14); }
+  .pay-item.muted { opacity: .6; }
+  .pay-label { font-size: 13px; color: var(--muted); }
+  .pay-value { font-family: var(--mono); font-size: 15px; color: var(--ink); direction: ltr; }
+  .copy { margin-inline-start: auto; padding: 7px 12px; border-radius: 9px; border: 1px solid rgba(253,196,3,.45); background: transparent; color: var(--cyan); font-family: var(--sans); font-size: 12.5px; cursor: pointer; }
+  .copy:hover { background: rgba(253,196,3,.12); }
+  .copy.done { border-color: #4ADE80; color: #4ADE80; }
+
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-note.ok { color: #FAF2DB; }
   .form-note.err { color: var(--pink); }
@@ -607,6 +621,22 @@
           <p class="form-note" id="form-status" role="status" aria-live="polite">الطلب بيوصل لمُمَيّز على طول. مفيش تتبّع ولا إعلانات، وبياناتك بتستخدم للرد عليك بس.</p>
         </div>
       </form>
+
+      <div class="pay" id="pay">
+        <h3>الدفع</h3>
+        <p class="pay-note">التحويل يدوي: بتحوّل المبلغ، وتبعت صورة التحويل على واتساب أو إيميل، وبعدها يتأكد الطلب. مفيش دفع فوري بالكارت على الموقع.</p>
+        <div class="pay-grid">
+          <div class="pay-item">
+            <span class="pay-label">فودافون كاش</span>
+            <span class="pay-value" dir="ltr">01554044718</span>
+            <button class="copy" type="button" data-copy="01554044718">انسخ</button>
+          </div>
+          <div class="pay-item muted" id="instapay-slot">
+            <span class="pay-label">إنستا باي</span>
+            <span class="pay-value">هيتضاف قريب</span>
+          </div>
+        </div>
+      </div>
       <p class="note">مُمَيّز &mdash; الزقازيق، مصر.</p>
     </div>
   </div>
@@ -807,13 +837,33 @@
         startedAt = Date.now();
       }).catch(function () {
         status.className = 'form-note err';
-        status.textContent = 'الإرسال مافيش. جرّب تاني، أو ابعت على واتساب من الزورار اللي فوق.';
+        status.textContent = 'الإرسال مافيش. جرّب تاني، أو ابعت على واتساب من الزرار اللي فوق.';
       }).then(function () {
         busy = false;
         button.disabled = false;
       });
     });
   }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (button) {
+    button.addEventListener('click', function () {
+      var value = button.getAttribute('data-copy');
+      var done = function () {
+        button.classList.add('done');
+        button.textContent = 'اتنسخ';
+        setTimeout(function () { button.classList.remove('done'); button.textContent = 'انسخ'; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done).catch(function () {});
+      } else {
+        var input = document.createElement('textarea');
+        input.value = value; document.body.appendChild(input); input.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        input.remove();
+      }
+    });
+  });
+
   var targets = document.querySelectorAll('.reveal');
   document.documentElement.classList.add('js');
   if ('IntersectionObserver' in window && !reduced) {
