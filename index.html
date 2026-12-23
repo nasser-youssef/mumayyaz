@@ -173,6 +173,9 @@
     .panel.leaving { transform: none; }
   }
 
+  /* the first panel carries the hero, which fills the screen itself - the generic
+     section padding left an 84px dark band between the nav and the hero */
+  #p-start { padding: 0; }
   .hero {
     position: relative; min-height: 100svh; display: grid; place-items: center;
     padding: clamp(30px, 7vw, 70px) 0; overflow: hidden; perspective: 1200px;
