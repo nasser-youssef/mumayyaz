@@ -59,13 +59,13 @@ if (host) {
   const sphere = new THREE.Group();
   scene.add(sphere);
   const cubes = [];
-  const R = 2.55, N = 118, gold = Math.PI * (3 - Math.sqrt(5));
+  const R = 2.62, N = 94, gold = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2;
     const r = Math.sqrt(Math.max(0, 1 - y * y));
     const th = gold * i;
     const dir = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
-    const size = 0.40 + rnd() * 0.22;
+    const size = 0.36 + rnd() * 0.13;
     const m = new THREE.Mesh(cubeGeo, redMat);
     m.scale.setScalar(size);
     m.position.copy(dir).multiplyScalar(R);
