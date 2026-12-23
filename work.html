@@ -262,15 +262,145 @@
     .grid:has(.card:hover) .card:not(:hover) { opacity: 1; filter: none; transform: none; }
     #aura { display: none; }
   }
+
+  /* ---------- drawn ornament + illustration system ---------- */
+  #orn-sprite { position: absolute !important; width: 0; height: 0; overflow: hidden; }
+  .o { display: block; color: var(--cream, #FAF2DB); }
+  .head .o-band { width: 124px; height: 15px; margin: 0 0 12px; opacity: .65; color: var(--gold); }
+  .head .o-div { width: min(320px, 66%); height: 24px; margin: 16px 0 0; opacity: .6; }
+  /* hero: arabesque corners, one geometric watermark, a strapwork rule over the kicker */
+  .hero .orn-c { position: absolute; width: clamp(66px, 9vw, 124px); height: auto; opacity: .55;
+    color: var(--gold); pointer-events: none; z-index: 2; }
+  .hero .orn-c.tl { left: 10px; top: 78px; }
+  .hero .orn-c.tr { right: 10px; top: 78px; transform: scaleX(-1); }
+  .hero .orn-c.bl { left: 10px; bottom: 90px; transform: scaleY(-1); }
+  .hero .orn-c.br { right: 10px; bottom: 90px; transform: scale(-1,-1); }
+  .hero .orn-mark { position: absolute; right: -6%; top: 50%; transform: translateY(-50%) rotate(9deg);
+    width: min(44vw, 400px); height: auto; opacity: .085; color: var(--cream); pointer-events: none; z-index: 0; }
+  .hero-inner .o-band { width: 150px; height: 18px; margin: 0 auto 16px; opacity: .7; color: var(--gold); }
+  @media (max-width: 720px) {
+    .hero .orn-c { width: 56px; opacity: .45; }
+    .hero .orn-c.tl, .hero .orn-c.tr { top: 66px; }
+    .hero .orn-mark { opacity: .07; width: 70vw; right: -18%; }
+    .hero-inner .o-band { width: 116px; height: 14px; margin-bottom: 12px; }
+  }
+  /* a framed line illustration: the workshop */
+  .orn-panel { position: relative; margin: 0 0 26px; padding: 14px; border: 1px solid var(--line);
+    border-radius: 16px; background: rgba(18,19,40,.18); }
+  .orn-panel .o { width: 100%; height: auto; max-width: 520px; margin: 0 auto; opacity: .92; }
+  .orn-panel .orn-c { position: absolute; width: 26px; height: 26px; color: var(--gold); opacity: .5; }
+  .orn-panel .orn-c.a { left: 8px; top: 8px; }
+  .orn-panel .orn-c.b { right: 8px; top: 8px; transform: scaleX(-1); }
+  .orn-panel .orn-c.c { left: 8px; bottom: 8px; transform: scaleY(-1); }
+  .orn-panel .orn-c.d { right: 8px; bottom: 8px; transform: scale(-1,-1); }
+  /* gallery / service cards: corners only on hover so they never fight the images */
+  .card { position: relative; }
+  .card .orn-c { position: absolute; width: 28px; height: 28px; opacity: 0; transition: opacity .35s ease;
+    color: var(--gold); pointer-events: none; }
+  .card .orn-c.a { left: 6px; top: 6px; }
+  .card .orn-c.b { right: 6px; top: 6px; transform: scaleX(-1); }
+  .card .orn-c.c { left: 6px; bottom: 6px; transform: scaleY(-1); }
+  .card .orn-c.d { right: 6px; bottom: 6px; transform: scale(-1,-1); }
+  .card:hover .orn-c, .card.touched .orn-c { opacity: .6; }
+  @media (prefers-reduced-motion: reduce) { .card .orn-c { transition: none; } }
+
+  .scene-obj { position: absolute; z-index: 1; width: clamp(160px, 20vw, 280px); height: auto; pointer-events: none;
+    filter: drop-shadow(0 30px 44px rgba(0,0,0,.5)); animation: objFloat 18s ease-in-out infinite; }
+  .scene-obj.right { right: -6%; top: -18px; }
+  @keyframes objFloat { 0%,100% { transform: rotate(-12deg) translateY(0) } 50% { transform: rotate(-9deg) translateY(-14px) } }
+  @media (max-width: 760px) { .scene-obj { width: 40vw; right: -12%; opacity: .85; } }
+  @media (prefers-reduced-motion: reduce) { .scene-obj { animation: none; } }
+
+  /* ---------- v3: samples hero must not own an empty screen ---------- */
+  .hero { min-height: auto !important; justify-content: flex-start !important;
+    padding: clamp(18px, 3vw, 34px) 0 clamp(18px, 2.6vw, 30px) !important; }
+  .hero h1 { font-size: clamp(38px, 7.4vw, 92px) !important; }
+  .stage { padding-top: clamp(14px, 2vw, 26px) !important; }
+  .scene-obj.right { width: clamp(280px, 42vw, 560px) !important; right: -16% !important; top: -70px !important; opacity: 1; }
+  .brand img, a.brand img { width: auto !important; height: clamp(34px, 4vw, 46px) !important; max-width: none; object-fit: contain; display: block; }
+  @media (max-width: 760px) {
+    .scene-obj.right { width: 74vw !important; right: -26% !important; top: -40px !important; opacity: .6; }
+  }
 </style>
 </head>
 <body>
+<svg id="orn-sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="o-star8" viewBox="0 0 120 120">
+  <g fill="none" stroke="currentColor" stroke-width="2.2">
+    <polygon points="111.74,81.43 81.43,111.74 38.57,111.74 8.26,81.43 8.26,38.57 38.57,8.26 81.43,8.26 111.74,38.57"/>
+    <path d="M60 4 116 60 60 116 4 60Z"/>
+    <path d="M20.4 20.4H99.6V99.6H20.4Z"/>
+    <polygon points="84.02,69.95 69.95,84.02 50.05,84.02 35.98,69.95 35.98,50.05 50.05,35.98 69.95,35.98 84.02,50.05" stroke-width="1.6" opacity=".8"/>
+  </g>
+  <g fill="currentColor"><circle cx="60" cy="60" r="3.6"/></g>
+</symbol><symbol id="o-corner" viewBox="0 0 120 120">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 64V4h60" stroke-width="3"/>
+    <path d="M16 70V16h54" stroke-width="1.4" opacity=".8"/>
+    <path d="M16 96C16 72 32 58 52 60c12 1 18 9 16 18-2 8-12 11-17 6-4-4-2-11 4-12" stroke-width="2.6"/>
+    <path d="M74 34c12 0 22 6 27 16" stroke-width="2"/>
+    <path d="M68 22c14-2 26 4 33 15" stroke-width="1.2" opacity=".55"/>
+  </g>
+  <g fill="currentColor">
+    <path d="M70 72c8-7 18-6 23 2-8 6-18 5-23-2Z"/>
+    <path d="M14 14 34 14 14 34Z" opacity=".9"/>
+    <circle cx="96" cy="52" r="2.6"/>
+    <circle cx="58" cy="100" r="2"/>
+  </g>
+</symbol><symbol id="o-band" viewBox="0 0 240 28"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 14 L28 4 L42 14 L28 24 Z"/><path d="M28 14 L42 14"/><path d="M42 14 L56 4 L70 14 L56 24 Z"/><path d="M56 14 L70 14"/><path d="M70 14 L84 4 L98 14 L84 24 Z"/><path d="M84 14 L98 14"/><path d="M98 14 L112 4 L126 14 L112 24 Z"/><path d="M112 14 L126 14"/><path d="M126 14 L140 4 L154 14 L140 24 Z"/><path d="M140 14 L154 14"/><path d="M154 14 L168 4 L182 14 L168 24 Z"/><path d="M168 14 L182 14"/><path d="M182 14 L196 4 L210 14 L196 24 Z"/><path d="M196 14 L210 14"/><path d="M210 14 L224 4 L238 14 L224 24 Z"/><path d="M224 14 L238 14"/></g><g fill="currentColor"><circle cx="28" cy="14" r="1.5"/><circle cx="56" cy="14" r="1.5"/><circle cx="84" cy="14" r="1.5"/><circle cx="112" cy="14" r="1.5"/><circle cx="140" cy="14" r="1.5"/><circle cx="168" cy="14" r="1.5"/><circle cx="196" cy="14" r="1.5"/><circle cx="224" cy="14" r="1.5"/></g></symbol><symbol id="o-divider" viewBox="0 0 600 44">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M10 22h210" stroke-width="1.6" opacity=".9"/>
+    <path d="M380 22h210" stroke-width="1.6" opacity=".9"/>
+    <path d="M236 22h46" stroke-width="1" opacity=".5"/>
+    <path d="M318 22h46" stroke-width="1" opacity=".5"/>
+    <polygon points="300,3 319,22 300,41 281,22" stroke-width="1.8"/>
+    <polygon points="300,11 311,22 300,33 289,22" stroke-width="1.2" opacity=".8"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="300" cy="22" r="3"/>
+    <circle cx="266" cy="22" r="2"/><circle cx="334" cy="22" r="2"/>
+    <circle cx="10" cy="22" r="2.2"/><circle cx="590" cy="22" r="2.2"/>
+  </g>
+</symbol><symbol id="o-desk" viewBox="0 0 360 260">
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 198h344" stroke-width="3.4"/>
+    <path d="M20 213h320" stroke-width="1.1" opacity=".35"/>
+    <path d="M58 192 148 176l9 22-92 16Z" stroke="#FDC403" stroke-width="2.6"/>
+    <path d="M84 186l14 16M108 182l14 16M132 178l13 15" stroke="#FDC403" stroke-width="1.1" opacity=".5"/>
+    <path d="M34 198c0-10 6-16 6-16s6 6 6 16Z" stroke-width="2.2"/>
+    <path d="M40 182c-9-6-13-15-10-23 8 4 12 12 10 23Z" stroke-width="2"/>
+    <path d="M41 182c8-7 10-17 6-25-7 6-9 15-6 25Z" stroke-width="2"/>
+    <path d="M242 198c0-30-3-52-16-64-10-9-22-11-31-6"/>
+    <path d="M242 198c12 0 22-5 27-14"/>
+    <path d="M195 128c-9 5-14 14-16 25"/>
+    <circle cx="176" cy="106" r="17"/>
+    <path d="M160 101c-2-15 10-23 22-19 10 3 14 12 11 21"/>
+    <circle cx="189" cy="88" r="6.5"/>
+    <circle cx="168" cy="106" r="5.4" stroke-width="2"/>
+    <circle cx="183" cy="106" r="5.4" stroke-width="2"/>
+    <path d="M173 106h5" stroke-width="2"/>
+    <path d="M159 112c-2 3-2 6 1 7" stroke-width="2"/>
+    <path d="M166 121c4 3 9 3 12 1" stroke-width="2"/>
+    <path d="M186 132c-14 6-28 14-38 20" stroke-width="3.2"/>
+    <path d="M148 152c-5 3-9 6-11 9" stroke-width="2.6"/>
+    <path d="M137 161 112 182" stroke="#FDC403" stroke-width="2.8"/>
+    <path d="M206 176h24v18h-24Z" stroke-width="2.4"/>
+    <path d="M230 180c6 0 8 3 8 6s-3 6-8 6" stroke-width="2"/>
+    <rect x="272" y="104" width="68" height="48" rx="3" stroke-width="2.8"/>
+    <path d="M295 108v40M318 108v40M276 128h60" stroke-width="1.1" opacity=".6"/>
+    <path d="M306 152v34" stroke-width="2.4"/>
+    <path d="M292 186h28" stroke-width="2.4"/>
+    <path d="M62 206 132 200" stroke-width="1.8" opacity=".7"/>
+    <path d="M240 190h34" stroke-width="2.2"/>
+  </g>
+  <use href="#o-star8" x="326" y="56" width="24" height="24" opacity=".55" color="#FDC403"/>
+</symbol></svg>
 <a class="skip" href="#gallery">تخطَّ إلى المعرض</a>
 <div id="scrub" aria-hidden="true"></div>
 <div id="aura" aria-hidden="true"></div>
 
 <div class="scene portal">
   <header class="bar">
+  <img class="scene-obj right" src="assets/brand/3d/slabs.webp" alt="" aria-hidden="true" width="1000" height="1000" />
     <div class="wrap row">
       <a class="brand" href="./index.html"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /></a>
       <div class="tools">
