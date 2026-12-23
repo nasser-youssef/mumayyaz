@@ -572,6 +572,9 @@
   .price-group li { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
   .price-group li b { font-weight: 700; white-space: nowrap; }
   .prices-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .prices .deposit { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 14px; color: var(--ink); }
+  .prices .deposit::before { content: "◆ "; color: var(--gold); }
 </style>
 </head>
 <body>
@@ -666,7 +669,6 @@
       <a href="assistant.html">Assistant</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn" href="tools.html">Tools</a>
     <a class="btn solid" href="#contact">Start a project</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="القائمة">
       <span></span>
@@ -1353,14 +1355,21 @@
       var name = document.createElement('span');
       name.textContent = it.name + (it.unit ? ' · ' + it.unit : '');
       var price = document.createElement('b');
-      price.textContent = 'من ' + it.from.toLocaleString('ar-EG') + ' ' + (data.currency || 'EGP');
+      price.textContent = 'من ' + it.from.toLocaleString('en-US') + ' ' + (data.currency || 'EGP');
       li.appendChild(name); li.appendChild(price);
       ul.appendChild(li);
     });
     sec.appendChild(ul);
     wrap.appendChild(sec);
   });
-  if (data.note) host.querySelector('.prices-note').textContent = data.note;
+  var noteEl = host.querySelector('.prices-note');
+  if (data.deposit && data.deposit.note) {
+    var dep = document.createElement('p');
+    dep.className = 'deposit';
+    dep.textContent = data.deposit.note;
+    host.appendChild(dep);
+  }
+  if (data.note) noteEl.textContent = data.note; else noteEl.remove();
   host.hidden = false;
 })();
 </script>

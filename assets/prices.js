@@ -1,32 +1,30 @@
 /* أسعار الخدمات — المصدر الوحيد للأرقام على الموقع.
-   published: false  =>  البلوك مايظهرش خالص (ولا رقم واحد بيتطبع).
-   لما الأرقام تتأكد: حطها في from (بالجنيه المصري) وخلي published: true.
-   ممنوع أي رقم مخترع: كل from لازم يكون راجع من تأكيد ناصر. */
+   غيّر الرقم هنا بس؛ البلوك على صفحة الخدمات بيتحدث لوحده.
+   الأرقام دي مؤكدة من ناصر بالجنيه المصري. ممنوع إضافة رقم مش موجود هنا. */
 window.MUMAYYAZ_PRICES = {
-  published: false,
+  published: true,
   currency: "EGP",
-  updated: "",
-  note: "",
+  updated: "2026-12-23",
+  deposit: { percent: 30, note: "العربون 30% عند بدء الشغل، والباقي عند التسليم." },
   groups: [
     { id: "design", label: "تصميم", items: [
-      { name: "بوستر", from: null, unit: "للتصميم" },
-      { name: "بانر", from: null, unit: "للتصميم" },
-      { name: "بروشور", from: null, unit: "للتصميم" },
-      { name: "كارت شخصي", from: null, unit: "للتصميم" },
-      { name: "لوجو", from: null, unit: "للتصميم" }
+      { name: "بوستر A3", from: 200, unit: "للتصميم" },
+      { name: "بوستر A2", from: 300, unit: "للتصميم" },
+      { name: "بروشور تريفولد — 6 لوحات", from: 700, unit: "للتصميم" },
+      { name: "تصميم باكدج — منتج واحد", from: 2000, unit: "للمنتج" },
+      { name: "لوجو", from: 1500, unit: "للتصميم" },
+      { name: "هوية كاملة", from: 5000, unit: "للبراند" }
     ]},
     { id: "social", label: "سوشيال ومحتوى", items: [
-      { name: "بوست سوشيال", from: null, unit: "للبوست" },
-      { name: "ريلز", from: null, unit: "للفيديو" }
+      { name: "بوست سوشيال", from: 150, unit: "للبوست" },
+      { name: "12 بوست في الشهر", from: 1500, unit: "شهريًا" },
+      { name: "20 بوست في الشهر", from: 2500, unit: "شهريًا" },
+      { name: "ريل لحد 60 ثانية", from: 700, unit: "للفيديو" },
+      { name: "مونتاج فيديو من 2 لـ 5 دقايق", from: 1500, unit: "للفيديو" }
     ]},
     { id: "docs", label: "عروض وملفات", items: [
-      { name: "عرض تقديمي", from: null, unit: "للعرض" },
-      { name: "سيرة ذاتية", from: null, unit: "للصفحة" }
-    ]},
-    { id: "assistant", label: "المساعد", items: [
-      { name: "اشتراك شهري — أساسي", from: null, unit: "شهريًا" },
-      { name: "اشتراك شهري — شغل", from: null, unit: "شهريًا" },
-      { name: "اشتراك شهري — مميز", from: null, unit: "شهريًا" }
+      { name: "عرض PowerPoint لحد 15 سلايد", from: 350, unit: "للعرض" },
+      { name: "PDF إلى Word — لحد 10 صفحات", from: 50, unit: "للملف" }
     ]}
   ]
 };
