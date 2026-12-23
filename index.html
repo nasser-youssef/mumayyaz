@@ -258,6 +258,21 @@
   }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
   .form-note { margin: 0; font-size: 13px; color: var(--dim); max-width: 52ch; }
+
+  .reach { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 24px 0 0; }
+  @media (min-width: 620px) { .reach { grid-template-columns: 1fr 1fr; } }
+  .reach-btn {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px;
+    text-decoration: none; color: var(--ink); border: 1px solid rgba(250,242,219,.18);
+    background: linear-gradient(160deg, rgba(250,242,219,.07), rgba(250,242,219,.02));
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .reach-btn:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 14px 30px -18px rgba(253,196,3,.9); }
+  .reach-btn svg { width: 26px; height: 26px; flex: none; stroke: var(--cyan); fill: none; stroke-width: 1.6; }
+  .reach-btn b { display: block; font-size: 15.5px; }
+  .reach-btn small { display: block; font-size: 12.5px; color: var(--muted); }
+  .reach-btn.wa svg { stroke: #4ADE80; }
+
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-note.ok { color: #FAF2DB; }
   .form-note.err { color: var(--pink); }
@@ -542,6 +557,17 @@
         <a class="btn gold" href="tel:+201554044718"><span class="lat">+20 155 404 4718</span></a>
       </div>
 
+
+      <div class="reach">
+        <a class="reach-btn wa" href="https://wa.me/201554044718?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%B4%D8%BA%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5.6 0 1.2-.5 1.2-1.1 0-.3-.9-.9-1.2-1-.4-.1-.7.6-1 .6-.9 0-2.5-1.6-2.5-2.5 0-.3.7-.6.6-1 0-.3-.6-1.2-1-1.2-.6 0-1.1.6-1.1 1.2Z"/></svg>
+          <span><b>واتساب</b><small dir="ltr">+20 155 404 4718</small></span>
+        </a>
+        <a class="reach-btn mail" href="mailto:nassernaser2418514@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B4%D8%BA%D9%84%20%D9%85%D9%86%20%D9%85%D9%85%D9%8A%D8%B2">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+          <span><b>إيميل</b><small dir="ltr">nassernaser2418514@gmail.com</small></span>
+        </a>
+      </div>
       <form class="brief" id="brief" novalidate>
         <div class="fields">
           <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
@@ -567,6 +593,10 @@
           <div class="field">
             <label for="f-contact">تليفون أو إيميل</label>
             <input id="f-contact" name="contact" type="text" autocomplete="email" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="f-phone">تليفون للاتصال <span style="color:var(--dim)">(اختياري)</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" />
           </div>
           <div class="field full">
             <label for="f-brief">المطلوب</label>
@@ -709,6 +739,18 @@
       var honey = form.elements.company ? form.elements.company.value : '';
       var contactField = document.getElementById('f-contact');
       var contact = contactField ? contactField.value.trim().slice(0, 120) : '';
+      var phoneField = document.getElementById('f-phone');
+      var phoneRaw = phoneField ? phoneField.value.replace(/[\s()\-.]/g, '').trim() : '';
+      var phone = '';
+      if (phoneRaw) {
+        if (!/^(?:\+20|0020|0)?1[0125]\d{8}$/.test(phoneRaw) && !/^\+?\d{8,15}$/.test(phoneRaw)) {
+          status.className = 'form-note err';
+          status.textContent = 'رقم التليفون شكله مش مظبوط. اكتبه زي 01012345678 أو +201012345678.';
+          phoneField.focus();
+          return;
+        }
+        phone = phoneRaw;
+      }
 
       if (!name || !brief || !contact) {
         status.className = 'form-note err';
@@ -746,7 +788,8 @@
           name: name,
           contact: contact,
           service: service,
-          message: brief + (when ? '\n\nالوقت المطلوب: ' + when : ''),
+          message: brief + (when ? '\n\nالوقت المطلوب: ' + when : '') + (phone ? '\n\nتليفون: ' + phone : ''),
+          phone: phone || null,
           source: 'site'
         })
       }).then(function (response) {
