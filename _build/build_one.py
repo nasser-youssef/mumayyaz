@@ -79,7 +79,7 @@ for sid in ['work','tools']:
         idx = idx[:a] + idx[b:]
 
 # nav links become in-page anchors
-for old,new in [('./work.html','#sec-work'),('./tools.html','#sec-tools'),('./assistant.html','#assistant')]:
+for old,new in [('./work.html','#sec-work'),('./tools.html','#sec-tools'),('./assistant.html','#sec-assistant')]:
     idx=idx.replace('href="%s"'%old,'href="%s"'%new)
 
 css_asst=css_tools.replace('#sec-tools','#sec-assistant')
