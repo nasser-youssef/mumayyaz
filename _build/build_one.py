@@ -94,5 +94,87 @@ override += '''
 #sec-assistant .asst-lead { font-size: clamp(18px,4vw,26px); line-height: 1.4; margin: 0 0 26px; max-width: 34ch; color: #fff; }
 '''
 idx=idx.replace('</head>','<style id="one-page">\n'+css_work+'\n'+css_tools+'\n'+css_asst+'\n'+override+'\n</style>\n</head>')
+
+# ---- horizontal track: the panels sit side by side, the nav moves between them
+track_css = """
+#track { display: flex; flex-direction: row; direction: ltr; height: 100vh; height: 100dvh;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; scrollbar-width: none; }
+#track::-webkit-scrollbar { display: none; }
+#track > main { display: contents !important; }
+.panel { direction: rtl; flex: 0 0 100vw; width: 100vw; height: 100vh; height: 100dvh;
+  overflow-y: auto; overflow-x: hidden; scroll-snap-align: start; scroll-snap-stop: always;
+  position: relative; -webkit-overflow-scrolling: touch; }
+.panel > * { max-width: 100%; }
+#track > *:not(.panel):not(main) { display: none !important; }
+#sec-work.panel .hero { height: 100%; min-height: 0; }
+#sec-work.panel .bg-video { height: 100%; min-height: 0; }
+#sec-tools.panel .hero3d, #sec-assistant.panel .hero3d { min-height: 100%; height: auto; }
+html, body { height: 100%; overflow: hidden; }
+"""
+track_js = """
+<script>
+(function () {
+  var track = document.getElementById('track');
+  if (!track) return;
+  var panels = [].slice.call(track.querySelectorAll('.panel'));
+  function idxOf(el) { return panels.indexOf(el); }
+  function go(i, push) {
+    i = Math.max(0, Math.min(panels.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    if (push !== false) { try { history.pushState({ panel: i }, '', '#' + (panels[i].id || '')); } catch (e) {} }
+  }
+  function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var t = id && document.getElementById(id);
+    if (!t) return;
+    var p = t.closest('.panel');
+    if (!p) return;
+    e.preventDefault();
+    go(idxOf(p));
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.target.matches('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(current() + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current() - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(panels.length - 1); }
+  });
+  window.addEventListener('popstate', function (e) {
+    var st = e.state && typeof e.state.panel === 'number' ? e.state.panel : null;
+    if (st === null) {
+      var h = location.hash.slice(1), t = h && document.getElementById(h);
+      st = t && t.closest('.panel') ? idxOf(t.closest('.panel')) : 0;
+    }
+    track.scrollTo({ left: st * track.clientWidth, behavior: 'auto' });
+  });
+  window.addEventListener('resize', function () {
+    track.scrollTo({ left: current() * track.clientWidth, behavior: 'auto' });
+  });
+  var h0 = location.hash.slice(1), t0 = h0 && document.getElementById(h0);
+  if (t0 && t0.closest('.panel')) track.scrollTo({ left: idxOf(t0.closest('.panel')) * track.clientWidth, behavior: 'auto' });
+  try { history.replaceState({ panel: current() }, ''); } catch (e) {}
+})();
+</script>
+"""
+idx = idx.replace('<div class="mmz-asme" id="top"', '<div class="mmz-asme panel" id="top"', 1)
+idx = idx.replace('<section id="sec-work" class="mmz-sec', '<section id="sec-work" class="mmz-sec panel', 1)
+idx = idx.replace('<section id="sec-tools" class="mmz-sec', '<section id="sec-tools" class="mmz-sec panel', 1)
+idx = idx.replace('<section id="sec-assistant" class="mmz-sec', '<section id="sec-assistant" class="mmz-sec panel', 1)
+for sid in ['manifesto','services','process','contact']:
+    idx = idx.replace('<section id="%s" class="wrap"' % sid, '<section id="%s" class="wrap panel"' % sid, 1)
+_f = idx.rfind('<footer>')
+if _f != -1:
+    idx = idx[:_f] + '<footer class="panel">' + idx[_f+len('<footer>'):]
+idx = idx.replace('</head>', '<style id="track-css">' + track_css + '</style>\n</head>', 1)
+idx = idx.replace('</body>', track_js + '</body>', 1)
+import re as _r2
+idx = _r2.sub(r'(<body[^>]*>)', r'\1<div id="track">', idx, count=1)
+_b = idx.rfind('</body>')
+idx = idx[:_b] + '</div>' + idx[_b:]
+
 open('index-one.html','w',encoding='utf-8').write(idx)
 print('written', len(idx))
