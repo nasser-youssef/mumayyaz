@@ -11,7 +11,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="مُمَيّز" />
 <meta property="og:locale" content="ar_EG" />
-<meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/index.html" />
+<meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/" />
+<link rel="canonical" href="https://nasser-youssef.github.io/mumayyaz/" />
 <meta property="og:title" content="مُمَيّز | مكان واحد لكل شغل التصميم والملفات اللي محتاجه" />
 <meta property="og:description" content="مُمَيّز: فيديوهات، تصميم، عروض وجداول، أبحاث وتقارير، شغل تعليمي، وصفحات ومواقع. تصميم خاص بيك لوحدك ومش بيتكرر." />
 <meta property="og:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
@@ -324,7 +325,10 @@
   .contact-card .cta { display: flex; flex-wrap: wrap; gap: 10px; }
   .contact-card .note { margin: 18px 0 0; font-size: 13.5px; color: var(--dim); }
 
-  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; }
+  /* the footer sits on the light field, so its text has to be dark: it was
+     inheriting the old cream ink and was invisible on the cream page */
+  footer { border-top: 1px solid rgba(19,19,19,.14); padding: 26px 0 40px; color: rgba(19,19,19,.62); }
+  footer .foot { color: rgba(19,19,19,.62); }
   .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 13px; color: var(--dim); }
 
 
@@ -613,6 +617,12 @@
   @media (max-width: 400px) {
     .hero h1 { font-size: 27px !important; max-width: 19ch; }
   }
+  .mmz-me { margin: 12px 0 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end; /* the assistant launcher owns the bottom-left corner */
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+  .mmz-me a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: .78; }
+  .mmz-me a:hover { opacity: 1; }
+  .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
 </style>
 
 <style id="cream-theme">
@@ -1297,7 +1307,12 @@ body { background: #FAF2DB !important; }
   <div class="wrap foot">
     <span>&copy; 2026 مُمَيّز</span>
     <span>الشغل بيتعمل يدوي</span>
+    <p class="mmz-me">
+      <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
+    </p>
   </div>
+
 </footer>
 
 <script src="assets/work/manifest.js"></script>

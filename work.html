@@ -12,6 +12,7 @@
 <meta property="og:site_name" content="مُمَيّز" />
 <meta property="og:locale" content="ar_EG" />
 <meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/work.html" />
+<link rel="canonical" href="https://nasser-youssef.github.io/mumayyaz/work.html" />
 <meta property="og:title" content="نماذج مُمَيّز | بوسترات، عروض، بروشورات وأكتر" />
 <meta property="og:description" content="نماذج تصميم من مُمَيّز للاختيار: بوسترات، عروض تقديمية، بروشورات، بانرات، كروت شخصية، لوجوهات، فيديو ومواد تعليمية. اختار اتجاه وبنصمم شغلك عليه." />
 <meta property="og:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
@@ -372,6 +373,12 @@
     .bar .tools a[href$="#contact"], .bar .tools a[href$="#services"] { display: none; }
   }
   html, body { max-width: 100%; overflow-x: hidden; }
+  .mmz-me { margin: 12px 0 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end; /* the assistant launcher owns the bottom-left corner */
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+  .mmz-me a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: .78; }
+  .mmz-me a:hover { opacity: 1; }
+  .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
 </style>
 </head>
 <body>
@@ -494,7 +501,12 @@
     <div class="wrap">
       <span>مُمَيّز — الزقازيق، مصر.</span>
       <a href="./index.html#contact">اطلب شغلك</a>
-    </div>
+      <p class="mmz-me">
+      <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
+    </p>
+  </div>
+
   </footer>
 </div>
 

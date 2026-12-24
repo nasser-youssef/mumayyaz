@@ -14,6 +14,7 @@
 <meta property="og:site_name" content="مُمَيّز" />
 <meta property="og:locale" content="ar_EG" />
 <meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/assistant.html" />
+<link rel="canonical" href="https://nasser-youssef.github.io/mumayyaz/assistant.html" />
 <meta property="og:title" content="المساعد — مُمَيّز" />
 <meta property="og:description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
 <meta property="og:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
@@ -140,6 +141,12 @@
   /* nothing may be cut at the narrowest phones: drop one pill per step */
   @media (max-width: 430px) { .bar nav a[href$="./work.html"] { display: none; } }
   @media (max-width: 350px) { .bar nav a[href$="./tools.html"] { display: none; } }
+  .mmz-me { margin: 12px 0 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end; /* the assistant launcher owns the bottom-left corner */
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+  .mmz-me a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: .78; }
+  .mmz-me a:hover { opacity: 1; }
+  .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
 </style>
 </head>
 <body>
@@ -227,7 +234,12 @@
       <a href="./tools.html">Tools</a>
       <a href="./index.html#contact">Contact</a>
     </nav>
+    <p class="mmz-me">
+      <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
+    </p>
   </div>
+
 </footer>
 <script src="assets/tiles.js" defer></script>
 </body>
