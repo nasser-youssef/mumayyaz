@@ -8,9 +8,9 @@ def body_inner(fn):
 idx=open('_build/base-index.html',encoding='utf-8').read()
 CSP_UNION=("default-src 'none'; img-src 'self' blob: data:; "
  "media-src 'self' https://d8j0ntlcm91z4.cloudfront.net blob:; "
- "style-src 'self' 'unsafe-inline' https://db.onlinewebfonts.com; "
- "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; "
- "font-src 'self' https://db.onlinewebfonts.com; "
+ "style-src 'self' 'unsafe-inline'; "
+ "script-src 'self' 'unsafe-inline'; "
+ "font-src 'self'; "
  "connect-src 'self' blob: https://rgakboerwjsqhogdkevo.supabase.co; "
  "form-action 'none'; base-uri 'none'; frame-ancestors 'none'; worker-src 'self' blob:")
 idx=re.sub(r'content="default-src[^"]*"', 'content="'+CSP_UNION+'"', idx, count=1)

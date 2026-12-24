@@ -1,0 +1,16 @@
+/* Helvetica Now Display - self-hosted (CC BY 4.0, www.OnlineWebFonts.Com).
+   Same family names the templates' :root variables ask for. */
+@font-face {
+  font-family: 'HelveticaNowDisplay-Medium';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(5ac3fe7c6abd2f62067f266d89671492.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'HelveticaNowDisplayW01-Rg';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(1aa3377e489837a26d019bba501e779d.woff2) format('woff2');
+}
