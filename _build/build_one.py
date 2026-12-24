@@ -5,7 +5,7 @@ def body_inner(fn):
     src=open(fn,encoding='utf-8').read()
     return re.search(r'<body[^>]*>(.*)</body>', src, re.S).group(1)
 
-idx=open('index.html',encoding='utf-8').read()
+idx=open('_build/base-index.html',encoding='utf-8').read()
 CSP_UNION=("default-src 'none'; img-src 'self' blob: data:; "
  "media-src 'self' https://d8j0ntlcm91z4.cloudfront.net blob:; "
  "style-src 'self' 'unsafe-inline' https://db.onlinewebfonts.com; "
@@ -66,9 +66,16 @@ new_sections = ('<section id="sec-work" class="mmz-sec v2 v2work" aria-label="ا
                 + assistant)
 
 # insert the two sections where the old work/tools summary sections were
-start=idx.index('  <section id="work" class="wrap">')
-end=idx.index('  <section id="process" class="wrap">')
-idx = idx[:start] + new_sections + idx[end:]
+# the new sections go straight after the hero, in his order: work, tools,
+# assistant, then manifesto, services, process, contact
+anchor=idx.index('  <section id="manifesto" class="wrap">')
+idx = idx[:anchor] + new_sections + idx[anchor:]
+# the old summary blocks for work and tools are replaced by the real sections
+for sid in ['work','tools']:
+    tag='  <section id="%s" class="wrap">'%sid
+    if tag in idx:
+        a=idx.index(tag); b=idx.index('  </section>', a)+len('  </section>\n')
+        idx = idx[:a] + idx[b:]
 
 # nav links become in-page anchors
 for old,new in [('./work.html','#sec-work'),('./tools.html','#sec-tools'),('./assistant.html','#assistant')]:
