@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,follow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مُمَيّز — تصميم وملفات بتتعمل بيد</title>
+<meta name="description" content="مُمَيّز: استوديو مستقل للتصميم والملفات والفيديو. تصميم بيد، تسليم في ميعاده، والزقازيق، مصر." />
+<meta name="theme-color" content="#F2F0EC" />
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="مُمَيّز" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/" />
+<link rel="canonical" href="https://nasser-youssef.github.io/mumayyaz/" />
+<meta property="og:title" content="مُمَيّز — تصميم وملفات بتتعمل بيد" />
+<meta property="og:description" content="استوديو مستقل للتصميم والملفات والفيديو. تصميم بيد، تسليم في ميعاده." />
+<meta property="og:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="referrer" content="no-referrer" />
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<link rel="stylesheet" href="assets/fonts/plex.css" />
+<style>
+  :root {
+    --field: #F2F0EC;
+    --field-2: #EDE9E2;
+    --ink: #131313;
+    --muted: #6E6459;
+    --dim: rgba(19,19,19,.46);
+    --line: rgba(19,19,19,.14);
+    --red: #B3111C;
+    --cream: #FAF2EC;
+    --sans: "Plex Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --pad: clamp(18px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--field); color: var(--ink); font-family: var(--sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--pad); }
+
+  /* ---------- top bar ---------- */
+  header.bar { position: fixed; inset-inline: 0; top: 0; z-index: 40;
+    background: rgba(242,240,236,.78); backdrop-filter: blur(14px) saturate(1.05);
+    border-bottom: 1px solid transparent; transition: border-color .3s ease, background .3s ease; }
+  header.bar.solid { border-bottom-color: var(--line); }
+  .bar-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; }
+  .brand img { height: clamp(26px, 3vw, 34px); width: auto; display: block; }
+  .nav { display: flex; align-items: center; gap: 8px; }
+  .nav a { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    direction: ltr; text-decoration: none; color: var(--ink); border: 1px solid rgba(19,19,19,.22);
+    background: rgba(255,255,255,.5); padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+  .nav a:hover { border-color: var(--ink); background: #fff; transform: translateY(-1px); }
+  .nav a.cta { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .nav a.cta:hover { background: #000; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column;
+    justify-content: center; padding-top: clamp(72px, 9vw, 104px); padding-bottom: clamp(28px, 5vw, 56px); }
+  .micro { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--dim); direction: ltr; }
+  .micro-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .micro-col { max-width: 26ch; line-height: 1.7; }
+
+  .mark { position: relative; margin: clamp(14px, 2.4vw, 30px) 0 0; }
+  .mark-txt { font-size: min(25vw, 350px); line-height: .8; letter-spacing: -.03em;
+    margin: 0; text-align: center; font-weight: 600; will-change: transform; }
+  /* the subject sits under the wordmark and overlaps its lower edge, never its top */
+  .stage { position: relative; height: clamp(230px, 30vh, 330px); margin-top: clamp(-120px, -8vw, -30px); z-index: 2; }
+  .subject { position: absolute; left: 50%; top: 0; width: min(34vw, 380px); height: auto;
+    transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 30px 44px rgba(19,19,19,.16));
+    animation: float 9s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0) } 50% { transform: translateX(-50%) translateY(-12px) } }
+  @media (prefers-reduced-motion: reduce) { .subject { animation: none; } }
+
+  .hero-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 8px; }
+  @media (max-width: 760px) { .hero-foot .micro { display: none; } }
+  .hero-copy { max-width: 34ch; }
+  .hero-copy p { margin: 0 0 18px; font-size: clamp(15px, 1.6vw, 18px); color: var(--muted); }
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border-radius: 999px;
+    padding: 13px 22px; font-size: 14.5px; font-weight: 600; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--cream); transition: transform .2s ease, background .2s ease; }
+  .btn:hover { transform: translateY(-1px); background: #000; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(19,19,19,.28); }
+  .btn.ghost:hover { background: #fff; }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(46px, 6.4vw, 88px) 0; position: relative; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: clamp(24px, 4vw, 44px); }
+  .sec-head h2 { margin: 0; font-size: clamp(26px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -.01em; }
+  .sec-head .idx { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; color: var(--dim); direction: ltr; }
+
+  .services { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (min-width: 720px) { .services { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .services { grid-template-columns: repeat(3, 1fr); } }
+  .service { background: var(--field); padding: clamp(18px, 2.6vw, 30px); display: flex; flex-direction: column; gap: 10px;
+    transition: background .25s ease; }
+  .service:hover { background: #fff; }
+  .service .n { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--dim); direction: ltr; }
+  .service h3 { margin: 0; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.2; }
+  .service p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .strip { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2vw, 20px); }
+  @media (min-width: 900px) { .strip { grid-template-columns: repeat(4, 1fr); } }
+  .strip a { display: block; text-decoration: none; }
+  .strip figure { margin: 0; }
+  .strip img { width: 100%; height: clamp(150px, 22vw, 300px); object-fit: contain; display: block;
+    border: 1px solid var(--line); background: #fff; padding: 8px; transition: transform .3s ease; }
+  .strip a:hover img { transform: translateY(-3px); }
+  .strip figcaption { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--dim); margin-top: 8px; direction: ltr; }
+
+  .lines { border-top: 1px solid var(--line); }
+  .lines a { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .lines a:hover .t { color: var(--red); }
+  .lines .t { font-size: clamp(17px, 2vw, 22px); transition: color .2s ease; }
+  .lines .m { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; color: var(--dim); direction: ltr; }
+
+  /* contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr; gap: clamp(22px, 4vw, 46px); }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: .9fr 1.1fr; } }
+  .reach { display: grid; gap: 10px; margin-bottom: 20px; align-content: start; grid-auto-rows: min-content; }
+  .reach-btn { display: flex; align-items: center; gap: 12px; text-decoration: none; border: 1px solid var(--line);
+    background: #fff; padding: 13px 16px; border-radius: 14px; transition: transform .2s ease, border-color .2s ease; }
+  .reach-btn:hover { transform: translateY(-1px); border-color: rgba(19,19,19,.3); }
+  .reach-btn svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .reach-btn b { display: block; font-size: 14.5px; }
+  .reach-btn small { display: block; color: var(--dim); font-size: 12px; }
+  .brief .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .brief .field.full { grid-column: 1 / -1; }
+  @media (max-width: 620px) { .brief .fields { grid-template-columns: 1fr; } }
+  .brief label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+  .brief input, .brief select, .brief textarea { width: 100%; padding: 11px 13px; border-radius: 11px;
+    border: 1px solid rgba(19,19,19,.2); background: #fff; color: var(--ink); font-family: var(--sans); font-size: 14.5px; }
+  .brief textarea { resize: vertical; }
+  .hp { position: absolute; inset-inline-start: -9999px; }
+  .send { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+  .form-note { margin: 0; font-size: 12.5px; color: var(--dim); }
+  .form-note.err { color: var(--red); }
+  .form-note.ok { color: #2C6B3A; }
+  .note { font-size: 12.5px; color: var(--dim); }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: rgba(19,19,19,.62); font-size: 13px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .mmz-me { margin: 12px 0 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end; flex: 1 1 100%;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+  .mmz-me a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: .78; }
+  .mmz-me a:hover { opacity: 1; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* phone */
+  @media (max-width: 760px) {
+    .bar-row { flex-wrap: nowrap; gap: 8px; }
+    .nav { gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { font-size: 9.5px; padding: 7px 10px; }
+    .nav a[href$="#services"], .nav a[href="#contact"]:not(.cta) { display: none; }
+    .mark-txt { font-size: min(34vw, 190px); }
+    .stage { height: 56vw; margin-top: -10vw; }
+    .subject { width: min(56vw, 230px); }
+    .hero { min-height: auto; padding-top: 92px; }
+    .hero-foot { margin-top: 22px; }
+  }
+  @media (max-width: 380px) {
+    .nav a[href$="./tools.html"] { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap bar-row">
+    <a class="brand" href="./index-v2.html" aria-label="مُمَيّز"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /></a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="./work.html">Work</a>
+      <a href="./tools.html">Tools</a>
+      <a href="./assistant.html">Assistant</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#contact">ابدأ مشروع</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="top" aria-label="مُمَيّز">
+    <div class="micro-row">
+      <div class="micro micro-col">مُمَيّز® — استوديو مستقل<br>تصميم · ملفات · فيديو</div>
+      <div class="micro micro-col" style="text-align:end">ZAGAZIG, EG<br>EST. 2024 — WORKING 2026</div>
+    </div>
+
+    <div class="mark">
+      <h1 class="mark-txt" id="mark">مُمَيّز</h1>
+    </div>
+    <div class="stage">
+      <img class="subject" src="assets/brand/3d/ring-cubes.png?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
+    </div>
+
+    <div class="hero-foot">
+      <div class="micro micro-col" style="text-align:start">01 — HOME<br>SCROLL ↓</div>
+      <div class="hero-copy reveal">
+        <p>تصميم وملفات وفيديو، بتتعمل بيد واحدة وبتركيز على التفاصيل. مفيش قوالب، ومفيش حاجة بتطلع قبل ما تتشاف.</p>
+        <div class="acts">
+          <a class="btn" href="./work.html">شوف الشغل</a>
+          <a class="btn ghost" href="#contact">ابدأ مشروع</a>
+        </div>
+      </div>
+      <div class="micro micro-col" style="text-align:end">مُمَيّز® 2026</div>
+    </div>
+  </section>
+
+  <section id="services" class="wrap">
+    <div class="sec-head reveal">
+      <h2>الخدمات</h2>
+      <span class="idx">02 — SERVICES</span>
+    </div>
+    <div class="services reveal">
+      <div class="service"><span class="n">01</span><h3>فيديوهات</h3><p>مونتاج وريلز وفيديوهات قصيرة، بصوت وصورة نضيفة.</p></div>
+      <div class="service"><span class="n">02</span><h3>تصميم</h3><p>بوسترات وبروشورات وهويات، من الفكرة للتسليم.</p></div>
+      <div class="service"><span class="n">03</span><h3>عروض وجداول</h3><p>عروض تقديمية وجداول بتوصل المعلومة من غير لف.</p></div>
+      <div class="service"><span class="n">04</span><h3>ملفات وتقارير</h3><p>تقارير ومستندات منسّقة وجاهزة للطباعة.</p></div>
+      <div class="service"><span class="n">05</span><h3>شغل تعليمي</h3><p>مواد تعليمية وملخصات للطلاب والمدرسين.</p></div>
+      <div class="service"><span class="n">06</span><h3>صفحات ومواقع</h3><p>صفحة واحدة بتقول اللي عندك، وبسرعة.</p></div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <div class="sec-head reveal">
+      <h2>نماذج</h2>
+      <span class="idx">03 — SELECTED</span>
+    </div>
+    <div class="strip reveal">
+      <a href="./work.html"><figure><img src="assets/work/poster/poster-01-ramen-600.jpg" alt="بوستر رامن" loading="lazy" /><figcaption>POSTER — RAMEN</figcaption></figure></a>
+      <a href="./work.html"><figure><img src="assets/work/brochure/brochure-01-pizza-ar-800.jpg" alt="بروشور مطعم بيتزا" loading="lazy" /><figcaption>BROCHURE — PIZZA</figcaption></figure></a>
+      <a href="./work.html"><figure><img src="assets/work/poster/poster-02-cookies-600.jpg" alt="بوستر كوكيز" loading="lazy" /><figcaption>POSTER — COOKIES</figcaption></figure></a>
+      <a href="./work.html"><figure><img src="assets/work/brochure/brochure-02-skin-clinic-800.jpg" alt="بروشور عيادة جلدية" loading="lazy" /><figcaption>BROCHURE — CLINIC</figcaption></figure></a>
+    </div>
+  </section>
+
+  <section id="tools" class="wrap">
+    <div class="sec-head reveal">
+      <h2>أدوات</h2>
+      <span class="idx">04 — TOOLS</span>
+    </div>
+    <div class="lines reveal">
+      <a href="./tools.html"><span class="t">صور إلى PDF، دمج، تقسيم، ضغط</span><span class="m">PDF · IMAGES</span></a>
+      <a href="./tools.html"><span class="t">تكبير الصور وتحسينها</span><span class="m">UPSCALE</span></a>
+      <a href="./assistant.html"><span class="t">المساعد: أدوات بالاشتراك</span><span class="m">ASSISTANT</span></a>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="sec-head reveal">
+      <h2>تواصل</h2>
+      <span class="idx">05 — CONTACT</span>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        <p style="margin:0 0 18px;color:var(--muted)">وهنقولك على طول ينفع ولا لأ، وكام يوم ياخد، وبكام، قبل ما نبدأ أي حاجة.</p>
+        <div class="reach">
+          <a class="reach-btn" href="https://wa.me/201554044718?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%B4%D8%BA%D9%84%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5.6 0 1.2-.5 1.2-1.1 0-.3-.9-.9-1.2-1-.4-.1-.7.6-1 .6-.9 0-2.5-1.6-2.5-2.5 0-.3.7-.6.6-1 0-.3-.6-1.2-1-1.2-.6 0-1.1.6-1.1 1.2Z"/></svg>
+            <span><b>واتساب</b><small>افتح الشات على طول</small></span>
+          </a>
+          <a class="reach-btn" href="mailto:nassernaser2418514@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B4%D8%BA%D9%84%20%D9%85%D9%86%20%D9%85%D9%85%D9%8A%D8%B2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+            <span><b>إيميل</b><small dir="ltr">nassernaser2418514@gmail.com</small></span>
+          </a>
+        </div>
+        <p class="note">مُمَيّز — الزقازيق، مصر.</p>
+      </div>
+      <form class="brief" id="brief" novalidate>
+        <div class="fields">
+          <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
+          <div class="field"><label for="f-name">اسمك</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required /></div>
+          <div class="field"><label for="f-service">الخدمة</label>
+            <select id="f-service" name="service">
+              <option>فيديوهات</option><option>تصميم</option><option>عروض وجداول</option>
+              <option>ملفات وتقارير</option><option>شغل تعليمي</option><option>صفحات ومواقع</option>
+            </select></div>
+          <div class="field"><label for="f-when">محتاجه امتى؟</label><input id="f-when" name="when" type="text" maxlength="40" placeholder="مثلاً: خلال أسبوع" /></div>
+          <div class="field"><label for="f-contact">تليفون أو إيميل</label><input id="f-contact" name="contact" type="text" autocomplete="email" maxlength="120" required /></div>
+          <div class="field full"><label for="f-brief">المطلوب</label><textarea id="f-brief" name="brief" rows="4" maxlength="800" required></textarea></div>
+        </div>
+        <div class="send">
+          <button class="btn" type="submit">ابعت الطلب</button>
+          <p class="form-note" id="form-status" role="status" aria-live="polite">الطلب بيوصل لمُمَيّز على طول. بياناتك بتستخدم للرد عليك بس.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 مُمَيّز</span>
+    <span>الشغل بيتعمل يدوي</span>
+    <p class="mmz-me">
+      <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/supabase-config.js"></script>
+<script>
+(function () {
+  var bar = document.getElementById('bar');
+  var mark = document.getElementById('mark');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function onScroll() {
+    var y = window.scrollY || 0;
+    bar.classList.toggle('solid', y > 8);
+    if (!reduced && mark && y < window.innerHeight) {
+      mark.style.transform = 'translateY(' + (y * 0.06) + 'px)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { io.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
+  }
+
+  /* brief form: same validation and endpoint as the live page */
+  var form = document.getElementById('brief');
+  if (!form) return;
+  var status = document.getElementById('form-status');
+  var startedAt = Date.now();
+  var busy = false;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (busy) return;
+    var name = form.elements.name.value.trim().slice(0, 60);
+    var service = form.elements.service.value;
+    var when = form.elements.when.value.trim().slice(0, 40);
+    var brief = form.elements.brief.value.trim().slice(0, 800);
+    var honey = form.elements.company ? form.elements.company.value : '';
+    var contact = document.getElementById('f-contact').value.trim().slice(0, 120);
+    if (!name || !brief || !contact) {
+      status.className = 'form-note err';
+      status.textContent = 'اكتب اسمك ووسيلة تواصل والمطلوب.';
+      return;
+    }
+    if (honey) { status.className = 'form-note err'; status.textContent = 'الرسالة مااتبعتتش. جرّب تاني.'; return; }
+    if (Date.now() - startedAt < 2500) { status.className = 'form-note err'; status.textContent = 'استنى ثانية وحاول تبعت تاني.'; return; }
+    var db = window.MUMAYYAZ_DB;
+    if (!db || !db.url) {
+      status.className = 'form-note err';
+      status.textContent = 'الإرسال مش متاح دلوقتي. ابعت على واتساب.';
+      return;
+    }
+    var button = form.querySelector('button[type=submit]');
+    busy = true; button.disabled = true;
+    status.className = 'form-note'; status.textContent = 'بيتبعت…';
+    fetch(db.url + '/rest/v1/requests', {
+      method: 'POST',
+      headers: { 'apikey': db.anonKey, 'Authorization': 'Bearer ' + db.anonKey, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({
+        name: name, contact: contact, service: service,
+        message: brief + (when ? '\n\nالوقت المطلوب: ' + when : ''),
+        source: 'site'
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      status.className = 'form-note ok'; status.textContent = 'وصلت. هيرد عليك في أقرب وقت.';
+      form.reset(); startedAt = Date.now();
+    }).catch(function () {
+      status.className = 'form-note err'; status.textContent = 'الإرسال مافيش. جرّب تاني، أو ابعت على واتساب.';
+    }).then(function () { busy = false; button.disabled = false; });
+  });
+})();
+</script>
+<script src="assets/assistant.js"></script>
+</body>
+</html>
