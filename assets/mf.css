@@ -107,3 +107,21 @@ body.mf-motion .stagger.in > * { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---------- the frame glows: neon rim on the nav pill and the hero card ----------
+   One accent, held to the two surfaces he reads as frames. Everything else stays
+   quiet so the page reads organised. Steady (no pulse) under prefers-reduced-motion. */
+@keyframes mf-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(179,17,28,.42), 0 0 14px rgba(179,17,28,.16), inset 0 0 0 1px rgba(255,255,255,.30); }
+  50%      { box-shadow: 0 0 0 1px rgba(253,196,3,.62), 0 0 26px rgba(179,17,28,.40), 0 0 46px rgba(253,196,3,.20), inset 0 0 0 1px rgba(255,255,255,.55); }
+}
+.mf-nav.glass, .asme-pill.glass, .fl-pills a.solid, body.v2work .filters .strip {
+  animation: mf-glow 6.5s ease-in-out infinite;
+}
+.mf-nav.glass { border: 1px solid rgba(179,17,28,.22); }
+@media (prefers-reduced-motion: reduce) {
+  .mf-nav.glass, .asme-pill.glass, .fl-pills a.solid, body.v2work .filters .strip {
+    animation: none;
+    box-shadow: 0 0 0 1px rgba(179,17,28,.34), 0 0 20px rgba(179,17,28,.22);
+  }
+}
