@@ -24,8 +24,54 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src https://rgakboerwjsqhogdkevo.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net; style-src 'self' 'unsafe-inline' https://db.onlinewebfonts.com; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; font-src 'self' https://db.onlinewebfonts.com; connect-src https://rgakboerwjsqhogdkevo.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" />
 <meta name="referrer" content="no-referrer" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { corePlugins: { preflight: false } };</script>
+<style id="asme-source">
+  /* ---- asme-hero.html, their own code ---- */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+  }
+  .mmz-asme { min-height: 100vh; background: #000; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .mmz-asme .asme-logo { display: flex; align-items: center; gap: .5rem; color: #fff; font-weight: 600; font-size: 1.125rem; }
+  .mmz-asme .asme-logo span.mk { font-size: 1.4rem; line-height: 1; }
+  .mmz-asme .asme-mark-font { font-family: 'Instrument Serif', serif; }
+  /* our loop is a cream-field render where theirs was dark: a scrim keeps their white type legible */
+  .mmz-asme nav, .mmz-asme > div { position: relative; z-index: 2; }
+  /* the rest of the page, on the file's black field */
+  body.mmz-black { background: #000; color: #fff; }
+  body.mmz-black .wrap { color: #fff; }
+  body.mmz-black .sec-head h2, body.mmz-black .service h3, body.mmz-black .step h3,
+  body.mmz-black #manifesto p.m-big, body.mmz-black .t, body.mmz-black .mmz-me a { color: #fff; }
+  body.mmz-black #manifesto p, body.mmz-black .service p, body.mmz-black .step p,
+  body.mmz-black .lede, body.mmz-black footer, body.mmz-black .more a { color: rgba(255,255,255,.66); }
+  body.mmz-black .idx, body.mmz-black .service .s-note, body.mmz-black .step .n { color: rgba(255,255,255,.45); }
+  body.mmz-black .service, body.mmz-black .step { background: #070707; }
+  body.mmz-black .services, body.mmz-black .steps { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.10); }
+  body.mmz-black .more a, body.mmz-black .mmz-me a { border-bottom-color: rgba(255,255,255,.35); }
+  body.mmz-black footer { border-top-color: rgba(255,255,255,.12); }
+  body.mmz-black .strip figure { background: #0b0b0b; }
+  body.mmz-black .lines a { color: #fff; border-color: rgba(255,255,255,.12); }
+  body.mmz-black .contact-grid input, body.mmz-black .contact-grid select, body.mmz-black .contact-grid textarea { background: #0b0b0b; color: #fff; border-color: rgba(255,255,255,.16); }
+  body.mmz-black .reach-btn { background: #0b0b0b; color: #fff; border-color: rgba(255,255,255,.16); }
+</style>
 <link rel="stylesheet" href="assets/fonts/fonts.css" />
 <link rel="stylesheet" href="assets/fonts/plex.css" />
 <style>
@@ -189,61 +235,71 @@
 <link rel="stylesheet" href="assets/mf.css" />
 <link rel="stylesheet" href="assets/fonts/instrument.css" />
 <link rel="stylesheet" href="assets/asme.css" />
+<link rel="stylesheet" href="assets/ornament.css" />
 </head>
-<body>
-<video class="mf-bg" src="assets/brand/3d/loop.mp4?v=3" poster="assets/brand/3d/loop-poster.jpg?v=3" muted playsinline preload="auto" aria-hidden="true"></video>
-<nav class="mf-nav glass" aria-label="أقسام الموقع">
-  <a class="mf-logo" href="./"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /><span class="star" aria-hidden="true">✳︎</span></a>
-  <div class="mf-links">
-    <a href="./work.html">Work</a><span class="sep">,</span>
-    <a href="./tools.html">Tools</a><span class="sep">,</span>
-    <a href="./assistant.html">Assistant</a><span class="sep">,</span>
-    <a href="#services">Services</a><span class="sep">,</span>
-    <a href="#contact">Contact</a>
-  </div>
-  <a class="mf-cta" href="#contact">ابدأ مشروع</a>
-  <button class="mf-burger" id="mfBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mfOv"><i></i><i></i><i></i></button>
-</nav>
-<div class="mf-ov" id="mfOv">
-  <a href="./work.html">Work</a>
-  <a href="./tools.html">Tools</a>
-  <a href="./assistant.html">Assistant</a>
-  <a href="#services">Services</a>
-  <a href="#contact" class="u">Contact</a>
-</div>
-
+<body class="mmz-black">
 <main>
-  <section class="hero asme wrap" id="top" aria-label="مُمَيّز">
-    <div class="asme-hero" data-enter>
-      <p class="mf-intro">مُمَيّز® — كل حاجة بتتعمل بإيد، من غير قوالب، ومن غير AI</p>
-      <h1 class="asme-mark" id="mark">مُمَيّز</h1>
-      <p class="asme-serif">Built by hand, <em>for you</em>.</p>
+<div class="mmz-asme" id="top">
+  <video id="bgVideo" muted playsinline style="opacity: 0"
+         class="absolute inset-0 w-full h-full object-cover translate-y-[17%]">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4" type="video/mp4" />
+  </video>
+    <div class="orn orn-frame" aria-hidden="true"></div><div class="orn orn-dots" aria-hidden="true"></div>
 
-      <form class="asme-pill glass" id="heroForm" novalidate>
-        <input id="heroEmail" type="email" inputmode="email" autocomplete="email" dir="ltr"
-               placeholder="your@email.com" aria-label="إيميلك" maxlength="120" />
-        <button type="submit" aria-label="كمّل للبريف">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  <nav dir="ltr" class="relative z-20 pl-6 pr-6 py-6">
+    <div class="liquid-glass rounded-full px-6 py-3 flex items-center justify-between max-w-5xl mx-auto">
+      <div class="flex items-center gap-8">
+        <a href="./" class="asme-logo"><span class="mk" aria-hidden="true">✳︎</span><span>مُمَيّز</span></a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="./work.html" class="text-white/80 hover:text-white transition-colors text-sm font-medium">Work</a>
+          <a href="./tools.html" class="text-white/80 hover:text-white transition-colors text-sm font-medium">Tools</a>
+          <a href="./assistant.html" class="text-white/80 hover:text-white transition-colors text-sm font-medium">Assistant</a>
+          <a href="#services" class="text-white/80 hover:text-white transition-colors text-sm font-medium">Services</a>
+          <a href="#contact" class="text-white/80 hover:text-white transition-colors text-sm font-medium">Contact</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="text-white text-sm font-medium hover:text-white/80 transition-colors">تواصل</a>
+        <a href="#contact" class="liquid-glass rounded-full px-6 py-2 text-white text-sm font-medium hover:bg-white/5 transition-colors">ابدأ مشروع</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center -translate-y-[20%]">
+    <h1 dir="ltr" class="asme-mark-font text-5xl md:text-6xl lg:text-7xl text-white mb-8 tracking-tight">
+      Built by hand, for you.
+    </h1>
+
+    <div class="w-full max-w-xl space-y-4">
+      <form id="heroForm" novalidate class="liquid-glass rounded-full pl-6 pr-2 py-2 flex items-center gap-3">
+        <input id="heroEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="120"
+               placeholder="your@email.com"
+               class="flex-1 bg-transparent border-none outline-none text-white placeholder:text-white/40 text-base" />
+        <button type="submit" aria-label="كمّل للبريف" class="bg-white rounded-full p-3 text-black hover:bg-white/90 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
       </form>
 
-      <p class="asme-note">سيب إيميلك وأنا أرد عليك بنفسي. مفيش رسايل تسويق، وبريف كامل لو حبيت.</p>
-      <a class="asme-manifesto glass" href="#manifesto">البيان</a>
+      <p class="text-white text-sm leading-relaxed px-4">سيب إيميلك وأنا أرد عليك بنفسي. مفيش رسايل تسويق، وبريف كامل لو حبيت.</p>
 
-      <div class="asme-social">
-        <a class="glass" href="https://github.com/nasser-youssef" rel="me noopener" target="_blank" aria-label="GitHub">
-          <svg class="fill" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.3 1.1 2.9.9.1-.7.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
-        </a>
-        <a class="glass" href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M6 9v9"/><circle cx="6" cy="5.5" r="1.4"/><path d="M11 18v-5a3 3 0 0 1 6 0v5"/><path d="M11 9v9"/></svg>
-        </a>
-        <a class="glass" href="https://wa.me/201554044718" rel="noopener" target="_blank" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.7 9.2c.3 2.6 2.5 4.8 5.1 5.1.5 0 1-.4 1-1l-.2-.9-1.6-.5-.7.8c-1-.4-1.8-1.2-2.2-2.2l.8-.7-.5-1.6-.9-.2c-.6 0-1 .5-.8 1.2Z"/></svg>
-        </a>
+      <div class="flex justify-center">
+        <a href="#manifesto" class="liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium hover:bg-white/5 transition-colors">البيان</a>
       </div>
-      <p class="mf-type" data-type="VIDEO · DESIGN · DECKS · REPORTS · TEACHING" aria-hidden="true"></p>
     </div>
-  </section>
+  </div>
+
+  <div class="relative z-10 flex justify-center gap-4 pb-12">
+    <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank" aria-label="GitHub" class="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.3 1.1 2.9.9.1-.7.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .4.3.7 1 .7 2v3c0 .3.2.6.7.5A10.1 10.1 0 0 0 22 12.2C22 6.6 17.5 2 12 2Z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank" aria-label="LinkedIn" class="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9v9"/><circle cx="6" cy="5.5" r="1.4"/><path d="M11 18v-5a3 3 0 0 1 6 0v5"/><path d="M11 9v9"/></svg>
+    </a>
+    <a href="https://wa.me/201554044718" rel="noopener" target="_blank" aria-label="WhatsApp" class="liquid-glass rounded-full p-4 text-white/80 hover:text-white hover:bg-white/5 transition-all">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.7 9.2c.3 2.6 2.5 4.8 5.1 5.1.5 0 1-.4 1-1l-.2-.9-1.6-.5-.7.8c-1-.4-1.8-1.2-2.2-2.2l.8-.7-.5-1.6-.9-.2c-.6 0-1 .5-.8 1.2Z"/></svg>
+    </a>
+  </div>
+</div>
 
   <section id="manifesto" class="wrap">
     <div class="sec-head reveal">
@@ -354,6 +410,7 @@
 </main>
 
 <div class="mf-run" aria-hidden="true"><div class="mf-run__track"><span>مُمَيّز</span><span><b>·</b></span><span>فيديو</span><span><b>·</b></span><span>تصميم</span><span><b>·</b></span><span>عروض</span><span><b>·</b></span><span>تقارير</span><span><b>·</b></span><span>تعليمي</span><span><b>·</b></span><span>صفحات</span><span><b>·</b></span><span>مُمَيّز</span><span><b>·</b></span><span>فيديو</span><span><b>·</b></span><span>تصميم</span><span><b>·</b></span><span>عروض</span><span><b>·</b></span><span>تقارير</span><span><b>·</b></span><span>تعليمي</span><span><b>·</b></span><span>صفحات</span><span><b>·</b></span></div></div>
+<div class="wrap orn-rule" aria-hidden="true"><span>&#10035;&#65038;</span></div>
 <footer>
   <div class="wrap">
     <p>مُمَيّز — الزقازيق، مصر. <a href="./#contact">اطلب شغلك</a></p>
@@ -468,10 +525,56 @@
   .more a { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
   body.mf-motion .mf-enter > h1, body.mf-motion .mf-enter > .asme-serif, body.mf-motion .mf-enter > .mf-intro { opacity: 1; animation: none; }
 </style>
+<script>
+  (function () {
+    var video = document.getElementById('bgVideo');
+    var rafId = 0, fadingOut = false;
+    function cancelFade() { cancelAnimationFrame(rafId); rafId = 0; }
+    function fadeIn() {
+      cancelFade(); fadingOut = false;
+      var startOpacity = parseFloat(video.style.opacity) || 0;
+      var remaining = (1 - startOpacity) * 500;
+      if (remaining <= 0) { video.style.opacity = '1'; return; }
+      var start = performance.now();
+      function step(now) {
+        var progress = Math.min((now - start) / remaining, 1);
+        video.style.opacity = String(startOpacity + (1 - startOpacity) * progress);
+        if (progress < 1) rafId = requestAnimationFrame(step);
+      }
+      rafId = requestAnimationFrame(step);
+    }
+    function fadeOut() {
+      cancelFade();
+      var startOpacity = parseFloat(video.style.opacity) || 1;
+      var remaining = startOpacity * 500;
+      if (remaining <= 0) { video.style.opacity = '0'; return; }
+      var start = performance.now();
+      function step(now) {
+        var progress = Math.min((now - start) / remaining, 1);
+        video.style.opacity = String(startOpacity * (1 - progress));
+        if (progress < 1) rafId = requestAnimationFrame(step);
+      }
+      rafId = requestAnimationFrame(step);
+    }
+    video.addEventListener('timeupdate', function () {
+      if (!video.duration) return;
+      if (video.duration - video.currentTime <= 0.55 && !fadingOut) { fadingOut = true; fadeOut(); }
+    });
+    video.addEventListener('ended', function () {
+      cancelFade(); video.style.opacity = '0'; fadingOut = false;
+      setTimeout(function () { video.currentTime = 0; video.play(); fadeIn(); }, 100);
+    });
+    video.style.opacity = '0';
+    function handleCanPlay() { video.play(); fadeIn(); }
+    if (video.readyState >= 3) handleCanPlay();
+    else video.addEventListener('canplay', handleCanPlay, { once: true });
+  })();
+</script>
 <script src="assets/mf.js" defer></script>
 <style id="mf-vt">
   /* a single title identity per page so the headlines morph into each other */
   .hero h1, .asme-mark, .fl-stage h1 { view-transition-name: mmz-title; }
 </style>
+<style id="skip-fix">.skip{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;left:0 !important;right:auto !important;inset-inline-start:0 !important}.skip:focus{width:auto;height:auto;clip-path:none;margin:0;padding:8px 14px;z-index:99}</style>
 </body>
 </html>

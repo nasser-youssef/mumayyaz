@@ -1,0 +1,24 @@
+/* مُمَيّز — hand-built ornament. Hairlines, corner ticks, dot fields and the brand's
+   star, drawn in CSS and inline SVG so they cost no requests and no layout shift. */
+.orn { position: absolute; pointer-events: none; }
+.orn-frame { inset: 14px; border: 1px solid currentColor; opacity: .30; }
+.orn-frame::before, .orn-frame::after {
+  content: ''; position: absolute; width: 22px; height: 22px; border: 1px solid currentColor; }
+.orn-frame::before { inset-inline-start: -1px; inset-block-start: -1px; border-inline-end: 0; border-block-end: 0; }
+.orn-frame::after { inset-inline-end: -1px; inset-block-end: -1px; border-inline-start: 0; border-block-start: 0; }
+.orn-dots { inset: 0; opacity: .16;
+  background-image: radial-gradient(currentColor 1px, transparent 1.2px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 62%); }
+.orn-grid { inset: 0; opacity: .13;
+  background-image: linear-gradient(currentColor 1px, transparent 1px),
+                    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse at 18% 82%, #000 0%, transparent 58%);
+  mask-image: radial-gradient(ellipse at 18% 82%, #000 0%, transparent 58%); }
+.orn-star { position: absolute; pointer-events: none; opacity: .55; }
+.orn-rule { display: flex; align-items: center; gap: 10px; color: currentColor; opacity: .45; }
+.orn-rule::before, .orn-rule::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .55; }
+.orn-rule span { font-size: 11px; letter-spacing: .3em; }
+@media (max-width: 640px) { .orn-dots { background-size: 13px 13px; } .orn-grid { background-size: 48px 48px; } }
