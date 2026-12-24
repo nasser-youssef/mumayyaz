@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>/* tile transition: hide the body for the first frames only when a tile transition
+   is actually arriving, with a safety timer so the page can never stay hidden */
+(function(){try{var t=+sessionStorage.getItem('mmz:tiles')||0;if(t&&Date.now()-t<5000){document.documentElement.classList.add('mmz-entering');setTimeout(function(){document.documentElement.classList.remove('mmz-entering');},1500);}}catch(e){}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>المساعد — مُمَيّز</title>
+<meta name="description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="مُمَيّز" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/assistant.html" />
+<link rel="canonical" href="https://nasser-youssef.github.io/mumayyaz/assistant.html" />
+<meta property="og:title" content="المساعد — مُمَيّز" />
+<meta property="og:description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
+<meta property="og:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="مُمَيّز: كل شغل التصميم والملفات اللي محتاجه في مكان واحد" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="المساعد — مُمَيّز" />
+<meta name="twitter:description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
+<meta name="twitter:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
+<style>
+  :root {
+    --bg: #B3111C; --deep: #7d0b13; --ink: #FAF2DB; --muted: rgba(250,242,219,.74);
+    --navy: #121328; --gold: #FDC403; --line: rgba(250,242,219,.18);
+    --sans: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+    line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: min(100% - 36px, 1080px); margin-inline: auto; }
+  .skip { position: absolute; inset-inline-start: -9999px; }
+  .skip:focus { inset-inline-start: 12px; top: 12px; background: var(--ink); color: var(--navy);
+    padding: 8px 14px; border-radius: 8px; z-index: 50; }
+
+  header.bar { position: sticky; top: 0; z-index: 30; background: rgba(179,17,28,.94);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+  .bar .row { display: flex; align-items: center; gap: 16px; padding: 10px 0; }
+  .brand img { height: 44px; width: auto; display: block; }
+  .bar nav { display: flex; gap: 16px; flex-wrap: wrap; margin-inline-start: auto; align-items: center; }
+  .bar nav a { text-decoration: none; font-size: 14.5px; color: var(--muted); }
+  .bar nav a:hover, .bar nav a[aria-current="page"] { color: var(--ink); }
+  .bar nav a.cta { background: var(--gold); color: var(--navy); font-weight: 700;
+    padding: 7px 15px; border-radius: 999px; }
+
+  main { padding: clamp(22px, 4vw, 46px) 0 70px; }
+  h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lede { font-size: clamp(15px, 1.7vw, 18px); color: var(--muted); max-width: 46ch; margin: 0 0 22px; }
+
+  .first { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 860px) { .first { grid-template-columns: 1.15fr .85fr; gap: 30px; } }
+
+  .start { background: rgba(18,19,40,.55); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; }
+  .start .price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; }
+  .start .price b { font-size: 22px; }
+  .start .price span { color: var(--muted); font-size: 14px; }
+  .start .note { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 12px 22px;
+    font-weight: 700; font-size: 15.5px; background: var(--gold); color: var(--navy); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-inline-start: 8px; }
+
+  .split { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 34px 0 0; }
+  @media (min-width: 720px) { .split { grid-template-columns: 1fr 1fr; } }
+  .half { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .half h2 { font-size: 16px; margin: 0 0 6px; letter-spacing: .01em; }
+  .half p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .half.hands h2 { color: var(--gold); }
+  .half.machine h2 { color: #8fd0ff; }
+
+  .does { margin: 34px 0 0; }
+  .does h2 { font-size: 20px; margin: 0 0 12px; }
+  .does ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .does ul { grid-template-columns: 1fr 1fr; } }
+  .does li { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .does li b { color: var(--gold); font-weight: 700; }
+  .does li small { display: block; color: var(--muted); font-size: 13px; }
+
+  .tiers { margin: 34px 0 0; }
+  .tiers h2 { font-size: 20px; margin: 0 0 6px; }
+  .tiers p.sub { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
+  .tier-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .tier-grid { grid-template-columns: repeat(3, 1fr); } }
+  .tier { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: rgba(18,19,40,.35); }
+  .tier h3 { margin: 0 0 4px; font-size: 16px; }
+  .tier .amt { font-size: 20px; font-weight: 700; color: var(--ink); }
+  .tier .amt small { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+  .tier ul { margin: 10px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; }
+
+  .honest { margin: 30px 0 0; border-inline-start: 3px solid var(--gold); padding-inline-start: 14px;
+    color: var(--muted); font-size: 14.5px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: 14px; }
+  footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+
+  /* ---- light-field language, same as the hero, work and tools ---- */
+  :root { --bg:#F2F0EC; --deep:#EDEAE3; --ink:#131313; --muted:#6E6459; --navy:#131313; --gold:#B3111C;
+    --line:rgba(19,19,19,.16); --mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  body { background:
+      radial-gradient(900px 520px at 88% -12%, rgba(179,17,28,.05), transparent 62%),
+      radial-gradient(760px 480px at 4% -6%, rgba(19,19,19,.035), transparent 70%),
+      var(--bg); color: var(--ink); }
+  header.bar { background: rgba(242,240,236,.82); border-bottom-color: rgba(19,19,19,.12); }
+  .bar nav a { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    direction: ltr; color: var(--ink); border: 1px solid rgba(19,19,19,.22); background: rgba(255,255,255,.55);
+    padding: 8px 15px; border-radius: 999px; text-decoration: none; }
+  .bar nav a:hover, .bar nav a[aria-current="page"] { border-color: #131313; background: #fff; color: #131313; }
+  .bar nav a.cta { background: #131313; color: #FAF2EC; border-color: #131313; }
+  .skip:focus { background: #131313; color: #FAF2EC; }
+  h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.08; letter-spacing: -.02em; }
+  .start, .tier { background: #FBF9F4; border-color: rgba(19,19,19,.12);
+    box-shadow: 0 18px 40px -34px rgba(19,19,19,.55); }
+  .btn { background: #131313; color: #FAF2EC; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(19,19,19,.22); }
+  .half, .does li { border-color: rgba(19,19,19,.12); }
+  .half.machine h2 { color: #6E6459; }
+  .micro { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); direction: ltr; text-align: left; margin: 16px 0 0; }
+  /* the plan card drops to the headline's baseline instead of floating at the top */
+  .first { align-items: end; }
+  .start { align-self: end; }
+  @media (max-width: 760px) {
+    .first { align-items: start; }
+    .bar .row { flex-wrap: nowrap; gap: 8px; }
+    .bar nav { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .bar nav::-webkit-scrollbar { display: none; }
+    .bar nav a[href$="#contact"]:not(.cta), .bar nav a[href$="#services"] { display: none; }
+    .bar nav a { font-size: 9.5px; padding: 7px 11px; white-space: nowrap; flex: none; }
+  }
+  /* nothing may be cut at the narrowest phones: drop one pill per step */
+  @media (max-width: 430px) { .bar nav a[href$="./work.html"] { display: none; } }
+  @media (max-width: 350px) { .bar nav a[href$="./tools.html"] { display: none; } }
+  .mmz-me { margin: 12px 0 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end; /* the assistant launcher owns the bottom-left corner */
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+  .mmz-me a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: .78; }
+  .mmz-me a:hover { opacity: 1; }
+  .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
+</style>
+  <meta name="robots" content="noindex,follow" />
+  <link rel="stylesheet" href="assets/v2-skin.css" />
+<style id="v2felt">
+  /* tools.html / assistant.html — the 3d-character-studio composition: one mascot
+     alone on the field, a small mono line over a big headline, small pills under it,
+     and the mascot leaning toward the pointer. Palette stays ours. */
+  body.v2felt { background: var(--field); }
+  body.v2felt header.bar { position: fixed; inset-inline: 0; top: 0; }
+  body.v2felt main { padding-top: clamp(84px, 9vw, 104px); }
+  .fl-stage { position: relative; text-align: center; padding: clamp(8px, 2vw, 22px) 0 clamp(26px, 4vw, 46px); }
+  .fl-mascot { display: block; margin: 0 auto clamp(6px, 1.6vw, 16px);
+    width: min(30vw, 260px); height: auto; transform-style: preserve-3d;
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 26px 40px rgba(19,19,19,.14)); }
+  .fl-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--dim); direction: ltr; margin: 0 0 14px; }
+  body.v2felt h1 { margin: 0 auto clamp(10px, 1.6vw, 16px); max-width: 22ch; text-wrap: balance;
+    font-size: clamp(34px, 6vw, 76px); line-height: 1.04; letter-spacing: -.025em; }
+  body.v2felt h1 em { color: var(--red); font-style: normal; }
+  body.v2felt .lede { margin: 0 auto 18px; max-width: 46ch; color: var(--muted);
+    font-size: clamp(14.5px, 1.6vw, 17px); }
+  .fl-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 clamp(18px, 3vw, 30px); }
+  .fl-pills a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: #fff; color: var(--ink); border: 1px solid rgba(19,19,19,.14); border-radius: 999px;
+    padding: 9px 18px; font-size: 13.5px; font-weight: 600; white-space: nowrap;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+  .fl-pills a:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); transform: translateY(-1px); }
+  .fl-pills a.solid { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .fl-pills a.solid:hover { background: #000; }
+  .fl-pills a.ghost { background: transparent; border-color: rgba(19,19,19,.24); }
+  body.v2felt .micro-row { max-width: 720px; margin-inline: auto; }
+  body.v2felt .privacy { display: inline-flex; margin: 0 auto 18px; }
+  /* the content under the stage: hairline surfaces, no shadows */
+  body.v2felt .grid { gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  body.v2felt .tool { border: 0; border-radius: 0; box-shadow: none; background: var(--field); padding: clamp(18px, 2.4vw, 28px); }
+  body.v2felt .tool:hover { background: #fff; }
+  body.v2felt .tool h2 { font-size: clamp(17px, 1.9vw, 21px); }
+  body.v2felt .tool h2 svg { stroke: var(--red); }
+  body.v2felt .grid > .group { background: var(--field-2); border-bottom: 1px solid var(--line); margin: 0;
+    padding: 10px clamp(18px, 2.4vw, 28px); font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--dim); }
+  body.v2felt input[type=file], body.v2felt select, body.v2felt input[type=text],
+  body.v2felt input[type=number] { border-radius: 3px; border-color: var(--line); }
+  body.v2felt button.go { border-radius: 999px; background: var(--ink); }
+  body.v2felt .result { border-radius: 3px; }
+  /* assistant surfaces */
+  body.v2felt .start, body.v2felt .tier, body.v2felt .half, body.v2felt .does li {
+    border-radius: 3px; background: #fff; border-color: var(--line); box-shadow: none; }
+  body.v2felt .half.hands h2, body.v2felt .half.machine h2 { color: var(--red); }
+  body.v2felt .does li b { color: var(--red); }
+  body.v2felt .btn { border-radius: 999px; background: var(--ink); color: var(--cream); }
+  body.v2felt .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px; margin: clamp(34px, 5vw, 60px) 0 clamp(18px, 2.6vw, 28px); }
+  body.v2felt .sec-head h2 { margin: 0; font-size: clamp(22px, 3vw, 36px); letter-spacing: -.015em; }
+  body.v2felt .sec-head .idx { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--dim); direction: ltr; }
+  body.v2felt .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(19,19,19,.24); }
+  body.v2felt footer { border-top: 1px solid var(--line); margin-top: clamp(28px, 4vw, 52px); }
+  @media (max-width: 760px) {
+    .fl-mascot { width: min(46vw, 190px); }
+    body.v2felt h1 { font-size: clamp(30px, 9vw, 44px); }
+    body.v2felt .nav-home, body.v2felt .nav-svc, body.v2felt .nav-contact { display: none; }
+  }
+  /* on the narrowest phones keep two links so the bar is never empty */
+  @media (max-width: 430px) { body.v2felt .nav-tools { display: none; } }
+</style>
+</head>
+<body class="v2 v2felt v2assist">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="bar">
+  <div class="wrap row">
+    <a class="brand" href="./v2.html"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /></a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a class="nav-home" href="./v2.html">Home</a>
+      <a class="nav-svc" href="./v2.html#services">Services</a>
+      <a class="nav-work" href="./v2-work.html">Work</a>
+      <a class="nav-tools" href="./v2-tools.html">Tools</a>
+      <a class="nav-assist" href="./v2-assistant.html" aria-current="page">Assistant</a>
+      <a class="nav-contact" href="./v2.html#contact">Contact</a>
+      <a class="cta" href="./v2.html#contact">ابدأ مشروع</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="fl-stage reveal">
+  <img class="fl-mascot" src="assets/brand/3d/ring-cubes.png?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
+  <p class="fl-kicker">AI TOOLS · MONTHLY · YOUR HAND</p>
+  <h1>المساعد: <em>AI</em> بيشتغل ليك انت.</h1>
+  <p class="lede">ارفع شغلك، والمساعد يرتّب النص، يعدّل الصور، ويجهّز العروض. انت بتقود، وهو بينفّذ.</p>
+  <div class="fl-pills">
+    <a class="solid" href="./v2.html#contact">اطلب المساعد</a>
+    <a href="./v2-tools.html">شوف الأدوات</a>
+    <a class="ghost" href="#tiers-h">الباقات</a>
+  </div>
+  </section>
+
+  <div class="split reveal">
+    <div class="half hands">
+      <h2>التصميم بيده</h2>
+      <p>كل تصميم على الموقع ده handmade، من غير <bdi dir="ltr">AI</bdi>. بيده، على مقاسك.</p>
+    </div>
+    <div class="half machine">
+      <h2>المساعد بيد الآلة</h2>
+      <p>ده الجزء اللي بتستخدم فيه <bdi dir="ltr">AI</bdi> بنفسك: أدوات بتشتغل ليك، جوه المتصفح، باشتراك شهري.</p>
+    </div>
+  </div>
+
+  <div class="sec-head reveal">
+    <h2 id="does-h">بيعمل إيه</h2>
+    <span class="idx">01 · DOES</span>
+  </div>
+  <section class="does reveal" aria-labelledby="does-h">
+    <ul>
+      <li><span><b>يرتّب النص</b><small>يجيب الفكرة في سطور قصيرة، ويظبط العنوان.</small></span></li>
+      <li><span><b>يعدّل الصور</b><small>يشيل الخلفية، يحسّن الصورة، ويطلعها PNG نضيف.</small></span></li>
+      <li><span><b>يجهّز العروض</b><small>عرض من صفحتين لخمسة، من نصك انت.</small></span></li>
+      <li><span><b>يجاوب على شغل</b><small>أسئلة سريعة عن الملفات والمقاسات والطباعة.</small></span></li>
+    </ul>
+  </section>
+
+  <div class="sec-head reveal">
+    <h2 id="tiers-h">الباقات</h2>
+    <span class="idx">02 · PLANS</span>
+  </div>
+  <section class="tiers reveal" aria-labelledby="tiers-h">
+    <p class="sub">التلات باقات جاهزة، والأرقام بتتحط قبل الإطلاق.</p>
+    <div class="tier-grid">
+      <div class="tier">
+        <h3>أساسي</h3>
+        <p class="amt"><small>شهريًا</small></p>
+        <ul><li>أدوات الصور</li><li>ترتيب النص</li></ul>
+      </div>
+      <div class="tier">
+        <h3>شغل</h3>
+        <p class="amt"><small>شهريًا</small></p>
+        <ul><li>كل أدوات الأساسي</li><li>تجهيز العروض</li><li>معاينة على منتج</li></ul>
+      </div>
+      <div class="tier">
+        <h3>مميز</h3>
+        <p class="amt"><small>شهريًا</small></p>
+        <ul><li>كل حاجة في شغل</li><li>نقد التصميم</li><li>أولوية في الرد</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="honest reveal">اللي مش هيشتغل مش هنكتبه. كل أداة على الموقع بتشتغل في متصفحك، ومفيش ملف بيطلع من جهازك.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>مُمَيّز — <a href="./v2.html">الرئيسية</a> · باقات شهرية، والأرقام بتتظبط قبل الإطلاق.</p>
+    <p class="mmz-me">
+      <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
+    </p>
+  </div>
+
+</footer>
+<script src="assets/tiles.js" defer></script>
+<script>
+(function(){
+  var m = document.querySelector('.fl-mascot');
+  var stage = document.querySelector('.fl-stage');
+  if (!m || !stage) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
+  var raf = null, tx = 0, ty = 0;
+  function apply() { raf = null; m.style.setProperty('--rx', tx.toFixed(2) + 'deg'); m.style.setProperty('--ry', ty.toFixed(2) + 'deg'); }
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    tx = -ny * 7; ty = nx * 10;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
+})();
+</script>
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  document.documentElement.classList.add('v2js');
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>

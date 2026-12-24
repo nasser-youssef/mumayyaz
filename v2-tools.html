@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>أدوات مُمَيّز | PDF وصور — كل حاجة جوه المتصفح</title>
+<meta name="description" content="أدوات مجانية تشتغل جوه المتصفح: صور إلى PDF، دمج وتقسيم وتدوير صفحات PDF، ضغط الملفات والصور، تكبير الصور. مفيش ملف بيطلع من جهازك." />
+<meta name="theme-color" content="#F2F0EC" />
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="مُمَيّز" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/tools.html" />
+<link rel="canonical" href="https://nasser-youssef.github.io/mumayyaz/tools.html" />
+<meta property="og:title" content="أدوات مُمَيّز | PDF وصور — كل حاجة جوه المتصفح" />
+<meta property="og:description" content="أدوات مجانية تشتغل جوه المتصفح: صور إلى PDF، دمج وتقسيم وتدوير صفحات PDF، ضغط الملفات والصور، تكبير الصور. مفيش ملف بيطلع من جهازك." />
+<meta property="og:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="مُمَيّز: كل شغل التصميم والملفات اللي محتاجه في مكان واحد" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="أدوات مُمَيّز | PDF وصور — كل حاجة جوه المتصفح" />
+<meta name="twitter:description" content="أدوات مجانية تشتغل جوه المتصفح: صور إلى PDF، دمج وتقسيم وتدوير صفحات PDF، ضغط الملفات والصور، تكبير الصور. مفيش ملف بيطلع من جهازك." />
+<meta name="twitter:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' blob:; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; worker-src 'self' blob:" />
+<script>/* tile transition: hide the body for the first frames only when a tile transition
+   is actually arriving, with a safety timer so the page can never stay hidden */
+(function(){try{var t=+sessionStorage.getItem('mmz:tiles')||0;if(t&&Date.now()-t<5000){document.documentElement.classList.add('mmz-entering');setTimeout(function(){document.documentElement.classList.remove('mmz-entering');},1500);}}catch(e){}})();</script>
+<meta name="referrer" content="no-referrer" />
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<link rel="stylesheet" href="assets/fonts/plex.css" />
+<style>
+  :root {
+    --bg:#F2F0EC; --line:rgba(19,19,19,.16); --ink:#131313; --muted:#6E6459; --dim:rgba(19,19,19,.46);
+    --yellow:#B3111C; --red:#B3111C; --card:#FBF9F4; --cream:#FAF2EC;
+    --sans:"Plex Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --wrap: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(179,17,28,.05), transparent 62%),
+      radial-gradient(760px 480px at 4% -6%, rgba(19,19,19,.035), transparent 70%),
+      var(--bg);
+    color: var(--ink); font-family: var(--sans); line-height: 1.75; -webkit-font-smoothing: antialiased;
+  }
+  a { color: #A3111C; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 18px; }
+  header.bar {
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+    background: rgba(242,240,236,.82); border-bottom: 1px solid rgba(19,19,19,.12);
+  }
+  .bar .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand img { height: 30px; width: auto; display: block; }
+  
+  .back { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; direction: ltr;
+    text-decoration: none; color: var(--ink); border: 1px solid rgba(19,19,19,.22); background: rgba(255,255,255,.55);
+    padding: 8px 15px; border-radius: 999px; }
+  .back:hover { border-color: var(--ink); background: rgba(255,255,255,.9); }
+  h1 { font-size: clamp(30px, 6.4vw, 64px); line-height: 1.12; letter-spacing: -.015em; margin: 30px 0 12px; }
+  .micro { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--dim); direction: ltr; text-align: left; margin: 18px 0 0; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0 0 6px; }
+  .privacy {
+    display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 30px;
+    padding: 8px 14px; border-radius: 999px; font-size: 13px;
+    background: rgba(255,255,255,.7); border: 1px solid rgba(19,19,19,.16); color: var(--ink);
+  }
+  .privacy b { color: var(--yellow); font-weight: 700; }
+  .grid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-bottom: 30px; }
+  @media (min-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
+  .grid > .group { grid-column: 1 / -1; margin: 10px 0 -4px; padding-bottom: 8px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid rgba(19,19,19,.16); }
+  .bar-nav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 760px) {
+    /* one row that fits whole on a phone: services and contact are covered by the
+       home page and the start-a-project button, so they step out here */
+    .bar .row { flex-wrap: nowrap; gap: 8px; align-items: center; }
+    .bar-nav { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .bar-nav::-webkit-scrollbar { display: none; }
+    .bar-nav a[href$="#contact"], .bar-nav a[href$="#services"] { display: none; }
+    .back { font-size: 9.5px; padding: 7px 11px; letter-spacing: .08em; white-space: nowrap; flex: none; }
+  }
+  .tool { background: var(--card); border: 1px solid rgba(19,19,19,.12); border-radius: 20px; padding: 20px;
+    box-shadow: 0 18px 40px -34px rgba(19,19,19,.55); }
+  .tool h2 { font-size: 19px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .tool h2 svg { width: 22px; height: 22px; stroke: var(--yellow); fill: none; stroke-width: 1.7; }
+  .tool p.hint { margin: 0 0 14px; color: var(--dim); font-size: 13.5px; }
+  label.f { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 5px; }
+  input[type=file] {
+    width: 100%; padding: 12px; border-radius: 12px; border: 1px dashed rgba(19,19,19,.28);
+    background: #fff; color: var(--ink); font-family: var(--sans); font-size: 14px;
+  }
+  input[type=file]::file-selector-button {
+    font-family: var(--sans); font-size: 13px; margin-inline-end: 10px; padding: 7px 13px;
+    border-radius: 9px; border: 0; background: var(--ink); color: var(--cream); font-weight: 700; cursor: pointer;
+  }
+  .opts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .opts > div { flex: 1 1 140px; }
+  select, input[type=text], input[type=number] {
+    width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid rgba(19,19,19,.18);
+    background: #fff; color: var(--ink); font-family: var(--sans); font-size: 14.5px;
+  }
+  input[type=range] { width: 100%; accent-color: #131313; }
+  button.go {
+    margin-top: 16px; width: 100%; padding: 13px 18px; border: 0; border-radius: 13px;
+    background: var(--ink); color: var(--cream); font-family: var(--sans); font-size: 15.5px; font-weight: 700; cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  button.go:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 26px -14px rgba(19,19,19,.7); }
+  button.go:disabled { opacity: .55; cursor: progress; }
+  .status { margin-top: 12px; font-size: 13.5px; color: var(--muted); min-height: 1.4em; }
+  .status.err { color: #A3111C; }
+  .status.ok { color: #2C6B3A; }
+  progress { width: 100%; height: 8px; margin-top: 10px; border: 0; border-radius: 99px; overflow: hidden; background: #E7E4DE; }
+  progress::-webkit-progress-bar { background: #E7E4DE; }
+  progress::-webkit-progress-value { background: var(--ink); }
+  progress::-moz-progress-bar { background: var(--ink); }
+  .result { margin-top: 14px; padding: 14px; border-radius: 13px; background: rgba(255,255,255,.72); border: 1px solid rgba(19,19,19,.14); font-size: 14px; }
+  .result a.dl {
+    display: inline-block; margin-top: 8px; padding: 9px 15px; border-radius: 10px;
+    background: var(--ink); color: var(--cream); font-weight: 700; text-decoration: none;
+  }
+  .result a.dl + a.dl { margin-inline-start: 8px; }
+  .result.warn { background: rgba(179,17,28,.06); border-color: rgba(179,17,28,.35); }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .cmp figure { margin: 0; }
+  .cmp img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; background: #EFEDE8; }
+  .cmp figcaption { font-size: 12px; color: var(--dim); font-family: var(--mono); direction: ltr; text-align: center; }
+  .zoom { margin-top: 10px; }
+  .note { font-size: 12.5px; color: var(--dim); margin-top: 10px; }
+  footer { border-top: 1px solid rgba(19,19,19,.12); margin-top: 20px; padding: 26px 0 40px; color: var(--dim); font-size: 13px; }
+  footer a { color: var(--muted); }
+  .skip { position: absolute; inset-inline-start: -9999px; }
+  .skip:focus { inset-inline-start: 8px; top: 8px; background: var(--ink); color: var(--cream); padding: 8px 14px; border-radius: 8px; z-index: 99; }
+  :focus-visible { outline: 2px solid #131313; outline-offset: 2px; }
+  .mmz-me { margin: 12px 0 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end; /* the assistant launcher owns the bottom-left corner */
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+  .mmz-me a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: .78; }
+  .mmz-me a:hover { opacity: 1; }
+  .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
+</style>
+  <meta name="robots" content="noindex,follow" />
+  <link rel="stylesheet" href="assets/v2-skin.css" />
+<style id="v2felt">
+  /* tools.html / assistant.html — the 3d-character-studio composition: one mascot
+     alone on the field, a small mono line over a big headline, small pills under it,
+     and the mascot leaning toward the pointer. Palette stays ours. */
+  body.v2felt { background: var(--field); }
+  body.v2felt header.bar { position: fixed; inset-inline: 0; top: 0; }
+  body.v2felt main { padding-top: clamp(84px, 9vw, 104px); }
+  .fl-stage { position: relative; text-align: center; padding: clamp(8px, 2vw, 22px) 0 clamp(26px, 4vw, 46px); }
+  .fl-mascot { display: block; margin: 0 auto clamp(6px, 1.6vw, 16px);
+    width: min(30vw, 260px); height: auto; transform-style: preserve-3d;
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 26px 40px rgba(19,19,19,.14)); }
+  .fl-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--dim); direction: ltr; margin: 0 0 14px; }
+  body.v2felt h1 { margin: 0 auto clamp(10px, 1.6vw, 16px); max-width: 18ch;
+    font-size: clamp(34px, 6vw, 76px); line-height: 1.04; letter-spacing: -.025em; }
+  body.v2felt h1 em { color: var(--red); font-style: normal; }
+  body.v2felt .lede { margin: 0 auto 18px; max-width: 46ch; color: var(--muted);
+    font-size: clamp(14.5px, 1.6vw, 17px); }
+  .fl-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 clamp(18px, 3vw, 30px); }
+  .fl-pills a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: #fff; color: var(--ink); border: 1px solid rgba(19,19,19,.14); border-radius: 999px;
+    padding: 9px 18px; font-size: 13.5px; font-weight: 600; white-space: nowrap;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+  .fl-pills a:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); transform: translateY(-1px); }
+  .fl-pills a.solid { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .fl-pills a.solid:hover { background: #000; }
+  .fl-pills a.ghost { background: transparent; border-color: rgba(19,19,19,.24); }
+  body.v2felt .micro-row { max-width: 720px; margin-inline: auto; }
+  body.v2felt .privacy { display: inline-flex; margin: 0 auto 18px; }
+  /* the content under the stage: hairline surfaces, no shadows */
+  body.v2felt .grid { gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  body.v2felt .tool { border: 0; border-radius: 0; box-shadow: none; background: var(--field); padding: clamp(18px, 2.4vw, 28px); }
+  body.v2felt .tool:hover { background: #fff; }
+  body.v2felt .tool h2 { font-size: clamp(17px, 1.9vw, 21px); }
+  body.v2felt .tool h2 svg { stroke: var(--red); }
+  body.v2felt .grid > .group { background: var(--field-2); border-bottom: 1px solid var(--line); margin: 0;
+    padding: 12px clamp(18px, 2.4vw, 28px); font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  body.v2felt .grid > .group .gidx { color: var(--red); font-weight: 700; letter-spacing: .1em; }
+  body.v2felt input[type=file], body.v2felt select, body.v2felt input[type=text],
+  body.v2felt input[type=number] { border-radius: 3px; border-color: var(--line); }
+  body.v2felt button.go { border-radius: 999px; background: var(--ink); }
+  body.v2felt .result { border-radius: 3px; }
+  /* assistant surfaces */
+  body.v2felt .start, body.v2felt .tier, body.v2felt .half, body.v2felt .does li {
+    border-radius: 3px; background: #fff; border-color: var(--line); box-shadow: none; }
+  body.v2felt .half.hands h2, body.v2felt .half.machine h2 { color: var(--red); }
+  body.v2felt .does li b { color: var(--red); }
+  body.v2felt .btn { border-radius: 999px; background: var(--ink); color: var(--cream); }
+  body.v2felt .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(19,19,19,.24); }
+  body.v2felt footer { border-top: 1px solid var(--line); margin-top: clamp(28px, 4vw, 52px); }
+  @media (max-width: 760px) {
+    .fl-mascot { width: min(46vw, 190px); }
+    body.v2felt h1 { font-size: clamp(30px, 9vw, 44px); }
+    body.v2felt .nav-home, body.v2felt .nav-svc, body.v2felt .nav-contact { display: none; }
+  }
+  /* on the narrowest phones keep two links so the bar is never empty */
+  @media (max-width: 430px) { body.v2felt .nav-tools { display: none; } }
+</style>
+</head>
+<body class="v2 v2felt v2tools">
+<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<header class="bar">
+  <div class="wrap row">
+    <a class="brand" href="./v2.html">
+      <img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" />
+    </a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a class="nav-home" href="./v2.html">Home</a>
+      <a class="nav-svc" href="./v2.html#services">Services</a>
+      <a class="nav-work" href="./v2-work.html">Work</a>
+      <a class="nav-tools" href="./v2-tools.html" aria-current="page">Tools</a>
+      <a class="nav-assist" href="./v2-assistant.html">Assistant</a>
+      <a class="nav-contact" href="./v2.html#contact">Contact</a>
+      <a class="cta" href="./v2.html#contact">ابدأ مشروع</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="fl-stage reveal">
+  <img class="fl-mascot" src="assets/brand/3d/ring-cubes.png?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
+  <p class="fl-kicker">PDF · IMAGES · NOTHING UPLOADED</p>
+  <h1>أدوات <em>مُمَيّز</em></h1>
+  <p class="lede">PDF وصور، من غير ما ترفع حاجة على أي سيرفر. كل العمليات بتتم جوه متصفحك، وبتشتغل على الموبايل.</p>
+  <p class="privacy"><b>خصوصية:</b> مفيش ملف بيطلع من جهازك.</p>
+  <div class="fl-pills">
+    <a class="solid" href="#t1">ابدأ بصورة</a>
+    <a href="#t4">PDF</a>
+    <a href="#t9">فيديو</a>
+    <a class="ghost" href="./v2.html#contact">محتاج مساعدة؟</a>
+  </div>
+  </section>
+
+  <div class="grid reveal">
+
+    <h2 class="group"><span class="gidx">01</span> الصور</h2>
+
+    <!-- 1. images -> pdf -->
+    <section class="tool" aria-labelledby="t1">
+      <h2 id="t1"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 16 5-5 4 4 3-3 4 4"/></svg>صور إلى PDF</h2>
+      <p class="hint">اختار صور ورتّبهم، ويطلعلك ملف PDF واحد.</p>
+      <label class="f" for="f-imgpdf">الصور (JPG أو PNG أو WebP)</label>
+      <input type="file" id="f-imgpdf" accept="image/*" multiple />
+      <div class="opts">
+        <div><label class="f" for="o-size">مقاس الورقة</label>
+          <select id="o-size"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">على مقاس الصورة</option></select></div>
+        <div><label class="f" for="o-orient">الاتجاه</label>
+          <select id="o-orient"><option value="auto">تلقائي</option><option value="portrait">طولي</option><option value="landscape">عرضي</option></select></div>
+      </div>
+      <button class="go" id="b-imgpdf" type="button">اعمل PDF</button>
+      <progress id="p-imgpdf" value="0" max="100" hidden></progress>
+      <p class="status" id="s-imgpdf" role="status" aria-live="polite"></p>
+      <div id="r-imgpdf"></div>
+    </section>
+
+    <!-- 2. compress images -->
+    <section class="tool" aria-labelledby="t2">
+      <h2 id="t2"><svg viewBox="0 0 24 24"><path d="M4 15V4h11"/><path d="M20 9v11H9"/><path d="m4 20 6-6"/></svg>ضغط الصور</h2>
+      <p class="hint">إعادة ترميز بجودة تختارها، ومعاها الحجم قبل وبعد.</p>
+      <label class="f" for="f-imgcomp">الصور</label>
+      <input type="file" id="f-imgcomp" accept="image/*" multiple />
+      <div class="opts">
+        <div><label class="f" for="o-quality">الجودة: <span id="v-quality">70</span>%</label>
+          <input type="range" id="o-quality" min="30" max="95" value="70" /></div>
+        <div><label class="f" for="o-maxdim">أقصى عرض/طول (px)</label>
+          <input type="number" id="o-maxdim" value="2400" min="400" max="6000" step="100" /></div>
+      </div>
+      <button class="go" id="b-imgcomp" type="button">اضغط الصور</button>
+      <progress id="p-imgcomp" value="0" max="100" hidden></progress>
+      <p class="status" id="s-imgcomp" role="status" aria-live="polite"></p>
+      <div id="r-imgcomp"></div>
+    </section>
+
+    <!-- 3. upscale -->
+    <section class="tool wide" aria-labelledby="t3">
+      <h2 id="t3"><svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 15v5h-5"/><path d="m4 4 6 6"/><path d="m20 20-6-6"/></svg>تكبير وتحسين الصور</h2>
+      <p class="hint">تكبير بإعادة تشكيل عالية الجودة (Lanczos في المتصفح) ثم شحذ حقيقي. بيحسّن صورة صغيرة فعلًا، ومابيخترعش تفاصيل مش موجودة.</p>
+      <label class="f" for="f-upscale">الصورة</label>
+      <input type="file" id="f-upscale" accept="image/*" />
+      <div class="opts">
+        <div><label class="f" for="o-targetw">العرض المطلوب (px)</label>
+          <input type="number" id="o-targetw" value="2000" min="100" max="5000" step="100" /></div>
+        <div><label class="f" for="o-sharpen">الشحذ: <span id="v-sharpen">0.6</span></label>
+          <input type="range" id="o-sharpen" min="0" max="1.5" step="0.1" value="0.6" /></div>
+      </div>
+      <button class="go" id="b-upscale" type="button">كبّر وحسّن</button>
+      <progress id="p-upscale" value="0" max="100" hidden></progress>
+      <p class="status" id="s-upscale" role="status" aria-live="polite"></p>
+      <div id="r-upscale"></div>
+      <p class="note">الصدق هنا: دي إعادة تشكيل وشحذ، مش استرجاع تفاصيل بالذكاء الاصطناعي. لو محتاج استرجاع وشوش أو تفاصيل حقيقية، ده محتاج موديل أو API مدفوع لكل صورة.</p>
+    </section>
+
+    <h2 class="group"><span class="gidx">02</span> ملفات PDF</h2>
+
+    <!-- 4. merge -->
+    <section class="tool" aria-labelledby="t4">
+      <h2 id="t4"><svg viewBox="0 0 24 24"><path d="M7 4h10v6H7z"/><path d="M7 14h10v6H7z"/><path d="M12 10v4"/></svg>دمج PDF</h2>
+      <p class="hint">اختار ملفين أو أكتر بالترتيب، ويطلعوا ملف واحد.</p>
+      <label class="f" for="f-merge">ملفات PDF</label>
+      <input type="file" id="f-merge" accept="application/pdf" multiple />
+      <button class="go" id="b-merge" type="button">ادمج</button>
+      <progress id="p-merge" value="0" max="100" hidden></progress>
+      <p class="status" id="s-merge" role="status" aria-live="polite"></p>
+      <div id="r-merge"></div>
+    </section>
+
+    <!-- 5. extract -->
+    <section class="tool" aria-labelledby="t5">
+      <h2 id="t5"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>استخراج صفحات</h2>
+      <p class="hint">اطلع نطاق صفحات في ملف جديد. مثال: <bdi dir="ltr">1-3,7</bdi></p>
+      <label class="f" for="f-extract">ملف PDF</label>
+      <input type="file" id="f-extract" accept="application/pdf" />
+      <label class="f" for="o-range">الصفحات</label>
+      <input type="text" id="o-range" value="1-2" dir="ltr" />
+      <button class="go" id="b-extract" type="button">استخرج</button>
+      <p class="status" id="s-extract" role="status" aria-live="polite"></p>
+      <div id="r-extract"></div>
+    </section>
+
+    <!-- 6. rotate / delete -->
+    <section class="tool" aria-labelledby="t6">
+      <h2 id="t6"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6"/><path d="M4 20v-5h5"/></svg>تدوير وحذف صفحات</h2>
+      <p class="hint">لفّ الصفحات أو امسح صفحات معينة. سيب خانة فاضية لو مش محتاجها.</p>
+      <label class="f" for="f-edit">ملف PDF</label>
+      <input type="file" id="f-edit" accept="application/pdf" />
+      <div class="opts">
+        <div><label class="f" for="o-rotate">صفحات تتدوّر</label>
+          <input type="text" id="o-rotate" placeholder="الكل" dir="ltr" /></div>
+        <div><label class="f" for="o-delete">صفحات تتحذف</label>
+          <input type="text" id="o-delete" placeholder="مثال 2,5" dir="ltr" /></div>
+        <div><label class="f" for="o-degrees">الزاوية</label>
+          <select id="o-degrees"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+      </div>
+      <button class="go" id="b-edit" type="button">نفّذ</button>
+      <p class="status" id="s-edit" role="status" aria-live="polite"></p>
+      <div id="r-edit"></div>
+    </section>
+
+    <!-- 7. pdf -> images -->
+    <section class="tool" aria-labelledby="t7">
+      <h2 id="t7"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="m8 15 3-3 2.5 2.5L16 12l2 2"/></svg>PDF إلى صور</h2>
+      <p class="hint">كل صفحة تطلع صورة. أول 30 صفحة في المرة، عشان الذاكرة.</p>
+      <label class="f" for="f-p2i">ملف PDF</label>
+      <input type="file" id="f-p2i" accept="application/pdf" />
+      <div class="opts">
+        <div><label class="f" for="o-p2iscale">الدقة</label>
+          <select id="o-p2iscale"><option value="1.5">عادية (1.5x)</option><option value="2" selected>عالية (2x)</option><option value="3">عالية جدًا (3x)</option></select></div>
+        <div><label class="f" for="o-p2ifmt">الصيغة</label>
+          <select id="o-p2ifmt"><option value="jpeg">JPG</option><option value="png">PNG</option></select></div>
+      </div>
+      <button class="go" id="b-p2i" type="button">حوّل لصور</button>
+      <progress id="p-p2i" value="0" max="100" hidden></progress>
+      <p class="status" id="s-p2i" role="status" aria-live="polite"></p>
+      <div id="r-p2i"></div>
+    </section>
+
+    <!-- 8. compress pdf -->
+    <section class="tool wide" aria-labelledby="t8">
+      <h2 id="t8"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="m9 7 3 3 3-3"/><path d="M12 21v-7"/><path d="m9 17 3-3 3 3"/></svg>ضغط PDF</h2>
+      <p class="hint">بيعيد بناء الصفحات كصور بدقة أقل. بيصغّر ملفات فيها صور كبيرة، وممكن يكبّر ملفات نصّية - والنتيجة بتقولك الحقيقة.</p>
+      <label class="f" for="f-pdfcomp">ملف PDF</label>
+      <input type="file" id="f-pdfcomp" accept="application/pdf" />
+      <div class="opts">
+        <div><label class="f" for="o-dpi">الدقة</label>
+          <select id="o-dpi"><option value="90">90 dpi (أصغر)</option><option value="110" selected>110 dpi</option><option value="150">150 dpi</option></select></div>
+        <div><label class="f" for="o-pdfq">جودة JPEG: <span id="v-pdfq">60</span>%</label>
+          <input type="range" id="o-pdfq" min="30" max="90" value="60" /></div>
+      </div>
+      <button class="go" id="b-pdfcomp" type="button">جرّب الضغط</button>
+      <progress id="p-pdfcomp" value="0" max="100" hidden></progress>
+      <p class="status" id="s-pdfcomp" role="status" aria-live="polite"></p>
+      <div id="r-pdfcomp"></div>
+      <p class="note">تحذير صريح: النص بعد الضغط بيبقى صورة، يعني مش هينفع تنسخه أو تدوّر فيه.</p>
+    </section>
+
+    <!-- 9. video (honest) -->
+    <section class="tool wide" aria-labelledby="t9">
+      <h2 id="t9"><svg viewBox="0 0 24 24"><path d="M3 6h12v12H3z"/><path d="m15 10 6-3v10l-6-3"/></svg>ضغط الفيديو</h2>
+      <p class="hint">لسه مش مفعّل على الصفحة دي، وده السبب بالظبط:</p>
+      <p class="note" style="font-size:14px; color:var(--muted)">
+        ضغط الفيديو جوه المتصفح محتاج محرّك <bdi dir="ltr">ffmpeg.wasm</bdi> بحجم حوالي 31 ميجا، بينزل أول مرة وبعدين بيشتغل،
+        وبيكون بطيء على الموبايل (أضعاف مدة الفيديو). مش هنحطّه على الصفحة ويقولك "جاهز" وهو مش مجرّب على تليفون.
+        لما يتجرّب ويتقاس على موبايل حقيقي هنضيفه، ومعاه تقدير للوقت وتحذير عن استهلاك الداتا.
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>مُمَيّز — <a href="./v2.html">الرئيسية</a> · كل الأدوات بتشتغل جوه المتصفح، بدون رفع أي ملف.</p>
+    <p class="mmz-me">
+      <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
+    </p>
+  </div>
+
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var loaded = {};
+  function loadScript(src) {
+    if (loaded[src]) return loaded[src];
+    loaded[src] = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('مش قادر أحمّل ' + src)); };
+      document.head.appendChild(s);
+    });
+    return loaded[src];
+  }
+  function needPdfLib() { return loadScript('assets/vendor/pdf-lib.min.js'); }
+  function needPdfJs() {
+    return loadScript('assets/vendor/pdf.min.js').then(function () {
+      window.MM_PDF_WORKER = 'assets/vendor/pdf.worker.min.js';
+    });
+  }
+  function core() {
+    return loadScript('assets/tools-core.js').then(function () { return window.MM; });
+  }
+  function $(id) { return document.getElementById(id); }
+  function say(id, text, kind) {
+    var el = $(id);
+    el.className = 'status' + (kind ? ' ' + kind : '');
+    el.textContent = text || '';
+  }
+  function progress(id, value, show) {
+    var el = $(id);
+    el.hidden = !show;
+    if (show) { el.value = Math.round(value * 100); }
+  }
+  function download(name, bytes, type) {
+    var blob = bytes instanceof Blob ? bytes : new Blob([bytes], { type: type || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.className = 'dl';
+    a.textContent = 'نزّل ' + name + ' (' + window.MM.fmtBytes(blob.size) + ')';
+    return { node: a, size: blob.size, url: url };
+  }
+  function guard(button, status, progressId) {
+    return function (fn) {
+      return function () {
+        button.disabled = true;
+        say(status, 'شغّال…');
+        if (progressId) progress(progressId, 0, true);
+        Promise.resolve().then(fn).catch(function (error) {
+          say(status, error && error.message ? error.message : 'حصل خطأ.', 'err');
+          if (progressId) progress(progressId, 0, false);
+        }).then(function () {
+          button.disabled = false;
+        });
+      };
+    };
+  }
+
+  /* 1: images -> pdf */
+  var b1 = $('b-imgpdf');
+  b1.addEventListener('click', guard(b1, 's-imgpdf', 'p-imgpdf')(async function () {
+    var files = Array.prototype.slice.call($('f-imgpdf').files || []);
+    if (!files.length) throw new Error('اختار صور الأول.');
+    await needPdfLib(); var MM = await core();
+    var bytes = await MM.imagesToPdf(files, {
+      pageSize: $('o-size').value,
+      orientation: $('o-orient').value
+    }, function (done, total) { progress('p-imgpdf', done / total, true); });
+    progress('p-imgpdf', 1, false);
+    var out = download('images.pdf', bytes, 'application/pdf');
+    $('r-imgpdf').innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'result';
+    box.textContent = files.length + ' صورة → ' + MM.fmtBytes(out.size) + ' · ';
+    box.appendChild(out.node);
+    $('r-imgpdf').appendChild(box);
+    say('s-imgpdf', 'خلص.', 'ok');
+  }));
+
+  /* 2: compress images */
+  $('o-quality').addEventListener('input', function () { $('v-quality').textContent = this.value; });
+  var b2 = $('b-imgcomp');
+  b2.addEventListener('click', guard(b2, 's-imgcomp', 'p-imgcomp')(async function () {
+    var files = Array.prototype.slice.call($('f-imgcomp').files || []);
+    if (!files.length) throw new Error('اختار صور الأول.');
+    var MM = await core();
+    var quality = parseInt($('o-quality').value, 10) / 100;
+    var maxDim = parseInt($('o-maxdim').value, 10) || 2400;
+    var box = document.createElement('div');
+    box.className = 'result';
+    var before = 0, after = 0;
+    for (var i = 0; i < files.length; i++) {
+      var result = await MM.compressImage(files[i], { quality: quality, maxDim: maxDim });
+      before += result.before; after += result.after;
+      var out = download(result.name, result.blob, result.blob.type);
+      var line = document.createElement('div');
+      line.style.marginTop = '8px';
+      line.textContent = files[i].name + ': ' + MM.fmtBytes(result.before) + ' → ' + MM.fmtBytes(result.after);
+      line.appendChild(out.node);
+      box.appendChild(line);
+      progress('p-imgcomp', (i + 1) / files.length, true);
+    }
+    progress('p-imgcomp', 1, false);
+    var total = document.createElement('div');
+    total.style.marginTop = '10px';
+    total.style.fontWeight = '700';
+    var saved = before ? (100 * (1 - after / before)) : 0;
+    total.textContent = 'الإجمالي: ' + MM.fmtBytes(before) + ' → ' + MM.fmtBytes(after) +
+      ' (' + (saved >= 0 ? 'وفّرت ' : 'زاد ') + Math.abs(saved).toFixed(1) + '%)';
+    box.insertBefore(total, box.firstChild);
+    $('r-imgcomp').innerHTML = '';
+    $('r-imgcomp').appendChild(box);
+    say('s-imgcomp', 'خلص.', 'ok');
+  }));
+
+  /* 3: upscale */
+  $('o-sharpen').addEventListener('input', function () { $('v-sharpen').textContent = this.value; });
+  var b3 = $('b-upscale');
+  b3.addEventListener('click', guard(b3, 's-upscale', 'p-upscale')(async function () {
+    var file = ($('f-upscale').files || [])[0];
+    if (!file) throw new Error('اختار صورة الأول.');
+    var MM = await core();
+    var width = parseInt($('o-targetw').value, 10);
+    var result = await MM.upscaleImage(file, {
+      width: width,
+      sharpen: parseFloat($('o-sharpen').value),
+      quality: 0.92
+    }, function (done, total) { progress('p-upscale', done / total, true); });
+    progress('p-upscale', 1, false);
+    var out = download(result.name, result.blob, result.blob.type);
+    var box = document.createElement('div');
+    box.className = 'result';
+    box.textContent = result.from + ' → ' + result.to + ' (×' + result.scale + ') · ' + MM.fmtBytes(result.after);
+    box.appendChild(out.node);
+    var cmp = document.createElement('div');
+    cmp.className = 'cmp';
+    var beforeUrl = URL.createObjectURL(file);
+    var afterUrl = URL.createObjectURL(result.blob);
+    cmp.innerHTML = '<figure><img alt="قبل" src="' + beforeUrl + '"><figcaption>قبل ' + result.from + '</figcaption></figure>' +
+                    '<figure><img alt="بعد" src="' + afterUrl + '"><figcaption>بعد ' + result.to + '</figcaption></figure>';
+    box.appendChild(cmp);
+    $('r-upscale').innerHTML = '';
+    $('r-upscale').appendChild(box);
+    say('s-upscale', 'خلص.', 'ok');
+  }));
+
+  /* 4: merge */
+  var b4 = $('b-merge');
+  b4.addEventListener('click', guard(b4, 's-merge', 'p-merge')(async function () {
+    var files = Array.prototype.slice.call($('f-merge').files || []);
+    if (files.length < 2) throw new Error('محتاج ملفين على الأقل.');
+    await needPdfLib(); var MM = await core();
+    var merged = await MM.mergePdfs(files, function (done, total) { progress('p-merge', done / total, true); });
+    progress('p-merge', 1, false);
+    var out = download('merged.pdf', merged.bytes, 'application/pdf');
+    var box = document.createElement('div');
+    box.className = 'result';
+    box.textContent = files.length + ' ملفات → ' + merged.pages + ' صفحة · ' + MM.fmtBytes(out.size);
+    box.appendChild(out.node);
+    $('r-merge').innerHTML = ''; $('r-merge').appendChild(box);
+    say('s-merge', 'خلص.', 'ok');
+  }));
+
+  /* 5: extract */
+  var b5 = $('b-extract');
+  b5.addEventListener('click', guard(b5, 's-extract')(async function () {
+    var file = ($('f-extract').files || [])[0];
+    if (!file) throw new Error('اختار ملف الأول.');
+    await needPdfLib(); var MM = await core();
+    var result = await MM.extractPages(file, $('o-range').value);
+    var out = download('extracted.pdf', result.bytes, 'application/pdf');
+    var box = document.createElement('div');
+    box.className = 'result';
+    box.textContent = result.pages + ' صفحة من ' + result.total + ' · ' + MM.fmtBytes(out.size);
+    box.appendChild(out.node);
+    $('r-extract').innerHTML = ''; $('r-extract').appendChild(box);
+    say('s-extract', 'خلص.', 'ok');
+  }));
+
+  /* 6: edit */
+  var b6 = $('b-edit');
+  b6.addEventListener('click', guard(b6, 's-edit')(async function () {
+    var file = ($('f-edit').files || [])[0];
+    if (!file) throw new Error('اختار ملف الأول.');
+    await needPdfLib(); var MM = await core();
+    var result = await MM.editPages(file, {
+      rotatePages: $('o-rotate').value,
+      deletePages: $('o-delete').value,
+      degrees: parseInt($('o-degrees').value, 10)
+    });
+    var out = download('edited.pdf', result.bytes, 'application/pdf');
+    var box = document.createElement('div');
+    box.className = 'result';
+    box.textContent = 'باقي ' + result.pages + ' صفحة · اتدوّر ' + result.rotated + ' · اتحذف ' + result.deleted + ' · ' + MM.fmtBytes(out.size);
+    box.appendChild(out.node);
+    $('r-edit').innerHTML = ''; $('r-edit').appendChild(box);
+    say('s-edit', 'خلص.', 'ok');
+  }));
+
+  /* 7: pdf -> images */
+  var b7 = $('b-p2i');
+  b7.addEventListener('click', guard(b7, 's-p2i', 'p-p2i')(async function () {
+    var file = ($('f-p2i').files || [])[0];
+    if (!file) throw new Error('اختار ملف الأول.');
+    await needPdfJs(); var MM = await core();
+    var result = await MM.pdfToImages(file, {
+      scale: parseFloat($('o-p2iscale').value),
+      format: $('o-p2ifmt').value
+    }, function (done, total) { progress('p-p2i', done / total, true); });
+    progress('p-p2i', 1, false);
+    var box = document.createElement('div');
+    box.className = 'result';
+    box.textContent = result.rendered + ' صورة من ' + result.total + ' صفحة';
+    result.pages.forEach(function (page) {
+      var out = download(page.name, page.blob, page.blob.type);
+      var line = document.createElement('div');
+      line.style.marginTop = '8px';
+      line.appendChild(out.node);
+      box.appendChild(line);
+    });
+    $('r-p2i').innerHTML = ''; $('r-p2i').appendChild(box);
+    say('s-p2i', 'خلص.', 'ok');
+  }));
+
+  /* 8: compress pdf */
+  $('o-pdfq').addEventListener('input', function () { $('v-pdfq').textContent = this.value; });
+  var b8 = $('b-pdfcomp');
+  b8.addEventListener('click', guard(b8, 's-pdfcomp', 'p-pdfcomp')(async function () {
+    var file = ($('f-pdfcomp').files || [])[0];
+    if (!file) throw new Error('اختار ملف الأول.');
+    await needPdfLib(); await needPdfJs(); var MM = await core();
+    var result = await MM.compressPdf(file, {
+      dpi: parseInt($('o-dpi').value, 10),
+      quality: parseInt($('o-pdfq').value, 10) / 100
+    }, function (done, total) { progress('p-pdfcomp', done / total, true); });
+    progress('p-pdfcomp', 1, false);
+    var box = document.createElement('div');
+    if (!result.saved) {
+      box.className = 'result warn';
+      box.textContent = 'مش هيفيد هنا: الأصل ' + MM.fmtBytes(result.before) + ' والنتيجة ' + MM.fmtBytes(result.after) +
+        ' (أكبر ' + Math.abs(result.ratio).toFixed(1) + '%). الملف ده غالبًا نصّه نص مش صور، وضغطه الحقيقي محتاج إعادة بناء المحتوى نفسه.';
+      say('s-pdfcomp', 'مفيش مكسب في الملف ده.', 'err');
+    } else {
+      box.className = 'result';
+      box.textContent = MM.fmtBytes(result.before) + ' → ' + MM.fmtBytes(result.after) +
+        ' (أصغر ' + result.ratio.toFixed(1) + '%) · ' + result.pages + ' صفحة';
+      box.appendChild(download('compressed.pdf', result.bytes, 'application/pdf').node);
+      say('s-pdfcomp', 'خلص.', 'ok');
+    }
+    $('r-pdfcomp').innerHTML = ''; $('r-pdfcomp').appendChild(box);
+  }));
+})();
+</script>
+<script src="assets/assistant.js"></script>
+<script src="assets/tiles.js" defer></script>
+<script>
+(function(){
+  var m = document.querySelector('.fl-mascot');
+  var stage = document.querySelector('.fl-stage');
+  if (!m || !stage) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
+  var raf = null, tx = 0, ty = 0;
+  function apply() { raf = null; m.style.setProperty('--rx', tx.toFixed(2) + 'deg'); m.style.setProperty('--ry', ty.toFixed(2) + 'deg'); }
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    tx = -ny * 7; ty = nx * 10;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
+})();
+</script>
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  document.documentElement.classList.add('v2js');
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
