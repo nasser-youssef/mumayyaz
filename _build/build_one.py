@@ -107,8 +107,8 @@ track_css = """
   position: relative; -webkit-overflow-scrolling: touch; }
 .panel > * { max-width: 100%; }
 #track > *:not(.panel):not(main) { display: none !important; }
-#sec-work.panel .hero { height: 100%; min-height: 0; }
-#sec-work.panel .bg-video { height: 100%; min-height: 0; }
+#sec-work.panel .hero { height: 100dvh; min-height: 620px; }
+#sec-work.panel .bg-video { height: 100dvh; min-height: 620px; }
 #sec-tools.panel .hero3d, #sec-assistant.panel .hero3d { min-height: 100%; height: auto; }
 html, body { height: 100%; overflow: hidden; }
 """
