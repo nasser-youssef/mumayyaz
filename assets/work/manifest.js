@@ -66,6 +66,8 @@ window.MUMAYYAZ_WORK = {
       title: "بوستر كوكيز منزلي — مخبز لارانا", note: "هادئ · أزرق وبيج" },
     { category: 'poster', real: true, style: 'editorial', file: 'poster/poster-03-concert.jpg', thumb: 'poster/poster-03-concert-600.jpg', ratio: 'a4', w: 796, h: 1196,
       title: "بوستر حفلة — جولة ٢٠٣٢", note: "تايبوجرافي كبير · أحمر" },
+    { category: 'poster', real: true, style: 'editorial', file: 'poster/poster-04-movie.jpg', thumb: 'poster/poster-04-movie-600.jpg', ratio: 'a4', w: 796, h: 1123,
+      title: "بوستر فيلم ROGUE", note: "سينما · تايبوجرافي كبير · أحمر وذهبي" },
     { category: 'poster', real: true, style: 'corporate', file: 'poster/poster-05-cyberbullying.jpg', thumb: 'poster/poster-05-cyberbullying-600.jpg', ratio: 'a4', w: 796, h: 1123,
       title: "إنفوجرافيك التنمّر الإلكتروني", note: "توعية · أزرق داكن" },
   ]

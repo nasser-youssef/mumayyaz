@@ -236,8 +236,12 @@
     <a href="./#contact" class="u">Contact</a>
   </div>
 
+<video class="mf-bg" src="assets/brand/3d/loop.mp4?v=3" poster="assets/brand/3d/loop-poster.jpg?v=3" muted playsinline preload="auto" aria-hidden="true"></video>
+<div class="mf-wash" aria-hidden="true"></div>
+
 <main id="main" class="wrap">
-  <section class="fl-stage reveal">
+  <section class="fl-stage reveal" data-enter>
+  <p class="mf-intro">أدوات بتشتغل جوه المتصفح — مفيش ملف بيطلع من جهازك</p>
   <img class="fl-mascot" src="assets/brand/3d/ring-cubes.png?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
   <p class="fl-kicker">PDF · IMAGES · NOTHING UPLOADED</p>
   <h1>أدوات <em>مُمَيّز</em></h1>
@@ -249,6 +253,7 @@
     <a href="#t9">فيديو</a>
     <a class="ghost" href="./#contact">محتاج مساعدة؟</a>
   </div>
+  <p class="mf-type" data-type="PDF · MERGE · SPLIT · COMPRESS · UPSCALE" aria-hidden="true"></p>
   </section>
 
   <div class="grid reveal">
@@ -728,5 +733,9 @@
 <style>body.v2felt .fl-mascot { position: relative; z-index: 2; }
 @media (max-width: 767px) { body.v2felt .mf-bg { display: none; } }
 </style>
+<script src="assets/mf.js" defer></script>
+<style id="mf-tools">body.mf-motion .mf-enter > .mf-intro { opacity: 1; animation: none; }</style>
+<style id="mf-bgstyle">body.v2felt .mf-bg { opacity: .40; object-position: 70% center; }
+  @media (max-width: 767px) { body.v2felt .mf-bg { opacity: .26; } }</style>
 </body>
 </html>

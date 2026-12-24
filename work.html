@@ -722,8 +722,13 @@
     var c = document.createElement('p');
     c.className = 'c';
     c.textContent = cat.ar + (item.real ? ' · من شغله' : ' · نموذج') + (item.note ? ' · ' + item.note : '');
+    var fmt = document.createElement('p');
+    fmt.className = 'fmt';
+    var ratios = { a4: 'A4 رأسي', a4l: 'A4 أفقي', '16:9': '16:9', '1:1': '1:1', '4:5': '4:5' };
+    fmt.textContent = ratios[item.ratio] || (item.ratio || '4:5');
     meta.appendChild(t);
     meta.appendChild(c);
+    meta.appendChild(fmt);
 
     card.appendChild(thumb);
     card.appendChild(meta);
@@ -807,10 +812,14 @@
 
   chips.appendChild(chip('all', 'الكل', data.items.length, 'cat', catPicker));
   data.categories.forEach(function (cat) {
-    chips.appendChild(chip(cat.id, cat.ar, count(cat.id), 'cat', catPicker));
+    if (!count(cat.id)) return; /* a filter that finds nothing is not offered */
+    var node = chip(cat.id, cat.ar, count(cat.id), 'cat', catPicker);
+    node.setAttribute('data-cat', cat.id);
+    chips.appendChild(node);
   });
-  Array.prototype.forEach.call(chips.children, function (node, index) {
-    node.setAttribute('aria-pressed', String((index === 0 && active === 'all') || (index > 0 && data.categories[index - 1].id === active)));
+  Array.prototype.forEach.call(chips.children, function (node) {
+    var id = node.getAttribute('data-cat') || 'all';
+    node.setAttribute('aria-pressed', String(id === active));
   });
 
   var styleHost = document.getElementById('style-chips');
@@ -822,6 +831,7 @@
     styleHost.appendChild(chip('all', 'كل الستايلات', data.items.length, 'style', stylePicker));
     styles.forEach(function (style) {
       var n = data.items.filter(function (item) { return item.style === style.id; }).length;
+      if (!n) return;
       styleHost.appendChild(chip(style.id, style.ar, n, 'style', stylePicker));
     });
   }
@@ -967,5 +977,10 @@
   body.v2work .hero-box { background: none; }
   @media (max-width: 860px) { body.v2work .mf-bg, body.v2work .mf-wash { display: none; } }
 </style>
+<style id="mf-card">
+  .card .fmt { margin: 4px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--dim); direction: ltr; }
+</style>
+<script src="assets/mf.js" defer></script>
 </body>
 </html>
