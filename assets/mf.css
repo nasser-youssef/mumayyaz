@@ -125,3 +125,23 @@ body.mf-motion .stagger.in > * { opacity: 1; transform: none; }
     box-shadow: 0 0 0 1px rgba(179,17,28,.34), 0 0 20px rgba(179,17,28,.22);
   }
 }
+
+/* ---------- the running line: a band that never stops moving ----------
+   The template's marquee, in our language: mono, hairline rules top and bottom,
+   the brand's own words. Paused (and static) under prefers-reduced-motion. */
+.mf-run { overflow: hidden; border-block: 1px solid var(--line); background: rgba(255,255,255,.35);
+  padding: 14px 0; margin: clamp(28px, 5vw, 64px) 0; direction: ltr; }
+.mf-run__track { display: flex; width: max-content; gap: 0; animation: mf-run 34s linear infinite; }
+.mf-run__track > span { font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap; padding-inline-end: 28px; }
+.mf-run__track b { color: var(--red); font-weight: 600; }
+@keyframes mf-run { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@media (prefers-reduced-motion: reduce) { .mf-run__track { animation: none } }
+
+/* the same rim on the frames a visitor actually reads as frames: each work piece's card */
+body.v2work .card { animation: mf-glow 6.5s ease-in-out infinite; }
+body.v2work .card:nth-child(3n+2) { animation-delay: -2.2s; }
+body.v2work .card:nth-child(3n)   { animation-delay: -4.4s; }
+@media (prefers-reduced-motion: reduce) {
+  body.v2work .card { animation: none; box-shadow: 0 0 0 1px rgba(179,17,28,.30), 0 0 14px rgba(179,17,28,.16); }
+}
