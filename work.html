@@ -458,8 +458,29 @@
   body.v2work footer { border-top: 1px solid var(--line); }
 </style>
 <link rel="stylesheet" href="assets/mf.css" />
+<link rel="stylesheet" href="assets/asme.css" />
 </head>
 <body class="v2 v2work">
+  <nav class="mf-nav glass" aria-label="أقسام الموقع">
+    <a class="mf-logo" href="./"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /><span class="star" aria-hidden="true">✳︎</span></a>
+    <div class="mf-links">
+      <a href="./work.html" aria-current="page">Work</a><span class="sep">,</span>
+      <a href="./tools.html">Tools</a><span class="sep">,</span>
+      <a href="./assistant.html">Assistant</a><span class="sep">,</span>
+      <a href="./#services">Services</a><span class="sep">,</span>
+      <a href="./#contact">Contact</a>
+    </div>
+    <a class="mf-cta" href="./#contact">ابدأ مشروع</a>
+    <button class="mf-burger" id="mfBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mfOv"><i></i><i></i><i></i></button>
+  </nav>
+  <div class="mf-ov" id="mfOv">
+    <a href="./work.html">Work</a>
+    <a href="./tools.html">Tools</a>
+    <a href="./assistant.html">Assistant</a>
+    <a href="./#services">Services</a>
+    <a href="./#contact" class="u">Contact</a>
+  </div>
+
 <video class="mf-bg" src="assets/brand/3d/loop.mp4?v=3" poster="assets/brand/3d/loop-poster.jpg?v=3" muted playsinline preload="auto" aria-hidden="true"></video>
 <div class="mf-wash" aria-hidden="true"></div>
 <svg id="orn-sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="o-star8" viewBox="0 0 120 120">
@@ -537,25 +558,6 @@
 <div id="aura" aria-hidden="true"></div>
 
 <div class="scene portal">
-  <nav class="mf-nav" aria-label="أقسام الموقع">
-    <a class="mf-logo" href="./"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /><span class="star" aria-hidden="true">✳︎</span></a>
-    <div class="mf-links">
-      <a href="./work.html" aria-current="page">Work</a><span class="sep">,</span>
-      <a href="./tools.html">Tools</a><span class="sep">,</span>
-      <a href="./assistant.html">Assistant</a><span class="sep">,</span>
-      <a href="./#services">Services</a><span class="sep">,</span>
-      <a href="./#contact">Contact</a>
-    </div>
-    <a class="mf-cta" href="./#contact">ابدأ مشروع</a>
-    <button class="mf-burger" id="mfBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mfOv"><i></i><i></i><i></i></button>
-  </nav>
-  <div class="mf-ov" id="mfOv">
-    <a href="./work.html">Work</a>
-    <a href="./tools.html">Tools</a>
-    <a href="./assistant.html">Assistant</a>
-    <a href="./#services">Services</a>
-    <a href="./#contact" class="u">Contact</a>
-  </div>
 
   <main class="stage wrap">
     <section class="hero" id="hero">
@@ -585,16 +587,14 @@
   <div class="wrap mmz-mark-wrap" aria-hidden="true"><div class="mmz-mark">مُمَيّز</div></div>
 
   <footer>
-    <div class="wrap">
-      <span>مُمَيّز — الزقازيق، مصر.</span>
-      <a href="./#contact">اطلب شغلك</a>
-      <p class="mmz-me">
+  <div class="wrap">
+    <p>مُمَيّز — الزقازيق، مصر. <a href="./#contact">اطلب شغلك</a></p>
+    <p class="mmz-me">
       <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
       <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
     </p>
   </div>
-
-  </footer>
+</footer>
 </div>
 
 <dialog id="viewer" aria-label="عرض النموذج">
@@ -955,14 +955,17 @@
 })();
 </script>
 <style id="mf-page">
-  /* last in the document so it wins over the page's own hero rules */
-  body.v2work .hero { min-height: 100svh !important; justify-content: flex-start !important;
-    padding: 104px 0 40px !important; overflow: visible !important; }
-  body.v2work .scene-obj { display: none; }
+  /* last in the document so it wins over the page's own hero rules.
+     Desktop: the loop render sits on the field, the copy in its own column.
+     Below 861px the page's own tablet layout takes over: the ring render above the copy. */
+  @media (min-width: 861px) {
+    body.v2work .hero { min-height: 100svh !important; justify-content: flex-start !important;
+      padding: 104px 0 40px !important; overflow: visible !important; }
+    body.v2work .scene-obj { display: none !important; }
+  }
   body.v2work main.stage { padding-top: 0; }
   body.v2work .hero-box { background: none; }
-  @media (max-width: 767px) { body.v2work .hero { justify-content: flex-end !important; padding-bottom: 44px !important; }
-    body.v2work .hero-box { background: none; } }
+  @media (max-width: 860px) { body.v2work .mf-bg, body.v2work .mf-wash { display: none; } }
 </style>
 </body>
 </html>

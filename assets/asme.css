@@ -1,0 +1,57 @@
+/* ---- liquid glass (asme-hero), rebuilt in plain CSS for our CSP ---- */
+.glass {
+  position: relative;
+  background: rgba(255,255,255,.34);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 10px 30px -22px rgba(19,19,19,.45);
+  overflow: hidden;
+}
+.glass::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 20%,
+    rgba(255,255,255,0) 42%, rgba(255,255,255,0) 58%,
+    rgba(255,255,255,.45) 80%, rgba(255,255,255,.95) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.mf-nav.glass { margin: 10px 12px 0; border-radius: 999px; padding: 10px 16px; }
+@media (min-width: 768px) { .mf-nav.glass { margin: 14px 22px 0; padding: 12px 24px; max-width: 1120px; margin-inline: auto; } }
+
+/* ---- the home hero, asme structure on our field ---- */
+.asme-hero { display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 0; padding: 96px 0 8px; }
+.asme-mark { font-size: clamp(64px, 13vw, 190px); line-height: .82; letter-spacing: -.03em;
+  margin: 0 0 clamp(10px, 2vw, 22px); font-weight: 700; }
+.asme-serif { font-family: 'Instrument Serif', 'Plex Arabic', Georgia, serif;
+  font-size: clamp(30px, 5.4vw, 62px); line-height: 1.05; letter-spacing: -.01em;
+  margin: 0 0 clamp(16px, 3vw, 30px); direction: ltr; }
+.asme-serif em { font-style: italic; color: var(--red); }
+.asme-pill { display: flex; align-items: center; gap: 8px; width: min(560px, 100%);
+  border-radius: 999px; padding: 6px 6px 6px 20px; }
+.asme-pill input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none;
+  font: inherit; font-size: 15px; color: var(--ink); padding: 10px 4px; }
+.asme-pill input::placeholder { color: rgba(19,19,19,.42); }
+.asme-pill button { flex: none; width: 42px; height: 42px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--cream); display: grid; place-items: center; cursor: pointer; }
+.asme-pill button:hover { background: #000; }
+.asme-note { font-size: 13.5px; color: var(--muted); max-width: 40ch; margin: 12px auto 18px; line-height: 1.7; }
+.asme-note b { color: var(--red); font-weight: 600; }
+.asme-manifesto { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px;
+  padding: 11px 26px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); }
+.asme-manifesto:hover { background: rgba(255,255,255,.55); }
+.asme-social { display: flex; gap: 12px; justify-content: center; margin: clamp(22px, 4vw, 40px) 0 0; }
+.asme-social a { width: 46px; height: 46px; border-radius: 999px; display: grid; place-items: center;
+  color: var(--ink); text-decoration: none; }
+.asme-social a:hover { background: rgba(255,255,255,.6); }
+.asme-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; }
+.asme-social svg.fill { fill: currentColor; stroke: none; }
+.asme-mark { margin-bottom: clamp(18px, 3vw, 34px) !important; }
+body.v2 .hero.asme { min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  padding-top: 0; }
+body.v2 .hero.asme .subject { display: none; }
+body.v2 .hero.asme .mark, body.v2 .hero.asme .hero-foot { display: none; }
