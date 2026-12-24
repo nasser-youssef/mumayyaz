@@ -380,8 +380,88 @@
   .mmz-me a:hover { opacity: 1; }
   .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
 </style>
+    <link rel="stylesheet" href="assets/v2-skin.css" />
+<style id="v2work">
+  /* work.html — the retro-futurist composition: one stage, the subject beside the
+     copy and cropped at the floor, a blurred line over a big headline, pills under it.
+     Palette stays ours: cream field, black type, red only on the subject and accents. */
+  body.v2work { background: var(--field); }
+  body.v2work header.bar { position: fixed; inset-inline: 0; top: 0; }
+  body.v2work .stage { padding-top: clamp(84px, 9vw, 108px); padding-bottom: 0; }
+  body.v2work .hero {
+    position: relative; display: flex; flex-direction: row; align-items: center;
+    min-height: min(72svh, 660px) !important; padding: 0 0 clamp(16px, 3vw, 32px) !important;
+    justify-content: flex-start !important;
+  }
+  body.v2work .hero-box { position: relative; z-index: 3; max-width: min(38rem, 54%); }
+  @media (max-width: 860px) { body.v2work .hero-box { max-width: 100%; } }
+  body.v2work .hero .intro {
+    filter: blur(3.6px); color: rgba(19,19,19,.62); font-family: var(--sans);
+    font-size: clamp(17px, 2.1vw, 25px); line-height: 1.32; margin: 0 0 clamp(14px, 2vw, 22px);
+    pointer-events: none; user-select: none; max-width: 30ch;
+  }
+  body.v2work .hero h1 {
+    font-size: clamp(30px, 4.4vw, 58px) !important; line-height: 1.1; letter-spacing: -.02em;
+    margin: 0 0 16px !important; max-width: 22ch;
+  }
+  body.v2work .hero h1 em { color: var(--red); }
+  body.v2work .hero .lede { max-width: 40ch; margin-bottom: 18px; }
+  body.v2work .stamp { margin-top: 14px; color: var(--dim); }
+  /* the subject: beside the copy, cropped by the floor, quiet float */
+  body.v2work .hero { overflow: hidden; }
+  body.v2work .scene-obj.right {
+    position: absolute !important; inset-inline-start: auto !important; inset-inline-end: -8% !important;
+    top: auto !important; bottom: -14% !important;
+    width: auto !important; height: min(60vh, 500px) !important; max-width: none;
+    opacity: .97; z-index: 1;
+  }
+  @media (max-width: 860px) {
+    body.v2work .hero { min-height: auto !important; padding: 74px 0 10px !important;
+      flex-direction: column; align-items: stretch; overflow: visible; }
+    body.v2work .scene-obj.right {
+      position: relative !important; inset: auto !important; height: auto !important;
+      width: min(56vw, 240px) !important; margin: 0 auto 10px; display: block; order: -1;
+    }
+    body.v2work .hero .intro { font-size: 14.5px; filter: blur(2.6px); margin-bottom: 12px; }
+    body.v2work .hero h1 { font-size: clamp(27px, 8vw, 40px) !important; }
+    body.v2work .filters { top: 52px; }
+  }
+  @media (max-width: 760px) {
+    body.v2work .nav-home, body.v2work .nav-svc, body.v2work .nav-contact, body.v2work .nav .count { display: none; }
+  }
+  /* on the narrowest phones keep two links so the bar is never empty */
+  @media (max-width: 430px) { body.v2work .nav { gap: 4px; } body.v2work .nav a { padding-inline: 9px; font-size: 11px; } }
+  /* the pills: theirs are buttons, ours are the real filters */
+  body.v2work .filters {
+    position: sticky; top: 58px; z-index: 20;
+    padding: 14px 0 10px; margin-bottom: 4px;
+    background: linear-gradient(180deg, rgba(242,240,236,.98) 45%, rgba(242,240,236,.9) 80%, rgba(242,240,236,0));
+    backdrop-filter: blur(6px);
+  }
+  body.v2work .chip { background: #fff; border-color: rgba(19,19,19,.14); color: var(--ink);
+    font-family: var(--sans); font-size: 13.5px; padding: 8px 16px; letter-spacing: 0; text-transform: none; }
+  body.v2work .chip:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  body.v2work .chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  body.v2work .chip.style[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+  /* the wall: hairline frames, no shadow, mono captions */
+  body.v2work .grid { gap: clamp(10px, 1.5vw, 18px); margin-top: 18px; }
+  body.v2work .card { border-radius: 2px; border-color: var(--line); background: #fff; box-shadow: none;
+    transition: transform .3s ease, border-color .3s ease, opacity .3s ease; }
+  body.v2work .card .meta { padding: 10px 12px 12px; }
+  body.v2work .card .c { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  @media (hover: hover) and (pointer: fine) {
+    body.v2work .card:hover, body.v2work .card:focus-visible { transform: translateY(-3px); box-shadow: none; border-color: var(--ink); }
+    body.v2work .card:hover img { transform: none; }
+    body.v2work .grid:has(.card:hover) .card:not(:hover) { opacity: .72; filter: none; transform: none; }
+  }
+  body.v2work .mmz-mark { font-size: min(24vw, 320px); }
+  body.v2work footer { border-top: 1px solid var(--line); }
+</style>
+<link rel="stylesheet" href="assets/mf.css" />
 </head>
-<body>
+<body class="v2 v2work">
+<video class="mf-bg" src="assets/brand/3d/loop.mp4?v=3" poster="assets/brand/3d/loop-poster.jpg?v=3" muted playsinline preload="auto" aria-hidden="true"></video>
+<div class="mf-wash" aria-hidden="true"></div>
 <svg id="orn-sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden"><symbol id="o-star8" viewBox="0 0 120 120">
   <g fill="none" stroke="currentColor" stroke-width="2.2">
     <polygon points="111.74,81.43 81.43,111.74 38.57,111.74 8.26,81.43 8.26,38.57 38.57,8.26 81.43,8.26 111.74,38.57"/>
@@ -457,28 +537,35 @@
 <div id="aura" aria-hidden="true"></div>
 
 <div class="scene portal">
-  <header class="bar">
-  <img class="scene-obj right" src="assets/brand/3d/ring-cubes.png?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
-    <div class="wrap row">
-      <a class="brand" href="./index.html"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /></a>
-      <div class="tools">
-        <span class="count" id="count"></span>
-        <a class="back" href="./index.html">Home</a>
-        <a class="back" href="./index.html#services">Services</a>
-        <a class="back" href="./tools.html">Tools</a>
-        <a class="back" href="./assistant.html">Assistant</a>
-        <a class="back" href="./index.html#contact">Contact</a>
-      </div>
+  <nav class="mf-nav" aria-label="أقسام الموقع">
+    <a class="mf-logo" href="./"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /><span class="star" aria-hidden="true">✳︎</span></a>
+    <div class="mf-links">
+      <a href="./work.html" aria-current="page">Work</a><span class="sep">,</span>
+      <a href="./tools.html">Tools</a><span class="sep">,</span>
+      <a href="./assistant.html">Assistant</a><span class="sep">,</span>
+      <a href="./#services">Services</a><span class="sep">,</span>
+      <a href="./#contact">Contact</a>
     </div>
-    <div id="progress" aria-hidden="true"></div>
-  </header>
+    <a class="mf-cta" href="./#contact">ابدأ مشروع</a>
+    <button class="mf-burger" id="mfBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mfOv"><i></i><i></i><i></i></button>
+  </nav>
+  <div class="mf-ov" id="mfOv">
+    <a href="./work.html">Work</a>
+    <a href="./tools.html">Tools</a>
+    <a href="./assistant.html">Assistant</a>
+    <a href="./#services">Services</a>
+    <a href="./#contact" class="u">Contact</a>
+  </div>
 
   <main class="stage wrap">
     <section class="hero" id="hero">
-      <p class="intro" aria-hidden="true">نماذج جاهزة للاختيار — مش شغل مسلّم</p>
+      <img class="scene-obj right" src="assets/brand/3d/ring-cubes.png?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
+     <div class="hero-box reveal">
+      <p class="intro" aria-hidden="true">مُمَيّز® — كل حاجة بتتعمل بإيد<br>من غير قوالب، ومن غير AI</p>
       <h1 id="hero-h1"><bdi dir="ltr">No AI.</bdi> كل <em><bdi dir="ltr">design</bdi></em> بيتعمل <bdi dir="ltr">handmade</bdi>، ومخصوص ليك انت.</h1>
       <p class="lede">إحنا ما بنستخدمش <bdi dir="ltr">AI</bdi> خالص. كل حاجة بتتبني من الصفر، <bdi dir="ltr">custom</bdi> على مقاسك، عشان انت مميز.</p>
       <p class="stamp" aria-label="نماذج للعرض، مش شغل مسلّم"><span id="stamp-txt"></span><span class="caret" id="stamp-caret" aria-hidden="true"></span></p>
+     </div>
     </section>
 
     <div class="filters">
@@ -489,10 +576,10 @@
       </div>
     </div>
 
-    <div class="wall">
+    <div class="wall reveal">
       <section class="grid" id="gallery" aria-live="polite"></section>
     </div>
-    <noscript><p class="empty">المعرض محتاج JavaScript. ممكن تشوف الخدمات على <a href="./index.html">الصفحة الرئيسية</a>.</p></noscript>
+    <noscript><p class="empty">المعرض محتاج JavaScript. ممكن تشوف الخدمات على <a href="./">الصفحة الرئيسية</a>.</p></noscript>
   </main>
 
   <div class="wrap mmz-mark-wrap" aria-hidden="true"><div class="mmz-mark">مُمَيّز</div></div>
@@ -500,7 +587,7 @@
   <footer>
     <div class="wrap">
       <span>مُمَيّز — الزقازيق، مصر.</span>
-      <a href="./index.html#contact">اطلب شغلك</a>
+      <a href="./#contact">اطلب شغلك</a>
       <p class="mmz-me">
       <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
       <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
@@ -839,5 +926,43 @@
 </script>
 <script src="assets/assistant.js"></script>
 <script src="assets/tiles.js" defer></script>
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  document.documentElement.classList.add('v2js');
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('mfBurger'), o=document.getElementById('mfOv');
+  if(b&&o){b.addEventListener('click',function(){var open=b.classList.toggle('open');o.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false');document.body.style.overflow=open?'hidden':'';});}
+  var v=document.querySelector('.mf-bg');
+  if(v){
+    try{v.currentTime=0.04;}catch(e){}
+    if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var prevX=null,target=0,seeking=false,S=0.8;
+      function seek(){if(!v.duration||seeking)return;if(Math.abs(v.currentTime-target)<0.01)return;seeking=true;v.currentTime=target;}
+      v.addEventListener('seeked',function(){seeking=false;seek();});
+      window.addEventListener('mousemove',function(e){if(prevX===null){prevX=e.clientX;return;}var d=e.clientX-prevX;prevX=e.clientX;if(!v.duration)return;target=Math.max(0,Math.min(v.duration,target+(d/window.innerWidth)*S*v.duration));seek();});
+    }
+  }
+})();
+</script>
+<style id="mf-page">
+  /* last in the document so it wins over the page's own hero rules */
+  body.v2work .hero { min-height: 100svh !important; justify-content: flex-start !important;
+    padding: 104px 0 40px !important; overflow: visible !important; }
+  body.v2work .scene-obj { display: none; }
+  body.v2work main.stage { padding-top: 0; }
+  body.v2work .hero-box { background: none; }
+  @media (max-width: 767px) { body.v2work .hero { justify-content: flex-end !important; padding-bottom: 44px !important; }
+    body.v2work .hero-box { background: none; } }
+</style>
 </body>
 </html>

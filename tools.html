@@ -148,33 +148,111 @@
   .mmz-me a:hover { opacity: 1; }
   .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
 </style>
+    <link rel="stylesheet" href="assets/v2-skin.css" />
+<style id="v2felt">
+  /* tools.html / assistant.html — the 3d-character-studio composition: one mascot
+     alone on the field, a small mono line over a big headline, small pills under it,
+     and the mascot leaning toward the pointer. Palette stays ours. */
+  body.v2felt { background: var(--field); }
+  body.v2felt header.bar { position: fixed; inset-inline: 0; top: 0; }
+  body.v2felt main { padding-top: clamp(84px, 9vw, 104px); }
+  .fl-stage { position: relative; text-align: center; padding: clamp(8px, 2vw, 22px) 0 clamp(26px, 4vw, 46px); }
+  .fl-mascot { display: block; margin: 0 auto clamp(6px, 1.6vw, 16px);
+    width: min(30vw, 260px); height: auto; transform-style: preserve-3d;
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 26px 40px rgba(19,19,19,.14)); }
+  .fl-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--dim); direction: ltr; margin: 0 0 14px; }
+  body.v2felt h1 { margin: 0 auto clamp(10px, 1.6vw, 16px); max-width: 18ch;
+    font-size: clamp(34px, 6vw, 76px); line-height: 1.04; letter-spacing: -.025em; }
+  body.v2felt h1 em { color: var(--red); font-style: normal; }
+  body.v2felt .lede { margin: 0 auto 18px; max-width: 46ch; color: var(--muted);
+    font-size: clamp(14.5px, 1.6vw, 17px); }
+  .fl-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 clamp(18px, 3vw, 30px); }
+  .fl-pills a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: #fff; color: var(--ink); border: 1px solid rgba(19,19,19,.14); border-radius: 999px;
+    padding: 9px 18px; font-size: 13.5px; font-weight: 600; white-space: nowrap;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+  .fl-pills a:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); transform: translateY(-1px); }
+  .fl-pills a.solid { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .fl-pills a.solid:hover { background: #000; }
+  .fl-pills a.ghost { background: transparent; border-color: rgba(19,19,19,.24); }
+  body.v2felt .micro-row { max-width: 720px; margin-inline: auto; }
+  body.v2felt .privacy { display: inline-flex; margin: 0 auto 18px; }
+  /* the content under the stage: hairline surfaces, no shadows */
+  body.v2felt .grid { gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  body.v2felt .tool { border: 0; border-radius: 0; box-shadow: none; background: var(--field); padding: clamp(18px, 2.4vw, 28px); }
+  body.v2felt .tool:hover { background: #fff; }
+  body.v2felt .tool h2 { font-size: clamp(17px, 1.9vw, 21px); }
+  body.v2felt .tool h2 svg { stroke: var(--red); }
+  body.v2felt .grid > .group { background: var(--field-2); border-bottom: 1px solid var(--line); margin: 0;
+    padding: 12px clamp(18px, 2.4vw, 28px); font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  body.v2felt .grid > .group .gidx { color: var(--red); font-weight: 700; letter-spacing: .1em; }
+  body.v2felt input[type=file], body.v2felt select, body.v2felt input[type=text],
+  body.v2felt input[type=number] { border-radius: 3px; border-color: var(--line); }
+  body.v2felt button.go { border-radius: 999px; background: var(--ink); }
+  body.v2felt .result { border-radius: 3px; }
+  /* assistant surfaces */
+  body.v2felt .start, body.v2felt .tier, body.v2felt .half, body.v2felt .does li {
+    border-radius: 3px; background: #fff; border-color: var(--line); box-shadow: none; }
+  body.v2felt .half.hands h2, body.v2felt .half.machine h2 { color: var(--red); }
+  body.v2felt .does li b { color: var(--red); }
+  body.v2felt .btn { border-radius: 999px; background: var(--ink); color: var(--cream); }
+  body.v2felt .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(19,19,19,.24); }
+  body.v2felt footer { border-top: 1px solid var(--line); margin-top: clamp(28px, 4vw, 52px); }
+  @media (max-width: 760px) {
+    .fl-mascot { width: min(46vw, 190px); }
+    body.v2felt h1 { font-size: clamp(30px, 9vw, 44px); }
+    body.v2felt .nav-home, body.v2felt .nav-svc, body.v2felt .nav-contact { display: none; }
+  }
+  /* on the narrowest phones keep two links so the bar is never empty */
+  @media (max-width: 430px) { body.v2felt .nav { gap: 4px; } body.v2felt .nav a { padding-inline: 9px; font-size: 11px; } }
+</style>
+<link rel="stylesheet" href="assets/mf.css" />
 </head>
-<body>
+<body class="v2 v2felt v2tools">
+<div class="mf-wash" aria-hidden="true"></div>
 <a class="skip" href="#main">تخطَّ إلى الأدوات</a>
-<header class="bar">
-  <div class="wrap row">
-    <a class="brand" href="./index.html">
-      <img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" />
-    </a>
-    <nav class="bar-nav" aria-label="أقسام الموقع">
-      <a class="back" href="./index.html">Home</a>
-      <a class="back" href="./work.html">Work</a>
-      <a class="back" href="./index.html#services">Services</a>
-      <a class="back" href="./assistant.html">Assistant</a>
-      <a class="back" href="./index.html#contact">Contact</a>
-    </nav>
+  <nav class="mf-nav" aria-label="أقسام الموقع">
+    <a class="mf-logo" href="./"><img src="assets/brand/logo.png" alt="مُمَيّز" width="120" height="62" /><span class="star" aria-hidden="true">✳︎</span></a>
+    <div class="mf-links">
+      <a href="./work.html">Work</a><span class="sep">,</span>
+      <a href="./tools.html" aria-current="page">Tools</a><span class="sep">,</span>
+      <a href="./assistant.html">Assistant</a><span class="sep">,</span>
+      <a href="./#services">Services</a><span class="sep">,</span>
+      <a href="./#contact">Contact</a>
+    </div>
+    <a class="mf-cta" href="./#contact">ابدأ مشروع</a>
+    <button class="mf-burger" id="mfBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mfOv"><i></i><i></i><i></i></button>
+  </nav>
+  <div class="mf-ov" id="mfOv">
+    <a href="./work.html">Work</a>
+    <a href="./tools.html">Tools</a>
+    <a href="./assistant.html">Assistant</a>
+    <a href="./#services">Services</a>
+    <a href="./#contact" class="u">Contact</a>
   </div>
-</header>
 
 <main id="main" class="wrap">
+  <section class="fl-stage reveal">
+  <img class="fl-mascot" src="assets/brand/3d/ring-cubes.png?v=3" alt="" aria-hidden="true" width="1000" height="1000" />
+  <p class="fl-kicker">PDF · IMAGES · NOTHING UPLOADED</p>
   <h1>أدوات <em>مُمَيّز</em></h1>
   <p class="lede">PDF وصور، من غير ما ترفع حاجة على أي سيرفر. كل العمليات بتتم جوه متصفحك، وبتشتغل على الموبايل.</p>
-  <p class="privacy"><b>خصوصية:</b> مفيش ملف بيطلع من جهازك. الصفحة مابترفعش ولا بتخزّن أي حاجة.</p>
-  <p class="micro" aria-hidden="true">PDF · IMAGES · NOTHING UPLOADED · MUMAYYAZ</p>
+  <p class="privacy"><b>خصوصية:</b> مفيش ملف بيطلع من جهازك.</p>
+  <div class="fl-pills">
+    <a class="solid" href="#t1">ابدأ بصورة</a>
+    <a href="#t4">PDF</a>
+    <a href="#t9">فيديو</a>
+    <a class="ghost" href="./#contact">محتاج مساعدة؟</a>
+  </div>
+  </section>
 
-  <div class="grid">
+  <div class="grid reveal">
 
-    <h2 class="group">الصور</h2>
+    <h2 class="group"><span class="gidx">01</span> الصور</h2>
 
     <!-- 1. images -> pdf -->
     <section class="tool" aria-labelledby="t1">
@@ -230,6 +308,8 @@
       <div id="r-upscale"></div>
       <p class="note">الصدق هنا: دي إعادة تشكيل وشحذ، مش استرجاع تفاصيل بالذكاء الاصطناعي. لو محتاج استرجاع وشوش أو تفاصيل حقيقية، ده محتاج موديل أو API مدفوع لكل صورة.</p>
     </section>
+
+    <h2 class="group"><span class="gidx">02</span> ملفات PDF</h2>
 
     <!-- 4. merge -->
     <section class="tool" aria-labelledby="t4">
@@ -294,7 +374,7 @@
     </section>
 
     <!-- 8. compress pdf -->
-    <section class="tool" aria-labelledby="t8">
+    <section class="tool wide" aria-labelledby="t8">
       <h2 id="t8"><svg viewBox="0 0 24 24"><path d="M12 3v7"/><path d="m9 7 3 3 3-3"/><path d="M12 21v-7"/><path d="m9 17 3-3 3 3"/></svg>ضغط PDF</h2>
       <p class="hint">بيعيد بناء الصفحات كصور بدقة أقل. بيصغّر ملفات فيها صور كبيرة، وممكن يكبّر ملفات نصّية - والنتيجة بتقولك الحقيقة.</p>
       <label class="f" for="f-pdfcomp">ملف PDF</label>
@@ -328,7 +408,7 @@
 
 <footer>
   <div class="wrap">
-    <p>مُمَيّز — <a href="./index.html">الرئيسية</a> · كل الأدوات بتشتغل جوه المتصفح، بدون رفع أي ملف.</p>
+    <p>مُمَيّز — <a href="./">الرئيسية</a> · كل الأدوات بتشتغل جوه المتصفح، بدون رفع أي ملف.</p>
     <p class="mmz-me">
       <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
       <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
@@ -593,5 +673,57 @@
 </script>
 <script src="assets/assistant.js"></script>
 <script src="assets/tiles.js" defer></script>
+<script>
+(function(){
+  var m = document.querySelector('.fl-mascot');
+  var stage = document.querySelector('.fl-stage');
+  if (!m || !stage) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
+  var raf = null, tx = 0, ty = 0;
+  function apply() { raf = null; m.style.setProperty('--rx', tx.toFixed(2) + 'deg'); m.style.setProperty('--ry', ty.toFixed(2) + 'deg'); }
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    tx = -ny * 7; ty = nx * 10;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
+})();
+</script>
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  document.documentElement.classList.add('v2js');
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('mfBurger'), o=document.getElementById('mfOv');
+  if(b&&o){b.addEventListener('click',function(){var open=b.classList.toggle('open');o.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false');document.body.style.overflow=open?'hidden':'';});}
+  var v=document.querySelector('.mf-bg');
+  if(v){
+    try{v.currentTime=0.04;}catch(e){}
+    if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var prevX=null,target=0,seeking=false,S=0.8;
+      function seek(){if(!v.duration||seeking)return;if(Math.abs(v.currentTime-target)<0.01)return;seeking=true;v.currentTime=target;}
+      v.addEventListener('seeked',function(){seeking=false;seek();});
+      window.addEventListener('mousemove',function(e){if(prevX===null){prevX=e.clientX;return;}var d=e.clientX-prevX;prevX=e.clientX;if(!v.duration)return;target=Math.max(0,Math.min(v.duration,target+(d/window.innerWidth)*S*v.duration));seek();});
+    }
+  }
+})();
+</script>
+<style id="mf-page">
+  body.v2felt .fl-stage { min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+    padding-top: 84px; }
+  body.v2felt main { padding-top: 0; }
+</style>
 </body>
 </html>
