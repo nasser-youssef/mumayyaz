@@ -50,7 +50,7 @@ override = """
 
 assistant = """<section id="sec-assistant" class="mmz-sec v2 v2felt" aria-label="المساعد">
   <section class="hero3d">
-  <video class="bg3d" muted playsinline preload="auto" poster="assets/brand/3d/their-3d-poster.jpg" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4" aria-hidden="true"></video>
+  <video class="bg3d" muted playsinline autoplay loop preload="auto" poster="assets/brand/3d/their-3d-poster.jpg" src="assets/brand/3d/character-1080.mp4" aria-hidden="true"></video>
   <div class="orn orn-frame" aria-hidden="true"></div><div class="orn orn-dots" aria-hidden="true"></div>
   <div class="box">
     <p class="intro">المساعد بيشتغل على شغلك انت — انت بتقود، وهو بينفّذ</p>
@@ -154,6 +154,14 @@ track_js = """
   window.addEventListener('resize', function () {
     track.scrollTo({ left: current() * track.clientWidth, behavior: 'auto' });
   });
+
+  /* their retro clip is scrubbed by the pointer, so on a device with no pointer
+     it would sit on its first frame; there it plays on its own instead */
+  var wv = document.getElementById('bgVideoW');
+  if (wv && window.matchMedia('(hover: none)').matches) {
+    wv.autoplay = true; wv.loop = true; wv.muted = true;
+    var pr = wv.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
   var h0 = location.hash.slice(1), t0 = h0 && document.getElementById(h0);
   if (t0 && t0.closest('.panel')) track.scrollTo({ left: idxOf(t0.closest('.panel')) * track.clientWidth, behavior: 'auto' });
   try { history.replaceState({ panel: current() }, ''); } catch (e) {}
