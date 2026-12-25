@@ -83,3 +83,21 @@ body.mmz-black .service .s-note, body.mmz-black .step .n { color: rgba(242,240,2
 .mm-as-btn { background: #B3111C !important; border-color: rgba(242,240,236,.30) !important; color: #F2F0EC !important; }
 .mm-as-btn .dot { background: #F2F0EC !important; }
 .mm-as-btn:hover { border-color: #F2F0EC !important; }
+
+/* phone hero: legible copy over the cropped video, email inside the frame, numeral off the fields */
+@media (max-width: 760px) {
+  .hero .hero-content {
+    background: rgba(11,11,11,.62);
+    -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    border-radius: 20px; padding: 18px 12px 20px;
+    box-shadow: 0 0 70px 34px rgba(11,11,11,.55);
+  }
+  .hero .typewriter-text { color: #F2F0EC !important; }
+  .hero .cursor { background: #F2F0EC !important; }
+  .hero .pill { font-size: 13px; padding: .3em 13px; }
+  .hero .pill-outline, .hero .pill-outline .email-link { color: #F2F0EC; }
+  .hero .pill-outline { max-width: 100%; font-size: 12.5px; padding: .32em 12px; }
+  .hero .pill-outline span { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; }
+  .hero .email-link { overflow-wrap: anywhere; word-break: break-word; }
+  #contact .po-num { display: none !important; }
+}
