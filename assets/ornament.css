@@ -22,3 +22,45 @@
 .orn-rule::before, .orn-rule::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .55; }
 .orn-rule span { font-size: 11px; letter-spacing: .3em; }
 @media (max-width: 640px) { .orn-dots { background-size: 13px 13px; } .orn-grid { background-size: 48px 48px; } }
+
+/* ---- richer panel ornament + structure (icons, watermarks, rhythm) ---- */
+.wrap.panel { position: relative; overflow: hidden; }
+.panel-orn { position: absolute; inset: 0; pointer-events: none; color: var(--cream, #FAF2DB); }
+.panel-orn .po-corner { position: absolute; width: 26px; height: 26px; border: 1px solid currentColor; opacity: .28; }
+.panel-orn .po-corner.tl { inset-block-start: 26px; inset-inline-start: 26px; border-inline-end: 0; border-block-end: 0; }
+.panel-orn .po-corner.tr { inset-block-start: 26px; inset-inline-end: 26px; border-inline-start: 0; border-block-end: 0; }
+.panel-orn .po-corner.bl { inset-block-end: 26px; inset-inline-start: 26px; border-inline-end: 0; border-block-start: 0; }
+.panel-orn .po-corner.br { inset-block-end: 26px; inset-inline-end: 26px; border-inline-start: 0; border-block-start: 0; }
+.panel-orn .po-num { position: absolute; inset-block-start: 4%; inset-inline-end: -1%; font-family: var(--font-heading, sans-serif);
+  font-size: clamp(120px, 22vw, 320px); line-height: .8; letter-spacing: -.04em; opacity: .05; font-weight: 500; }
+.panel-orn .po-rule { position: absolute; inset-inline: 40px; height: 1px; background: currentColor; opacity: .10; }
+.panel-orn .po-rule.a { inset-block-start: 96px; }
+.panel-orn .po-star { position: absolute; opacity: .22; font-size: 22px; }
+.sec-head { position: relative; }
+.sec-head::after { content: ''; display: block; height: 1px; margin-block-start: 18px;
+  background: linear-gradient(to left, currentColor, transparent); opacity: .22; }
+.svc-ico, .step-ico { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+  border: 1px solid currentColor; border-radius: 12px; opacity: .85; margin-block-end: 12px; }
+.svc-ico svg, .step-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4;
+  stroke-linecap: round; stroke-linejoin: round; }
+.service, .step { position: relative; }
+.m-rules { display: grid; gap: 16px; margin-block-start: 26px; grid-template-columns: 1fr 1fr; }
+.m-rule { position: relative; padding: 20px 22px; border: 1px solid rgba(250,242,219,.16); border-radius: 16px;
+  background: rgba(250,242,219,.03); }
+.m-rule .svc-ico { margin-block-end: 10px; }
+.m-rule h3 { font-size: 15px; letter-spacing: .04em; margin: 0 0 8px; }
+.m-rule p { margin: 0; color: var(--muted, rgba(250,242,219,.72)); font-size: 14.5px; line-height: 1.85; }
+@media (max-width: 760px) { .m-rules { grid-template-columns: 1fr; } .panel-orn .po-num { font-size: 120px; opacity: .04; } }
+
+/* text panels: centre the stack so the empty half is shared above and below */
+#track #manifesto.wrap.panel, #track #services.wrap.panel,
+#track #process.wrap.panel, #track #contact.wrap.panel {
+  display: flex !important; flex-direction: column; justify-content: center; }
+#manifesto .sec-head, #services .sec-head, #process .sec-head, #contact .sec-head { margin-block-end: 26px; }
+
+/* panel footer strip: fills the lower band of a text panel and repeats the mark */
+.panel-foot { position: absolute; inset-inline: 44px; inset-block-end: 30px; display: flex; align-items: center;
+  gap: 14px; color: var(--cream, #FAF2DB); opacity: .40; font-size: 12px; letter-spacing: .18em; }
+.panel-foot .pf-line { flex: 1; height: 1px; background: currentColor; opacity: .5; }
+.panel-foot .pf-star { font-size: 14px; letter-spacing: 0; }
+@media (max-width: 760px) { .panel-foot { display: none; } }

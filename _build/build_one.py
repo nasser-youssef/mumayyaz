@@ -55,7 +55,7 @@ assistant = """<section id="sec-assistant" class="mmz-sec v2 v2felt" aria-label=
   <div class="box">
     <p class="intro">المساعد بيشتغل على شغلك انت — انت بتقود، وهو بينفّذ</p>
     <p class="asst-lead">ارفع شغلك، والمساعد يرتّب النص، يعدّل الصور، ويجهّز البروف.</p>
-    <div class="pills"><a class="pill" href="#contact">اطلب المساعد</a><a class="pill" href="#sec-tools">شوف الأدوات</a><a class="pill" href="./assistant.html">الصفحة الكاملة</a><a class="pill o" href="#contact"><span>كلمني: <u>nassernaser2418514@gmail.com</u></span></a></div>
+    <div class="pills"><a class="pill" href="#contact">اطلب المساعد</a><a class="pill" href="#sec-tools">شوف الأدوات</a><a class="pill" href="./assistant.html">الصفحة الكاملة</a><a class="pill o" href="#contact"><span>كلمنا: <u>nassernaser2418514@gmail.com</u></span></a></div>
   </div>
 </section>
 </section>
