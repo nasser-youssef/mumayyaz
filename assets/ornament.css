@@ -101,3 +101,14 @@ body.mmz-black .service .s-note, body.mmz-black .step .n { color: rgba(242,240,2
   .hero .email-link { overflow-wrap: anywhere; word-break: break-word; }
   #contact .po-num { display: none !important; }
 }
+
+/* contact panel on the dark page: the address and the reach captions were ink-on-ink */
+body.mmz-black #contact .note { color: rgba(242,240,236,.78); font-size: 13px; }
+body.mmz-black #contact .reach-btn { border-color: rgba(242,240,236,.18); }
+body.mmz-black #contact .reach-btn b { color: #F2F0EC; }
+body.mmz-black #contact .reach-btn small { color: rgba(242,240,236,.62); }
+body.mmz-black #contact .reach-btn svg { stroke: #F2F0EC; }
+body.mmz-black #contact .reach-btn:hover { border-color: rgba(242,240,236,.42); }
+@media (max-width: 760px) {
+  #contact .panel-orn .po-rule { display: none; }
+}
