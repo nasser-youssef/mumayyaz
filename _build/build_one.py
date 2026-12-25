@@ -7,7 +7,7 @@ def body_inner(fn):
 
 idx=open('_build/base-index.html',encoding='utf-8').read()
 CSP_UNION=("default-src 'none'; img-src 'self' blob: data:; "
- "media-src 'self' https://d8j0ntlcm91z4.cloudfront.net blob:; "
+ "media-src 'self' blob:; "
  "style-src 'self' 'unsafe-inline'; "
  "script-src 'self' 'unsafe-inline'; "
  "font-src 'self'; "
