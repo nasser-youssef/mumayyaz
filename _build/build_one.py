@@ -91,7 +91,7 @@ override += '''
 #sec-work .mf-run { margin: 0 0 34px; }
 #sec-tools .hero3d .box, #sec-assistant .hero3d .box { margin-right: auto; margin-left: 0; }
 #sec-assistant .hero3d { min-height: 78vh; }
-#sec-assistant .asst-lead { font-size: clamp(18px,4vw,26px); line-height: 1.4; margin: 0 0 26px; max-width: 34ch; color: #fff; }
+#sec-assistant .asst-lead { font-size: clamp(18px,4vw,26px); line-height: 1.4; margin: 0 0 26px; max-width: 34ch; color: #F2F0EC; }
 '''
 idx=idx.replace('</head>','<style id="one-page">\n'+css_work+'\n'+css_tools+'\n'+css_asst+'\n'+override+'\n</style>\n</head>')
 
