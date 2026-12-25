@@ -4,13 +4,13 @@
 
 :root {
   --field: #F2F0EC;
-  --field-2: #EDE9E2;
-  --ink: #131313;
+  --field-2: #F2F0EC;
+  --ink: #0B0B0B;
   --muted: #6E6459;
   --dim: rgba(19,19,19,.46);
   --line: rgba(19,19,19,.14);
   --red: #B3111C;
-  --cream: #FAF2EC;
+  --cream: #F2F0EC;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --pad: clamp(18px, 4vw, 56px);
 }
@@ -32,11 +32,11 @@ body.v2 .nav { display: flex; align-items: center; gap: 8px; min-width: 0; }
 body.v2 .nav a {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
   direction: ltr; text-decoration: none; color: var(--ink);
-  border: 1px solid rgba(19,19,19,.22); background: rgba(255,255,255,.5);
+  border: 1px solid rgba(19,19,19,.22); background: rgba(242,240,236,.5);
   padding: 8px 14px; border-radius: 999px; white-space: nowrap;
   transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
-body.v2 .nav a:hover { border-color: var(--ink); background: #fff; transform: translateY(-1px); }
+body.v2 .nav a:hover { border-color: var(--ink); background: #F2F0EC; transform: translateY(-1px); }
 body.v2 .nav a.cta, body.v2 .nav a[aria-current="page"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 body.v2 .nav a.cta:hover { background: #000; }
 body.v2 .nav a .count { font: inherit; color: inherit; letter-spacing: inherit; opacity: .7; margin-inline-start: 6px; }

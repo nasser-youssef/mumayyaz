@@ -25,7 +25,7 @@
 
 /* ---- richer panel ornament + structure (icons, watermarks, rhythm) ---- */
 .wrap.panel { position: relative; overflow: hidden; }
-.panel-orn { position: absolute; inset: 0; pointer-events: none; color: var(--cream, #FAF2DB); }
+.panel-orn { position: absolute; inset: 0; pointer-events: none; color: var(--cream, #F2F0EC); }
 .panel-orn .po-corner { position: absolute; width: 26px; height: 26px; border: 1px solid currentColor; opacity: .28; }
 .panel-orn .po-corner.tl { inset-block-start: 26px; inset-inline-start: 26px; border-inline-end: 0; border-block-end: 0; }
 .panel-orn .po-corner.tr { inset-block-start: 26px; inset-inline-end: 26px; border-inline-start: 0; border-block-end: 0; }
@@ -45,11 +45,11 @@
   stroke-linecap: round; stroke-linejoin: round; }
 .service, .step { position: relative; }
 .m-rules { display: grid; gap: 16px; margin-block-start: 26px; grid-template-columns: 1fr 1fr; }
-.m-rule { position: relative; padding: 20px 22px; border: 1px solid rgba(250,242,219,.16); border-radius: 16px;
-  background: rgba(250,242,219,.03); }
+.m-rule { position: relative; padding: 20px 22px; border: 1px solid rgba(242,240,236,.16); border-radius: 16px;
+  background: rgba(242,240,236,.03); }
 .m-rule .svc-ico { margin-block-end: 10px; }
 .m-rule h3 { font-size: 15px; letter-spacing: .04em; margin: 0 0 8px; }
-.m-rule p { margin: 0; color: var(--muted, rgba(250,242,219,.72)); font-size: 14.5px; line-height: 1.85; }
+.m-rule p { margin: 0; color: var(--muted, rgba(242,240,236,.72)); font-size: 14.5px; line-height: 1.85; }
 @media (max-width: 760px) { .m-rules { grid-template-columns: 1fr; } .panel-orn .po-num { font-size: 120px; opacity: .04; } }
 
 /* text panels: centre the stack so the empty half is shared above and below */
@@ -60,7 +60,7 @@
 
 /* panel footer strip: fills the lower band of a text panel and repeats the mark */
 .panel-foot { position: absolute; inset-inline: 44px; inset-block-end: 30px; display: flex; align-items: center;
-  gap: 14px; color: var(--cream, #FAF2DB); opacity: .40; font-size: 12px; letter-spacing: .18em; }
+  gap: 14px; color: var(--cream, #F2F0EC); opacity: .40; font-size: 12px; letter-spacing: .18em; }
 .panel-foot .pf-line { flex: 1; height: 1px; background: currentColor; opacity: .5; }
 .panel-foot .pf-star { font-size: 14px; letter-spacing: 0; }
 @media (max-width: 760px) { .panel-foot { display: none; } }
@@ -72,3 +72,14 @@
   .panel-orn .po-num { inset-block-start: 10px; inset-inline-end: 14px; font-size: 132px; opacity: .06; }
   .panel-orn .po-star { display: none; }
 }
+
+/* one accent (red #B3111C) plus neutrals (ink #0B0B0B, cream #F2F0EC) */
+body.mmz-black .service .s-note, body.mmz-black .step .n { color: rgba(242,240,236,.50); }
+#track #contact button[type="submit"], #track #contact .btn,
+#contact button[type="submit"], #contact .btn {
+  background: #B3111C; color: #F2F0EC; border-color: #B3111C; }
+#track #contact button[type="submit"]:hover, #contact button[type="submit"]:hover,
+#track #contact .btn:hover, #contact .btn:hover { background: #8E0D16; border-color: #8E0D16; }
+.mm-as-btn { background: #B3111C !important; border-color: rgba(242,240,236,.30) !important; color: #F2F0EC !important; }
+.mm-as-btn .dot { background: #F2F0EC !important; }
+.mm-as-btn:hover { border-color: #F2F0EC !important; }

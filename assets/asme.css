@@ -1,19 +1,19 @@
 /* ---- liquid glass (asme-hero), rebuilt in plain CSS for our CSP ---- */
 .glass {
   position: relative;
-  background: rgba(255,255,255,.34);
+  background: rgba(242,240,236,.34);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.55), 0 10px 30px -22px rgba(19,19,19,.45);
+  box-shadow: inset 0 1px 1px rgba(242,240,236,.55), 0 10px 30px -22px rgba(19,19,19,.45);
   overflow: hidden;
 }
 .glass::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
   background: linear-gradient(180deg,
-    rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 20%,
-    rgba(255,255,255,0) 42%, rgba(255,255,255,0) 58%,
-    rgba(255,255,255,.45) 80%, rgba(255,255,255,.95) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    rgba(242,240,236,.95) 0%, rgba(242,240,236,.45) 20%,
+    rgba(242,240,236,0) 42%, rgba(242,240,236,0) 58%,
+    rgba(242,240,236,.45) 80%, rgba(242,240,236,.95) 100%);
+  -webkit-mask: linear-gradient(#F2F0EC 0 0) content-box, linear-gradient(#F2F0EC 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
@@ -42,11 +42,11 @@
 .asme-note b { color: var(--red); font-weight: 600; }
 .asme-manifesto { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px;
   padding: 11px 26px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); }
-.asme-manifesto:hover { background: rgba(255,255,255,.55); }
+.asme-manifesto:hover { background: rgba(242,240,236,.55); }
 .asme-social { display: flex; gap: 12px; justify-content: center; margin: clamp(22px, 4vw, 40px) 0 0; }
 .asme-social a { width: 46px; height: 46px; border-radius: 999px; display: grid; place-items: center;
   color: var(--ink); text-decoration: none; }
-.asme-social a:hover { background: rgba(255,255,255,.6); }
+.asme-social a:hover { background: rgba(242,240,236,.6); }
 .asme-social svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7;
   stroke-linecap: round; stroke-linejoin: round; }
 .asme-social svg.fill { fill: currentColor; stroke: none; }

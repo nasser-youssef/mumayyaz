@@ -30,46 +30,46 @@
 <style id="asme-source">
   /* ---- asme-hero.html, their own code ---- */
   .liquid-glass {
-    background: rgba(255, 255, 255, 0.01);
+    background: rgba(242,240,236, 0.01);
     background-blend-mode: luminosity;
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: none;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 1px rgba(242,240,236, 0.1);
     position: relative;
     overflow: hidden;
   }
   .liquid-glass::before {
     content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
     background: linear-gradient(180deg,
-      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
-      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
-      rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      rgba(242,240,236,0.45) 0%, rgba(242,240,236,0.15) 20%,
+      rgba(242,240,236,0) 40%, rgba(242,240,236,0) 60%,
+      rgba(242,240,236,0.15) 80%, rgba(242,240,236,0.45) 100%);
+    -webkit-mask: linear-gradient(#F2F0EC 0 0) content-box, linear-gradient(#F2F0EC 0 0);
     -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
   }
   .mmz-asme { min-height: 100vh; background: #000; display: flex; flex-direction: column; position: relative; overflow: hidden; }
-  .mmz-asme .asme-logo { display: flex; align-items: center; gap: .5rem; color: #fff; font-weight: 600; font-size: 1.125rem; }
+  .mmz-asme .asme-logo { display: flex; align-items: center; gap: .5rem; color: #F2F0EC; font-weight: 600; font-size: 1.125rem; }
   .mmz-asme .asme-logo span.mk { font-size: 1.4rem; line-height: 1; }
   .mmz-asme .asme-mark-font { font-family: 'Instrument Serif', serif; }
   /* our loop is a cream-field render where theirs was dark: a scrim keeps their white type legible */
   .mmz-asme nav, .mmz-asme > div { position: relative; z-index: 2; }
   /* the rest of the page, on the file's black field */
-  body.mmz-black { background: #000; color: #fff; }
-  body.mmz-black .wrap { color: #fff; }
+  body.mmz-black { background: #000; color: #F2F0EC; }
+  body.mmz-black .wrap { color: #F2F0EC; }
   body.mmz-black .sec-head h2, body.mmz-black .service h3, body.mmz-black .step h3,
-  body.mmz-black #manifesto p.m-big, body.mmz-black .t, body.mmz-black .mmz-me a { color: #fff; }
+  body.mmz-black #manifesto p.m-big, body.mmz-black .t, body.mmz-black .mmz-me a { color: #F2F0EC; }
   body.mmz-black #manifesto p, body.mmz-black .service p, body.mmz-black .step p,
-  body.mmz-black .lede, body.mmz-black footer, body.mmz-black .more a { color: rgba(255,255,255,.66); }
-  body.mmz-black .idx, body.mmz-black .service .s-note, body.mmz-black .step .n { color: rgba(255,255,255,.45); }
-  body.mmz-black .service, body.mmz-black .step { background: #070707; }
-  body.mmz-black .services, body.mmz-black .steps { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.10); }
-  body.mmz-black .more a, body.mmz-black .mmz-me a { border-bottom-color: rgba(255,255,255,.35); }
-  body.mmz-black footer { border-top-color: rgba(255,255,255,.12); }
+  body.mmz-black .lede, body.mmz-black footer, body.mmz-black .more a { color: rgba(242,240,236,.66); }
+  body.mmz-black .idx, body.mmz-black .service .s-note, body.mmz-black .step .n { color: rgba(242,240,236,.45); }
+  body.mmz-black .service, body.mmz-black .step { background: #0B0B0B; }
+  body.mmz-black .services, body.mmz-black .steps { background: rgba(242,240,236,.10); border-color: rgba(242,240,236,.10); }
+  body.mmz-black .more a, body.mmz-black .mmz-me a { border-bottom-color: rgba(242,240,236,.35); }
+  body.mmz-black footer { border-top-color: rgba(242,240,236,.12); }
   body.mmz-black .strip figure { background: #0b0b0b; }
-  body.mmz-black .lines a { color: #fff; border-color: rgba(255,255,255,.12); }
-  body.mmz-black .contact-grid input, body.mmz-black .contact-grid select, body.mmz-black .contact-grid textarea { background: #0b0b0b; color: #fff; border-color: rgba(255,255,255,.16); }
-  body.mmz-black .reach-btn { background: #0b0b0b; color: #fff; border-color: rgba(255,255,255,.16); }
+  body.mmz-black .lines a { color: #F2F0EC; border-color: rgba(242,240,236,.12); }
+  body.mmz-black .contact-grid input, body.mmz-black .contact-grid select, body.mmz-black .contact-grid textarea { background: #0b0b0b; color: #F2F0EC; border-color: rgba(242,240,236,.16); }
+  body.mmz-black .reach-btn { background: #0b0b0b; color: #F2F0EC; border-color: rgba(242,240,236,.16); }
 </style>
 <link rel="stylesheet" href="assets/fonts/fonts.css" />
 <link rel="stylesheet" href="assets/fonts/plex.css" />
@@ -77,13 +77,13 @@
 <style>
   :root {
     --field: #F2F0EC;
-    --field-2: #EDE9E2;
-    --ink: #131313;
+    --field-2: #F2F0EC;
+    --ink: #0B0B0B;
     --muted: #6E6459;
     --dim: rgba(19,19,19,.46);
     --line: rgba(19,19,19,.14);
     --red: #B3111C;
-    --cream: #FAF2EC;
+    --cream: #F2F0EC;
     --sans: "Plex Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --pad: clamp(18px, 4vw, 56px);
@@ -106,9 +106,9 @@
   .nav { display: flex; align-items: center; gap: 8px; }
   .nav a { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
     direction: ltr; text-decoration: none; color: var(--ink); border: 1px solid rgba(19,19,19,.22);
-    background: rgba(255,255,255,.5); padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    background: rgba(242,240,236,.5); padding: 8px 14px; border-radius: 999px; white-space: nowrap;
     transition: border-color .2s ease, background .2s ease, transform .2s ease; }
-  .nav a:hover { border-color: var(--ink); background: #fff; transform: translateY(-1px); }
+  .nav a:hover { border-color: var(--ink); background: #F2F0EC; transform: translateY(-1px); }
   .nav a.cta { background: var(--ink); color: var(--cream); border-color: var(--ink); }
   .nav a.cta:hover { background: #000; }
 
@@ -141,7 +141,7 @@
     background: var(--ink); color: var(--cream); transition: transform .2s ease, background .2s ease; }
   .btn:hover { transform: translateY(-1px); background: #000; }
   .btn.ghost { background: transparent; color: var(--ink); border-color: rgba(19,19,19,.28); }
-  .btn.ghost:hover { background: #fff; }
+  .btn.ghost:hover { background: #F2F0EC; }
 
   /* ---------- sections ---------- */
   section { padding: clamp(46px, 6.4vw, 88px) 0; position: relative; }
@@ -155,7 +155,7 @@
   @media (min-width: 1080px) { .services { grid-template-columns: repeat(3, 1fr); } }
   .service { background: var(--field); padding: clamp(18px, 2.6vw, 30px); display: flex; flex-direction: column; gap: 10px;
     transition: background .25s ease; }
-  .service:hover { background: #fff; }
+  .service:hover { background: #F2F0EC; }
   .service .n { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--dim); direction: ltr; }
   .service h3 { margin: 0; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.2; }
   .service p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -165,7 +165,7 @@
   .strip a { display: block; text-decoration: none; }
   .strip figure { margin: 0; }
   .strip img { width: 100%; height: clamp(150px, 22vw, 300px); object-fit: contain; display: block;
-    border: 1px solid var(--line); background: #fff; padding: 8px; transition: transform .3s ease; }
+    border: 1px solid var(--line); background: #F2F0EC; padding: 8px; transition: transform .3s ease; }
   .strip a:hover img { transform: translateY(-3px); }
   .strip figcaption { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
     color: var(--dim); margin-top: 8px; direction: ltr; }
@@ -182,7 +182,7 @@
   @media (min-width: 960px) { .contact-grid { grid-template-columns: .9fr 1.1fr; } }
   .reach { display: grid; gap: 10px; margin-bottom: 20px; align-content: start; grid-auto-rows: min-content; }
   .reach-btn { display: flex; align-items: center; gap: 12px; text-decoration: none; border: 1px solid var(--line);
-    background: #fff; padding: 13px 16px; border-radius: 14px; transition: transform .2s ease, border-color .2s ease; }
+    background: #F2F0EC; padding: 13px 16px; border-radius: 14px; transition: transform .2s ease, border-color .2s ease; }
   .reach-btn:hover { transform: translateY(-1px); border-color: rgba(19,19,19,.3); }
   .reach-btn svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .reach-btn b { display: block; font-size: 14.5px; }
@@ -192,7 +192,7 @@
   @media (max-width: 620px) { .brief .fields { grid-template-columns: 1fr; } }
   .brief label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
   .brief input, .brief select, .brief textarea { width: 100%; padding: 11px 13px; border-radius: 11px;
-    border: 1px solid rgba(19,19,19,.2); background: #fff; color: var(--ink); font-family: var(--sans); font-size: 14.5px; }
+    border: 1px solid rgba(19,19,19,.2); background: #F2F0EC; color: var(--ink); font-family: var(--sans); font-size: 14.5px; }
   .brief textarea { resize: vertical; }
   .hp { position: absolute; inset-inline-start: -9999px; }
   .send { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }

@@ -5,9 +5,9 @@
 .mf-bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover;
   object-position: 70% center; z-index: 0; pointer-events: none; }
 .mf-wash { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, rgba(179,17,28,.17) 0%, rgba(179,17,28,.07) 26%, rgba(179,17,28,0) 48%); }
+  background: radial-gradient(circle at 50% 45%, rgba(242,240,236,.17) 0%, rgba(242,240,236,.07) 26%, rgba(242,240,236,0) 48%); }
 /* the reference's crimson stays a soft halo on the object, never the page field */
-body.v2work .mf-wash { background: radial-gradient(circle at 20% 60%, rgba(179,17,28,.18) 0%, rgba(179,17,28,.06) 24%, rgba(179,17,28,0) 46%); }
+body.v2work .mf-wash { background: radial-gradient(circle at 20% 60%, rgba(242,240,236,.18) 0%, rgba(242,240,236,.06) 24%, rgba(242,240,236,0) 46%); }
 
 .mf-nav { position: fixed; top: 0; inset-inline: 0; z-index: 10; display: flex; align-items: center;
   justify-content: space-between; gap: 12px; padding: 14px 18px; }
@@ -112,24 +112,24 @@ body.mf-motion .stagger.in > * { opacity: 1; transform: none; }
    One accent, held to the two surfaces he reads as frames. Everything else stays
    quiet so the page reads organised. Steady (no pulse) under prefers-reduced-motion. */
 @keyframes mf-glow {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(179,17,28,.42), 0 0 14px rgba(179,17,28,.16), inset 0 0 0 1px rgba(255,255,255,.30); }
-  50%      { box-shadow: 0 0 0 1px rgba(253,196,3,.62), 0 0 26px rgba(179,17,28,.40), 0 0 46px rgba(253,196,3,.20), inset 0 0 0 1px rgba(255,255,255,.55); }
+  0%, 100% { box-shadow: 0 0 0 1px rgba(242,240,236,.42), 0 0 14px rgba(242,240,236,.16), inset 0 0 0 1px rgba(242,240,236,.30); }
+  50%      { box-shadow: 0 0 0 1px rgba(242,240,236,.62), 0 0 26px rgba(242,240,236,.40), 0 0 46px rgba(242,240,236,.20), inset 0 0 0 1px rgba(242,240,236,.55); }
 }
 .mf-nav.glass, .asme-pill.glass, .fl-pills a.solid, body.v2work .filters .strip {
   animation: mf-glow 6.5s ease-in-out infinite;
 }
-.mf-nav.glass { border: 1px solid rgba(179,17,28,.22); }
+.mf-nav.glass { border: 1px solid rgba(242,240,236,.22); }
 @media (prefers-reduced-motion: reduce) {
   .mf-nav.glass, .asme-pill.glass, .fl-pills a.solid, body.v2work .filters .strip {
     animation: none;
-    box-shadow: 0 0 0 1px rgba(179,17,28,.34), 0 0 20px rgba(179,17,28,.22);
+    box-shadow: 0 0 0 1px rgba(242,240,236,.34), 0 0 20px rgba(242,240,236,.22);
   }
 }
 
 /* ---------- the running line: a band that never stops moving ----------
    The template's marquee, in our language: mono, hairline rules top and bottom,
    the brand's own words. Paused (and static) under prefers-reduced-motion. */
-.mf-run { overflow: hidden; border-block: 1px solid var(--line); background: rgba(255,255,255,.35);
+.mf-run { overflow: hidden; border-block: 1px solid var(--line); background: rgba(242,240,236,.35);
   padding: 14px 0; margin: clamp(28px, 5vw, 64px) 0; direction: ltr; }
 .mf-run__track { display: flex; width: max-content; gap: 0; animation: mf-run 34s linear infinite; }
 .mf-run__track > span { font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
@@ -143,5 +143,5 @@ body.v2work .card { animation: mf-glow 6.5s ease-in-out infinite; }
 body.v2work .card:nth-child(3n+2) { animation-delay: -2.2s; }
 body.v2work .card:nth-child(3n)   { animation-delay: -4.4s; }
 @media (prefers-reduced-motion: reduce) {
-  body.v2work .card { animation: none; box-shadow: 0 0 0 1px rgba(179,17,28,.30), 0 0 14px rgba(179,17,28,.16); }
+  body.v2work .card { animation: none; box-shadow: 0 0 0 1px rgba(242,240,236,.30), 0 0 14px rgba(242,240,236,.16); }
 }
