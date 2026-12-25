@@ -64,3 +64,11 @@
 .panel-foot .pf-line { flex: 1; height: 1px; background: currentColor; opacity: .5; }
 .panel-foot .pf-star { font-size: 14px; letter-spacing: 0; }
 @media (max-width: 760px) { .panel-foot { display: none; } }
+
+/* phones: keep the floating assistant badge off the content, and keep the
+   watermark numeral inside the frame instead of cropping at the edge */
+@media (max-width: 760px) {
+  #track .wrap.panel { padding-block-end: 96px; }
+  .panel-orn .po-num { inset-block-start: 10px; inset-inline-end: 14px; font-size: 132px; opacity: .06; }
+  .panel-orn .po-star { display: none; }
+}
