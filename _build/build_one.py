@@ -14,8 +14,8 @@ CSP_UNION=("default-src 'none'; img-src 'self' blob: data:; "
  "connect-src 'self' blob: https://rgakboerwjsqhogdkevo.supabase.co; "
  "form-action 'none'; base-uri 'none'; frame-ancestors 'none'; worker-src 'self' blob:")
 idx=re.sub(r'content="default-src[^"]*"', 'content="'+CSP_UNION+'"', idx, count=1)
-work=body_inner('work.html')
-tools=body_inner('tools.html')
+work=body_inner('_build/work-src.html')
+tools=body_inner('_build/tools-src.html')
 
 # unique ids across the merged document
 work=work.replace('id="bgVideo"','id="bgVideoW"')
@@ -32,8 +32,8 @@ if _mark and _band:
 work=work.replace("getElementById('bgVideo')","getElementById('bgVideoW')").replace('getElementById("bgVideo")','getElementById("bgVideoW")')
 work=work.replace('#bgVideo','#bgVideoW')
 
-css_work=prefix_selectors('\n'.join(styles('work.html')),'#sec-work')
-css_tools=prefix_selectors('\n'.join(styles('tools.html')),'#sec-tools')
+css_work=prefix_selectors('\n'.join(styles('_build/work-src.html')),'#sec-work')
+css_tools=prefix_selectors('\n'.join(styles('_build/tools-src.html')),'#sec-tools')
 
 override = """
 /* one page: the inner fixed navs and the duplicate footers come out, the

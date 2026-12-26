@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>/* tile transition: hide the body for the first frames only when a tile transition
+   is actually arriving, with a safety timer so the page can never stay hidden */
+(function(){try{var t=+sessionStorage.getItem('mmz:tiles')||0;if(t&&Date.now()-t<5000){document.documentElement.classList.add('mmz-entering');setTimeout(function(){document.documentElement.classList.remove('mmz-entering');},1500);}}catch(e){}})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>المساعد — مُمَيّز</title>
+<meta name="description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="مُمَيّز" />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:url" content="https://nasser-youssef.github.io/mumayyaz/assistant.html" />
+<link rel="canonical" href="https://nasser-youssef.github.io/mumayyaz/" />
+<meta property="og:title" content="المساعد — مُمَيّز" />
+<meta property="og:description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
+<meta property="og:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="مُمَيّز: كل شغل التصميم والملفات اللي محتاجه في مكان واحد" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="المساعد — مُمَيّز" />
+<meta name="twitter:description" content="المساعد: أدوات مدعومة بالـ AI بتشتغل ليك انت، باشتراك شهري. التصميم بيد مميز، والمساعد بيد الآلة." />
+<meta name="twitter:image" content="https://nasser-youssef.github.io/mumayyaz/assets/brand/og-card.jpg" />
+<style>
+  :root {
+    --bg: #B3111C; --deep: #7d0b13; --ink: #F2F0EC; --muted: rgba(242,240,236,.74);
+    --navy: #0B0B0B; --gold: #B3111C; --line: rgba(242,240,236,.18);
+    --sans: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+    line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: min(100% - 36px, 1080px); margin-inline: auto; }
+  .skip { position: absolute; inset-inline-start: -9999px; }
+  .skip:focus { inset-inline-start: 12px; top: 12px; background: var(--ink); color: var(--navy);
+    padding: 8px 14px; border-radius: 8px; z-index: 50; }
+
+  header.bar { position: sticky; top: 0; z-index: 30; background: rgba(242,240,236,.94);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+  .bar .row { display: flex; align-items: center; gap: 16px; padding: 10px 0; }
+  .brand img { height: 44px; width: auto; display: block; }
+  .bar nav { display: flex; gap: 16px; flex-wrap: wrap; margin-inline-start: auto; align-items: center; }
+  .bar nav a { text-decoration: none; font-size: 14.5px; color: var(--muted); }
+  .bar nav a:hover, .bar nav a[aria-current="page"] { color: var(--ink); }
+  .bar nav a.cta { background: var(--gold); color: var(--navy); font-weight: 700;
+    padding: 7px 15px; border-radius: 999px; }
+
+  main { padding: clamp(22px, 4vw, 46px) 0 70px; }
+  h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lede { font-size: clamp(15px, 1.7vw, 18px); color: var(--muted); max-width: 46ch; margin: 0 0 22px; }
+
+  .first { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 860px) { .first { grid-template-columns: 1.15fr .85fr; gap: 30px; } }
+
+  .start { background: rgba(11,11,11,.55); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; }
+  .start .price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; }
+  .start .price b { font-size: 22px; }
+  .start .price span { color: var(--muted); font-size: 14px; }
+  .start .note { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 12px 22px;
+    font-weight: 700; font-size: 15.5px; background: var(--gold); color: var(--navy); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-inline-start: 8px; }
+
+  .split { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 34px 0 0; }
+  @media (min-width: 720px) { .split { grid-template-columns: 1fr 1fr; } }
+  .half { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .half h2 { font-size: 16px; margin: 0 0 6px; letter-spacing: .01em; }
+  .half p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .half.hands h2 { color: var(--gold); }
+  .half.machine h2 { color: #8fd0ff; }
+
+  .does { margin: 34px 0 0; }
+  .does h2 { font-size: 20px; margin: 0 0 12px; }
+  .does ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .does ul { grid-template-columns: 1fr 1fr; } }
+  .does li { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .does li b { color: var(--gold); font-weight: 700; }
+  .does li small { display: block; color: var(--muted); font-size: 13px; }
+
+  .tiers { margin: 34px 0 0; }
+  .tiers h2 { font-size: 20px; margin: 0 0 6px; }
+  .tiers p.sub { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
+  .tier-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .tier-grid { grid-template-columns: repeat(3, 1fr); } }
+  .tier { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: rgba(11,11,11,.35); }
+  .tier h3 { margin: 0 0 4px; font-size: 16px; }
+  .tier .amt { font-size: 20px; font-weight: 700; color: var(--ink); }
+  .tier .amt small { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+  .tier ul { margin: 10px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: 14px; }
+
+  .honest { margin: 30px 0 0; border-inline-start: 3px solid var(--gold); padding-inline-start: 14px;
+    color: var(--muted); font-size: 14.5px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: 14px; }
+  footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+
+  /* ---- light-field language, same as the hero, work and tools ---- */
+  :root { --bg:#F2F0EC; --deep:#EDEAE3; --ink:#0B0B0B; --muted:#6E6459; --navy:#0B0B0B; --gold:#B3111C;
+    --line:rgba(19,19,19,.16); --mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  body { background:
+      radial-gradient(900px 520px at 88% -12%, rgba(242,240,236,.05), transparent 62%),
+      radial-gradient(760px 480px at 4% -6%, rgba(19,19,19,.035), transparent 70%),
+      var(--bg); color: var(--ink); }
+  header.bar { background: rgba(242,240,236,.82); border-bottom-color: rgba(19,19,19,.12); }
+  .bar nav a { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    direction: ltr; color: var(--ink); border: 1px solid rgba(19,19,19,.22); background: rgba(242,240,236,.55);
+    padding: 8px 15px; border-radius: 999px; text-decoration: none; }
+  .bar nav a:hover, .bar nav a[aria-current="page"] { border-color: #0B0B0B; background: #F2F0EC; color: #0B0B0B; }
+  .bar nav a.cta { background: #0B0B0B; color: #F2F0EC; border-color: #0B0B0B; }
+  .skip:focus { background: #0B0B0B; color: #F2F0EC; }
+  h1 { font-size: clamp(34px, 6vw, 72px); line-height: 1.08; letter-spacing: -.02em; }
+  .start, .tier { background: #F2F0EC; border-color: rgba(19,19,19,.12);
+    box-shadow: 0 18px 40px -34px rgba(19,19,19,.55); }
+  .btn { background: #0B0B0B; color: #F2F0EC; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(19,19,19,.22); }
+  .half, .does li { border-color: rgba(19,19,19,.12); }
+  .half.machine h2 { color: #6E6459; }
+  .micro { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); direction: ltr; text-align: left; margin: 16px 0 0; }
+  /* the plan card drops to the headline's baseline instead of floating at the top */
+  .first { align-items: end; }
+  .start { align-self: end; }
+  @media (max-width: 760px) {
+    .first { align-items: start; }
+    .bar .row { flex-wrap: nowrap; gap: 8px; }
+    .bar nav { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+    .bar nav::-webkit-scrollbar { display: none; }
+    .bar nav a[href$="#contact"]:not(.cta), .bar nav a[href$="#services"] { display: none; }
+    .bar nav a { font-size: 9.5px; padding: 7px 11px; white-space: nowrap; flex: none; }
+  }
+  /* nothing may be cut at the narrowest phones: drop one pill per step */
+  @media (max-width: 430px) { .bar nav a[href$="./work.html"] { display: none; } }
+  @media (max-width: 350px) { .bar nav a[href$="./tools.html"] { display: none; } }
+  .mmz-me { margin: 12px 0 0; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    justify-content: flex-end; /* the assistant launcher owns the bottom-left corner */
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; direction: ltr; }
+  .mmz-me a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; opacity: .78; }
+  .mmz-me a:hover { opacity: 1; }
+  .foot .mmz-me, footer .mmz-me { flex: 1 1 100%; }
+</style>
+    <link rel="stylesheet" href="assets/v2-skin.css" />
+<style id="v2felt">
+  /* tools.html / assistant.html — the 3d-character-studio composition: one mascot
+     alone on the field, a small mono line over a big headline, small pills under it,
+     and the mascot leaning toward the pointer. Palette stays ours. */
+  body.v2felt { background: var(--field); }
+  body.v2felt header.bar { position: fixed; inset-inline: 0; top: 0; }
+  body.v2felt main { padding-top: clamp(84px, 9vw, 104px); }
+  .fl-stage { position: relative; text-align: center; padding: clamp(8px, 2vw, 22px) 0 clamp(26px, 4vw, 46px); }
+  .fl-mascot { display: block; margin: 0 auto clamp(6px, 1.6vw, 16px);
+    width: min(30vw, 260px); height: auto; transform-style: preserve-3d;
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+    transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 26px 40px rgba(19,19,19,.14)); }
+  .fl-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--dim); direction: ltr; margin: 0 0 14px; }
+  body.v2felt h1 { margin: 0 auto clamp(10px, 1.6vw, 16px); max-width: 22ch; text-wrap: balance;
+    font-size: clamp(34px, 6vw, 76px); line-height: 1.04; letter-spacing: -.025em; }
+  body.v2felt h1 em { color: var(--red); font-style: normal; }
+  body.v2felt .lede { margin: 0 auto 18px; max-width: 46ch; color: var(--muted);
+    font-size: clamp(14.5px, 1.6vw, 17px); }
+  .fl-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 clamp(18px, 3vw, 30px); }
+  .fl-pills a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: #F2F0EC; color: var(--ink); border: 1px solid rgba(19,19,19,.14); border-radius: 999px;
+    padding: 9px 18px; font-size: 13.5px; font-weight: 600; white-space: nowrap;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+  .fl-pills a:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); transform: translateY(-1px); }
+  .fl-pills a.solid { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .fl-pills a.solid:hover { background: #000; }
+  .fl-pills a.ghost { background: transparent; border-color: rgba(19,19,19,.24); }
+  body.v2felt .micro-row { max-width: 720px; margin-inline: auto; }
+  body.v2felt .privacy { display: inline-flex; margin: 0 auto 18px; }
+  /* the content under the stage: hairline surfaces, no shadows */
+  body.v2felt .grid { gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  body.v2felt .tool { border: 0; border-radius: 0; box-shadow: none; background: var(--field); padding: clamp(18px, 2.4vw, 28px); }
+  body.v2felt .tool:hover { background: #F2F0EC; }
+  body.v2felt .tool h2 { font-size: clamp(17px, 1.9vw, 21px); }
+  body.v2felt .tool h2 svg { stroke: var(--red); }
+  body.v2felt .grid > .group { background: var(--field-2); border-bottom: 1px solid var(--line); margin: 0;
+    padding: 10px clamp(18px, 2.4vw, 28px); font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--dim); }
+  body.v2felt input[type=file], body.v2felt select, body.v2felt input[type=text],
+  body.v2felt input[type=number] { border-radius: 3px; border-color: var(--line); }
+  body.v2felt button.go { border-radius: 999px; background: var(--ink); }
+  body.v2felt .result { border-radius: 3px; }
+  /* assistant surfaces */
+  body.v2felt .start, body.v2felt .tier, body.v2felt .half, body.v2felt .does li {
+    border-radius: 3px; background: #F2F0EC; border-color: var(--line); box-shadow: none; }
+  body.v2felt .half.hands h2, body.v2felt .half.machine h2 { color: var(--red); }
+  body.v2felt .does li b { color: var(--red); }
+  body.v2felt .btn { border-radius: 999px; background: var(--ink); color: var(--cream); }
+  body.v2felt .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px; margin: clamp(34px, 5vw, 60px) 0 clamp(18px, 2.6vw, 28px); }
+  body.v2felt .sec-head h2 { margin: 0; font-size: clamp(22px, 3vw, 36px); letter-spacing: -.015em; }
+  body.v2felt .sec-head .idx { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--dim); direction: ltr; }
+  body.v2felt .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(19,19,19,.24); }
+  body.v2felt footer { border-top: 1px solid var(--line); margin-top: clamp(28px, 4vw, 52px); }
+  @media (max-width: 760px) {
+    .fl-mascot { width: min(46vw, 190px); }
+    body.v2felt h1 { font-size: clamp(30px, 9vw, 44px); }
+    body.v2felt .nav-home, body.v2felt .nav-svc, body.v2felt .nav-contact { display: none; }
+  }
+  /* on the narrowest phones keep two links so the bar is never empty */
+  @media (max-width: 430px) { body.v2felt .nav { gap: 4px; } body.v2felt .nav a { padding-inline: 9px; font-size: 11px; } }
+</style>
+<link rel="stylesheet" href="assets/mf.css" />
+<link rel="stylesheet" href="assets/asme.css" />
+<link rel="stylesheet" href="assets/ornament.css" />
+<link rel="stylesheet" href="assets/fonts/helvetica.css" />
+</head>
+<body class="v2 v2felt v2assist">
+<div class="mf-wash" aria-hidden="true"></div>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <section class="hero3d">
+  <video class="bg3d" muted playsinline autoplay loop preload="auto" poster="assets/brand/3d/their-3d-poster.jpg" src="assets/brand/3d/character-1080.mp4" aria-hidden="true"></video>
+  <nav>
+    <a class="logo" href="./"><span class="t">مُمَيّز®</span><span class="s">&#10035;&#65038;</span></a>
+    <div class="links" dir="ltr"><a href="./work.html">Work</a>, <a href="./tools.html">Tools</a>, <a href="./assistant.html">Assistant</a>, <a href="./#services">Services</a></div>
+    <a href="./#contact" class="cta">تواصل</a>
+    <button class="burger" id="bb3" aria-label="القائمة"><i></i><i></i><i></i></button>
+  </nav>
+  <div id="ov3"><a href="./work.html">Work</a><a href="./tools.html">Tools</a><a href="./assistant.html">Assistant</a><a href="./#services">Services</a><a href="./#contact" class="u">تواصل</a></div>
+  <div class="orn orn-frame" aria-hidden="true"></div><div class="orn orn-dots" aria-hidden="true"></div>
+  <div class="box">
+    <p class="intro">المساعد بيشتغل على شغلك انت — انت بتقود، وهو بينفّذ</p>
+    <p id="tw3"><span id="txt3"></span><span class="cur" id="cur3"></span></p>
+    <div class="pills" id="pills3"><a class="pill" href="./#contact">اطلب المساعد</a><a class="pill" href="./tools.html">شوف الأدوات</a><a class="pill" href="#tiers-h">الباقات</a><a class="pill o" href="./#contact"><span>كلمنا: <u>nassernaser2418514@gmail.com</u></span></a></div>
+  </div>
+</section>
+
+  <div class="split reveal">
+    <div class="half hands">
+      <h2>التصميم بيده</h2>
+      <p>كل تصميم على الموقع ده handmade، من غير <bdi dir="ltr">AI</bdi>. بيده، على مقاسك.</p>
+    </div>
+    <div class="half machine">
+      <h2>المساعد بيد الآلة</h2>
+      <p>ده الجزء اللي بتستخدم فيه <bdi dir="ltr">AI</bdi> بنفسك: أدوات بتشتغل ليك، جوه المتصفح، باشتراك شهري.</p>
+    </div>
+  </div>
+
+  <div class="sec-head reveal">
+    <h2 id="does-h">بيعمل إيه</h2>
+    <span class="idx">01 · DOES</span>
+  </div>
+  <section class="does reveal" aria-labelledby="does-h">
+    <ul>
+      <li><span><b>يرتّب النص</b><small>يجيب الفكرة في سطور قصيرة، ويظبط العنوان.</small><small class="ex">مثال: نص طويل عن خدمة → عنوان، وسطرين يقولوا الفكرة.</small><small class="mono">TEXT · TITLE · SUMMARY</small></span></li>
+      <li><span><b>يعدّل الصور</b><small>يشيل الخلفية، يحسّن الصورة، ويطلعها PNG نضيف.</small><small class="ex">مثال: صورة 200×150 → تكبير ×4 وضغطها قبل ما ترفعها.</small><small class="mono">IMAGE · UPSCALE · COMPRESS</small></span></li>
+      <li><span><b>يجهّز العروض</b><small>عرض من صفحتين لخمسة، من نصك انت.</small><small class="ex">مثال: نصك انت → عرض من صفحتين لخمسة، بنفس ترتيب أفكارك.</small><small class="mono">TEXT → DECK</small></span></li>
+      <li><span><b>يجاوب على شغل</b><small>أسئلة سريعة عن الملفات والمقاسات والطباعة.</small><small class="ex">مثال: تسأل عن مقاس الطباعة أو PDF مقابل صورة → جواب مباشر.</small><small class="mono">ASK · ANSWER</small></span></li>
+    </ul>
+  </section>
+
+  <div class="sec-head reveal">
+    <h2 id="tiers-h">الباقات</h2>
+    <span class="idx">02 · PLANS</span>
+  </div>
+  <section class="tiers reveal" aria-labelledby="tiers-h">
+    <p class="sub">التلات باقات جاهزة، والأرقام بتتحط قبل الإطلاق.</p>
+    <div class="tier-grid">
+      <div class="tier">
+        <h3>أساسي</h3>
+        <p class="amt"><small>شهريًا</small></p>
+        <ul><li>أدوات الصور</li><li>ترتيب النص</li></ul>
+      </div>
+      <div class="tier">
+        <h3>شغل</h3>
+        <p class="amt"><small>شهريًا</small></p>
+        <ul><li>كل أدوات الأساسي</li><li>تجهيز العروض</li><li>معاينة على منتج</li></ul>
+      </div>
+      <div class="tier">
+        <h3>مميز</h3>
+        <p class="amt"><small>شهريًا</small></p>
+        <ul><li>كل حاجة في شغل</li><li>نقد التصميم</li><li>أولوية في الرد</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="honest reveal">اللي مش هيشتغل مش هنكتبه. كل أداة على الموقع بتشتغل في متصفحك، ومفيش ملف بيطلع من جهازك.</p>
+</main>
+
+<div class="mf-run" aria-hidden="true"><div class="mf-run__track"><span>مُمَيّز</span><span><b>·</b></span><span>فيديو</span><span><b>·</b></span><span>تصميم</span><span><b>·</b></span><span>عروض</span><span><b>·</b></span><span>تقارير</span><span><b>·</b></span><span>تعليمي</span><span><b>·</b></span><span>صفحات</span><span><b>·</b></span><span>مُمَيّز</span><span><b>·</b></span><span>فيديو</span><span><b>·</b></span><span>تصميم</span><span><b>·</b></span><span>عروض</span><span><b>·</b></span><span>تقارير</span><span><b>·</b></span><span>تعليمي</span><span><b>·</b></span><span>صفحات</span><span><b>·</b></span></div></div>
+<div class="wrap orn-rule" aria-hidden="true"><span>&#10035;&#65038;</span></div>
+<footer>
+  <div class="wrap">
+    <p>مُمَيّز — الزقازيق، مصر. <a href="./#contact">اطلب شغلك</a></p>
+    <p class="mmz-me">
+      <a href="https://github.com/nasser-youssef" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nasser-yousef-092498308/" rel="me noopener" target="_blank">LinkedIn</a>
+    </p>
+  </div>
+</footer>
+<script src="assets/tiles.js" defer></script>
+<script>
+(function(){
+  var m = document.querySelector('.fl-mascot');
+  var stage = document.querySelector('.fl-stage');
+  if (!m || !stage) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
+  var raf = null, tx = 0, ty = 0;
+  function apply() { raf = null; m.style.setProperty('--rx', tx.toFixed(2) + 'deg'); m.style.setProperty('--ry', ty.toFixed(2) + 'deg'); }
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    tx = -ny * 7; ty = nx * 10;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(apply); });
+})();
+</script>
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  document.documentElement.classList.add('v2js');
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('mfBurger'), o=document.getElementById('mfOv');
+  if(b&&o){b.addEventListener('click',function(){var open=b.classList.toggle('open');o.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false');document.body.style.overflow=open?'hidden':'';});}
+  var v=document.querySelector('.mf-bg');
+  if(v){
+    try{v.currentTime=0.04;}catch(e){}
+    if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var prevX=null,target=0,seeking=false,S=0.8;
+      function seek(){if(!v.duration||seeking)return;if(Math.abs(v.currentTime-target)<0.01)return;seeking=true;v.currentTime=target;}
+      v.addEventListener('seeked',function(){seeking=false;seek();});
+      window.addEventListener('mousemove',function(e){if(prevX===null){prevX=e.clientX;return;}var d=e.clientX-prevX;prevX=e.clientX;if(!v.duration)return;target=Math.max(0,Math.min(v.duration,target+(d/window.innerWidth)*S*v.duration));seek();});
+    }
+  }
+})();
+</script>
+<style id="mf-page">
+  body.v2felt .fl-stage { min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+    padding-top: 84px; }
+  body.v2felt main { padding-top: 0; }
+</style>
+<style>body.v2felt .fl-mascot { position: relative; z-index: 2; }
+@media (max-width: 767px) { body.v2felt .mf-bg { display: none; } }
+</style>
+<script src="assets/mf.js" defer></script>
+<style id="mf-assist">
+  .does .ex { color: var(--ink) !important; }
+  .does .mono { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--dim) !important; direction: ltr; }
+  body.mf-motion .mf-enter > .mf-intro { opacity: 1; animation: none; }
+</style>
+<style id="mf-bgstyle">body.v2felt .mf-bg { opacity: .40; object-position: 70% center; }
+  @media (max-width: 767px) { body.v2felt .mf-bg { opacity: .26; } }</style>
+<style id="mf-vt">
+  /* a single title identity per page so the headlines morph into each other */
+  .hero h1, .asme-mark, .fl-stage h1 { view-transition-name: mmz-title; }
+</style>
+<style id="felt3d-source">
+  /* ---- 3d-character-studio.html, their own code ---- */
+  .hero3d { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 20px 48px; overflow: hidden;
+    background: radial-gradient(ellipse at 75% 40%, #e8173c 0%, #c4002a 45%, #8c0020 100%); color: #F2F0EC; }
+  .hero3d a { color: inherit; text-decoration: none; }
+  .hero3d .bg3d { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 70% center; }
+  .hero3d nav { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex;
+    justify-content: space-between; align-items: center; padding: 16px 20px; }
+  .hero3d .logo { display: flex; gap: 12px; align-items: center; }
+  .hero3d .logo .t { font-size: 21px; letter-spacing: -0.025em; }
+  .hero3d .logo .s { font-size: 25px; user-select: none; letter-spacing: -0.02em; }
+  .hero3d .links, .hero3d .cta { display: none; font-size: 23px; }
+  .hero3d .links a, .hero3d .cta { transition: opacity .2s; }
+  .hero3d .links a:hover, .hero3d .cta:hover { opacity: .6; }
+  .hero3d .cta { text-decoration: underline; text-underline-offset: 2px; }
+  .hero3d .burger { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column;
+    gap: 5px; padding: 4px; }
+  .hero3d .burger i { display: block; width: 24px; height: 2px; background: #F2F0EC; transition: all .3s; }
+  .hero3d .burger.open i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hero3d .burger.open i:nth-child(2) { opacity: 0; }
+  .hero3d .burger.open i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .hero3d #ov3 { position: absolute; inset: 0; z-index: 9; background: rgba(0,0,0,.9);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column;
+    justify-content: center; gap: 32px; padding: 0 32px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .hero3d #ov3.open { opacity: 1; pointer-events: auto; }
+  .hero3d #ov3 a { font-size: 32px; font-weight: 500; }
+  .hero3d #ov3 a.u { text-decoration: underline; }
+  .hero3d .box { max-width: 36rem; position: relative; z-index: 10; }
+  .hero3d .intro { pointer-events: none; user-select: none; margin-bottom: 20px;
+    font-size: clamp(18px,4vw,26px); line-height: 1.3; font-weight: 400; filter: blur(4px); }
+  .hero3d #tw3 { margin-bottom: 20px; font-size: clamp(18px,4vw,26px); line-height: 1.35; min-height: 54px; }
+  .hero3d .cur { display: inline-block; width: 2px; height: 1.1em; background: #F2F0EC;
+    vertical-align: middle; margin-left: 2px; animation: blink3 1s step-end infinite; }
+  @keyframes blink3 { 0%,100% { opacity: 1 } 50% { opacity: 0 } }
+  .hero3d .pills { display: flex; flex-wrap: wrap; row-gap: 4px; opacity: 0; transform: translateY(8px);
+    transition: opacity .4s ease, transform .4s ease; }
+  .hero3d .pills.show { opacity: 1; transform: none; }
+  .hero3d .pill { display: inline-flex; align-items: center; justify-content: center; font: inherit;
+    cursor: pointer; background: #F2F0EC; color: #000; border: 1px solid rgba(0,0,0,.1); border-radius: 9999px;
+    font-size: 13px; padding: .3em 16px; margin: 0 .2em .4em; white-space: nowrap; text-decoration: none;
+    transition: background-color .2s, color .2s, border-color .2s; }
+  .hero3d .pill:hover { background: #000; color: #F2F0EC; }
+  .hero3d .pill.o { background: transparent; color: #F2F0EC; border-color: #F2F0EC; gap: 8px; }
+  .hero3d .pill.o:hover { background: #F2F0EC; color: #000; }
+  .hero3d .pill.o u { text-underline-offset: 1px; }
+  @media (min-width: 640px) {
+    .hero3d nav { padding: 20px 32px; }
+    .hero3d .logo .t { font-size: 26px; } .hero3d .logo .s { font-size: 30px; }
+    .hero3d { padding-left: 32px; padding-right: 32px; }
+    .hero3d .intro, .hero3d #tw3 { margin-bottom: 24px; }
+    .hero3d .pill { font-size: 15px; padding: .3em 20px; }
+    .hero3d .pill.o { gap: 12px; }
+  }
+  @media (min-width: 768px) {
+    .hero3d .links, .hero3d .cta { display: block; } .hero3d .burger, .hero3d #ov3 { display: none; }
+    .hero3d { justify-content: center; padding-bottom: 0; padding-left: 40px; padding-right: 40px; }
+  }
+</style>
+<script>
+  (function () {
+    var bb = document.getElementById('bb3'), ov = document.getElementById('ov3');
+    if (bb) bb.onclick = function () { bb.classList.toggle('open'); ov.classList.toggle('open'); };
+    var full = "ارفع شغلك، والمساعد يرتّب النص، يعدّل الصور، ويجهّز العروض.";
+    var txt = document.getElementById('txt3'), cur = document.getElementById('cur3'), i = 0;
+    setTimeout(function () {
+      var iv = setInterval(function () {
+        i++; txt.textContent = full.slice(0, i);
+        if (i >= full.length) { clearInterval(iv); cur.style.display = 'none'; }
+      }, 38);
+    }, 600);
+    setTimeout(function () { document.getElementById('pills3').classList.add('show'); }, 400);
+  })();
+</script>
+<style id="skip-fix">.skip{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;left:0 !important;right:auto !important;inset-inline-start:0 !important}.skip:focus{width:auto;height:auto;clip-path:none;margin:0;padding:8px 14px;z-index:99}</style>
+</body>
+</html>

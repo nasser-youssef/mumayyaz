@@ -142,3 +142,10 @@ body.mmz-black #contact .reach-btn:hover { border-color: rgba(242,240,236,.42); 
 .hero .typewriter-text, #sec-work .typewriter-text { color: #F2F0EC !important; }
 .hero .cursor, #sec-work .cursor { background: #F2F0EC !important; }
 .hero .pill-outline, .hero .pill-outline .email-link { color: #F2F0EC; border-color: rgba(242,240,236,.35); }
+
+/* the retro panel's nav sits over his own posters now, so it goes cream like the copy */
+#sec-work .nav a, #sec-work .nav .logo-text, #sec-work .nav .logo-star, #sec-work .nav .sep,
+#sec-work .nav .nav-cta { color: #F2F0EC !important; }
+#sec-work .nav a:hover { opacity: .72; }
+#sec-work .nav { text-shadow: 0 1px 12px rgba(11,11,11,.75); }
+#sec-work .nav a[aria-current], #sec-work .nav .nav-links a[aria-current="page"] { color: #F2F0EC !important; }

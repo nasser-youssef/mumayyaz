@@ -67,7 +67,7 @@ def styles(fn):
     return re.findall(r'<style[^>]*>(.*?)</style>', src, re.S)
 
 if __name__=='__main__':
-    css='\n'.join(styles('work.html'))
+    css='\n'.join(styles('_build/work-src.html'))
     out=prefix_selectors(css,'#sec-work')
     open('/tmp/wtest.css','w').write(out)
     print(out[:600]); print('...len',len(out))
