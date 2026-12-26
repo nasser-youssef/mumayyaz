@@ -84,7 +84,17 @@ for old,new in [('./work.html','#sec-work'),('./tools.html','#sec-tools'),('./as
 
 css_asst=css_tools.replace('#sec-tools','#sec-assistant')
 override += '''
-#sec-work { overflow: visible !important; height: auto !important; }
+#sec-work { height: 100dvh !important; overflow-y: auto !important; overflow-x: hidden !important; }
+#track .wrap.panel { overflow-y: auto !important; }
+#sec-work .filters { position: sticky !important; top: 0 !important; z-index: 30 !important;
+  background: #F2F0EC !important; backdrop-filter: none !important;
+  padding-top: 58px !important; padding-bottom: 12px !important; }
+#sec-work .filters .strip { background: transparent !important; }
+#sec-work .stage { padding-top: 0 !important; }
+#sec-work { padding-top: 0 !important; }
+#sec-work .stage { margin-top: 0 !important; }
+#sec-work .filters::after { content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: rgba(19,19,19,.14); }
+#track #manifesto.wrap.panel, #track #services.wrap.panel, #track #process.wrap.panel, #track #contact.wrap.panel { justify-content: safe center !important; }
 #sec-work .scene, #sec-work .stage, #sec-work .wall { height: auto !important; min-height: 0 !important; display: block !important; }
 #sec-work .mmz-mark { font-size: min(17vw, 230px); }
 #sec-work .mmz-mark-wrap { margin: 0 0 18px; }

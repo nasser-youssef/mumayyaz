@@ -697,7 +697,17 @@
 #sec-tools .hero3d { min-height: 88vh; }
 .mmz-sec { scroll-margin-top: 8px; }
 
-#sec-work { overflow: visible !important; height: auto !important; }
+#sec-work { height: 100dvh !important; overflow-y: auto !important; overflow-x: hidden !important; }
+#track .wrap.panel { overflow-y: auto !important; }
+#sec-work .filters { position: sticky !important; top: 0 !important; z-index: 30 !important;
+  background: #F2F0EC !important; backdrop-filter: none !important;
+  padding-top: 58px !important; padding-bottom: 12px !important; }
+#sec-work .filters .strip { background: transparent !important; }
+#sec-work .stage { padding-top: 0 !important; }
+#sec-work { padding-top: 0 !important; }
+#sec-work .stage { margin-top: 0 !important; }
+#sec-work .filters::after { content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: rgba(19,19,19,.14); }
+#track #manifesto.wrap.panel, #track #services.wrap.panel, #track #process.wrap.panel, #track #contact.wrap.panel { justify-content: safe center !important; }
 #sec-work .scene, #sec-work .stage, #sec-work .wall { height: auto !important; min-height: 0 !important; display: block !important; }
 #sec-work .mmz-mark { font-size: min(17vw, 230px); }
 #sec-work .mmz-mark-wrap { margin: 0 0 18px; }
@@ -1492,7 +1502,7 @@ html, body { height: 100%; overflow: hidden; }
 </section>
 <section id="sec-tools" class="mmz-sec panel v2 v2felt v2tools" aria-label="الأدوات">
 <div class="mf-wash" aria-hidden="true"></div>
-<a class="skip" href="#main">تخطَّ إلى الأدوات</a>
+<a class="skip" href="#sec-tools">تخطَّ إلى الأدوات</a>
   <section class="hero3d">
   <video class="bg3d" muted playsinline autoplay loop preload="auto" poster="assets/brand/3d/their-3d-poster.jpg" src="assets/brand/3d/character-1080.mp4" aria-hidden="true"></video>
   <nav>
