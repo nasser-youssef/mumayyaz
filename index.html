@@ -777,9 +777,11 @@ html, body { height: 100%; overflow: hidden; }
   </nav>
 
   <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center -translate-y-[20%]">
-    <h1 dir="ltr" class="asme-mark-font text-5xl md:text-6xl lg:text-7xl text-white mb-8 tracking-tight">
-      Built by hand, for you.
-    </h1>
+    <div class="blurred-label" aria-hidden="true">
+      <span>مُمَيّز® — كل حاجة بتتعمل بإيد،</span><br>
+      <span>من غير قوالب، ومن غير AI</span>
+    </div>
+    <p class="typewriter-text" id="typewriterText"></p>
 
     <div class="w-full max-w-xl space-y-4">
       <form id="heroForm" novalidate class="liquid-glass rounded-full pl-6 pr-2 py-2 flex items-center gap-3">
@@ -793,8 +795,11 @@ html, body { height: 100%; overflow: hidden; }
 
       <p class="text-white text-sm leading-relaxed px-4">سيب إيميلك والفريق يرد عليك. مفيش رسايل تسويق، وبريف كامل لو حبيت.</p>
 
-      <div class="flex justify-center">
-        <a href="#manifesto" class="liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium hover:bg-white/5 transition-colors">البيان</a>
+      <div class="action-buttons" id="actionButtons">
+        <a class="pill" href="#gallery">شوف النماذج</a>
+        <a class="pill" href="#sec-tools">الأدوات</a>
+        <a class="pill" href="#sec-assistant">المساعد</a>
+        <a class="pill" href="#services">الخدمات</a>
       </div>
     </div>
   </div>
@@ -939,25 +944,7 @@ html, body { height: 100%; overflow: hidden; }
 <div class="scene portal">
 
   <main class="stage wrap">
-    <section class="hero" id="hero">
-      <div class="orn orn-frame" aria-hidden="true"></div><div class="orn orn-grid" aria-hidden="true"></div>
-      <div class="hero-content">
-        <div class="blurred-label" aria-hidden="true">
-          <span>مُمَيّز® — كل حاجة بتتعمل بإيد،</span><br>
-          <span>من غير قوالب، ومن غير AI</span>
-        </div>
-        <p class="typewriter-text" id="typewriterText"></p>
-        <div class="action-buttons" id="actionButtons">
-          <a class="pill" href="#gallery">شوف النماذج</a>
-          <a class="pill" href="#sec-tools">الأدوات</a>
-          <a class="pill" href="#sec-assistant">المساعد</a>
-          <a class="pill" href="./#services">الخدمات</a>
-          <a class="pill-outline" href="mailto:nassernaser2418514@gmail.com">
-            <span>كلمنا: <span class="email-link">nassernaser2418514@gmail.com</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
+    
 
     <div class="filters">
       

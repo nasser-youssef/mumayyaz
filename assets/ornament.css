@@ -149,3 +149,19 @@ body.mmz-black #contact .reach-btn:hover { border-color: rgba(242,240,236,.42); 
 #sec-work .nav a:hover { opacity: .72; }
 #sec-work .nav { text-shadow: 0 1px 12px rgba(11,11,11,.75); }
 #sec-work .nav a[aria-current], #sec-work .nav .nav-links a[aria-current="page"] { color: #F2F0EC !important; }
+
+/* one opening screen: the retro hero's copy now lives in the first panel */
+#top .blurred-label { filter: blur(7px); opacity: .32; color: #F2F0EC; user-select: none; pointer-events: none;
+  font-size: clamp(24px, 3.6vw, 40px); line-height: 1.25; margin: 0 0 16px; }
+#top .typewriter-text { color: #F2F0EC; margin: 0 0 22px; max-width: 24ch;
+  font-size: clamp(20px, 3vw, 32px); line-height: 1.5; font-weight: 600; }
+#top .cursor { display: inline-block; width: 2px; height: 1.05em; background: #F2F0EC; margin-inline-start: 2px;
+  vertical-align: -2px; animation: mmzBlink 1s steps(1) infinite; }
+@keyframes mmzBlink { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
+#top .action-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+#top .action-buttons.visible { opacity: 1; transform: translateY(0); }
+#top .pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px;
+  background: #F2F0EC; color: #0B0B0B; font-size: 14px; padding: .5em 18px; text-decoration: none;
+  transition: background .2s, color .2s; }
+#top .pill:hover { background: #0B0B0B; color: #F2F0EC; }
