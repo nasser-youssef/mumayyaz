@@ -158,7 +158,7 @@ track_js = """
   /* their retro clip is scrubbed by the pointer, so on a device with no pointer
      it would sit on its first frame; there it plays on its own instead */
   var wv = document.getElementById('bgVideoW');
-  if (wv && window.matchMedia('(hover: none)').matches) {
+  if (wv && wv.play && window.matchMedia('(hover: none)').matches) {
     wv.autoplay = true; wv.loop = true; wv.muted = true;
     var pr = wv.play(); if (pr && pr.catch) pr.catch(function () {});
   }
