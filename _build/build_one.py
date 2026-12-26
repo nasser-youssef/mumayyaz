@@ -92,6 +92,19 @@ override += '''
 #sec-work .filters .strip { background: transparent !important; }
 #sec-work .stage { padding-top: 0 !important; }
 #sec-work { padding-top: 0 !important; }
+/* the band gives its height back once you are inside the grid */
+#sec-work .mmz-mark { transition: font-size .3s cubic-bezier(.2,.8,.2,1); }
+#sec-work.mmz-in .mmz-mark { font-size: min(6.4vw, 86px) !important; }
+#sec-work .mmz-mark-wrap { transition: margin-block-end .3s cubic-bezier(.2,.8,.2,1); }
+#sec-work.mmz-in .mmz-mark-wrap { margin-block-end: 4px !important; }
+/* the tail after the last row */
+#sec-work .orn-rule { display: none !important; }
+#sec-work .stage { padding-bottom: 28px !important; }
+#sec-work .grid { padding-bottom: 0 !important; margin-bottom: 20px !important; }
+#sec-work { padding-bottom: 0 !important; }
+/* the chip row starts flush; the overflow edge fades instead of slicing a chip */
+#sec-work .strip { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
 #sec-work .stage { margin-top: 0 !important; }
 #sec-work .filters::after { content: ''; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: rgba(19,19,19,.14); }
 #track #manifesto.wrap.panel, #track #services.wrap.panel, #track #process.wrap.panel, #track #contact.wrap.panel { justify-content: safe center !important; }
@@ -189,6 +202,7 @@ if _f != -1:
     idx = idx[:_f] + '<footer class="panel">' + idx[_f+len('<footer>'):]
 idx = idx.replace('</head>', '<style id="track-css">' + track_css + '</style>\n</head>', 1)
 idx = idx.replace('</body>', track_js + '</body>', 1)
+idx = idx.replace('</body>', '<script>(function(){var w=document.getElementById("sec-work");if(!w)return;var on=false;w.addEventListener("scroll",function(){var s=w.scrollTop>40;if(s!==on){on=s;w.classList.toggle("mmz-in",s);}},{passive:true});})();</script></body>', 1)
 import re as _r2
 idx = _r2.sub(r'(<body[^>]*>)', r'\1<div id="track">', idx, count=1)
 _b = idx.rfind('</body>')
