@@ -1,0 +1,32 @@
+# Keeps the Supabase free-tier project from pausing after a week of inactivity.
+# Supabase pauses a free project that sees no activity for 7 days, and a paused
+# project makes the order form on the site fail silently. One row every 3 days
+# is enough to keep it awake.
+name: supabase keepalive
+
+on:
+  schedule:
+    - cron: '17 4 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write a heartbeat row
+        env:
+          SUPABASE_URL: https://rgakboerwjsqhogdkevo.supabase.co
+          # public anon key: the same one the site ships in assets/supabase-config.js.
+          # Row level security lets it insert into public.heartbeat and nothing else.
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJnYWtib2Vyd2pzcWhvZ2RrZXZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMDY4NzksImV4cCI6MjExMzU4Mjg3OX0.gLYHrlFfy5mfXQBNN6CBmHBJqSY829cYSG7gG2y2l74
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/hb.out -w '%{http_code}' -X POST "$SUPABASE_URL/rest/v1/heartbeat" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Prefer: return=minimal" \
+            -d "{\"note\":\"github-actions run $GITHUB_RUN_ID\"}")
+          echo "heartbeat insert: HTTP $code"
+          cat /tmp/hb.out || true
+          test "$code" = "201"
