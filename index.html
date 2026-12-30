@@ -705,6 +705,11 @@
 #sec-work .filters .strip { background: transparent !important; }
 #sec-work .stage { padding-top: 0 !important; }
 #sec-work { padding-top: 0 !important; }
+/* the file-type line under each service card: it sits on the dark panel, so it needs light,
+   and the old mono + letter-spacing split the Arabic letters apart */
+#services .service .s-note { color: rgba(242,240,236,.58) !important; font-family: var(--sans) !important;
+  letter-spacing: 0 !important; font-size: 12px !important; line-height: 1.55 !important; white-space: normal !important;
+  overflow-wrap: anywhere; }
 /* the band gives its height back once you are inside the grid */
 #sec-work .mmz-mark { transition: font-size .3s cubic-bezier(.2,.8,.2,1); }
 #sec-work.mmz-in .mmz-mark { font-size: min(6.4vw, 86px) !important; }
