@@ -393,6 +393,109 @@
     };
   }
 
+  /* ---------- image format conversion ---------- */
+  var FORMATS = {
+    'image/jpeg': { ext: '.jpg', label: 'JPG' },
+    'image/png': { ext: '.png', label: 'PNG' },
+    'image/webp': { ext: '.webp', label: 'WEBP' }
+  };
+
+  function looksHeic(file) {
+    var name = (file.name || '').toLowerCase();
+    return /^image\/hei[cf]/.test(file.type || '') || /\.(heic|heif)$/.test(name);
+  }
+
+  async function convertImage(file, options, onProgress) {
+    var target = options && options.format;
+    if (!FORMATS_OK(target)) { throw new Error('اختار صيغة الأول.'); }
+    var quality = (options && options.quality) || 0.9;
+    var maxDim = (options && options.maxDim) || 0;
+    if (onProgress) onProgress(0.1);
+    var source;
+    try {
+      source = await loadBitmap(file);
+    } catch (error) {
+      if (looksHeic(file)) {
+        throw new Error('المتصفح ده مش بيفك صور HEIC. حوّلها من الموبايل (مشاركة ← تصدير JPG) أو افتح الصفحة في Safari.');
+      }
+      throw error;
+    }
+    if (onProgress) onProgress(0.4);
+    var w = source.width || source.naturalWidth;
+    var h = source.height || source.naturalHeight;
+    if (maxDim && Math.max(w, h) > maxDim) {
+      var scale = maxDim / Math.max(w, h);
+      w = Math.max(1, Math.round(w * scale));
+      h = Math.max(1, Math.round(h * scale));
+    }
+    var canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    if (target === 'image/jpeg') { ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); }
+    ctx.drawImage(source, 0, 0, w, h);
+    if (source.close) { try { source.close(); } catch (e) {} }
+    if (onProgress) onProgress(0.7);
+    var blob = await canvasToBlob(canvas, target, target === 'image/png' ? undefined : quality);
+    if (!blob) { throw new Error('المتصفح مش قادر يطلع ' + FORMATS[target].label + '.'); }
+    if (onProgress) onProgress(1);
+    return {
+      blob: blob,
+      width: w,
+      height: h,
+      format: target,
+      name: file.name.replace(/\.[^.]+$/, '') + FORMATS[target].ext
+    };
+  }
+
+  function FORMATS_OK(target) { return !!(target && FORMATS[target]); }
+
+  /* ---------- QR ---------- */
+  function escapeWifi(value) {
+    return String(value || '').replace(/([\\;,:"])/g, '\\$1');
+  }
+
+  function wifiPayload(options) {
+    var ssid = (options && options.ssid || '').trim();
+    if (!ssid) { throw new Error('اكتب اسم الشبكة.'); }
+    var type = (options && options.security) || 'WPA';
+    var pass = (options && options.password || '');
+    if (type !== 'nopass' && !pass) { throw new Error('اكتب باسورد الشبكة، أو اختار شبكة مفتوحة.'); }
+    var out = 'WIFI:T:' + (type === 'nopass' ? 'nopass' : type) + ';S:' + escapeWifi(ssid) + ';';
+    if (type !== 'nopass') { out += 'P:' + escapeWifi(pass) + ';'; }
+    if (options && options.hidden) { out += 'H:true;'; }
+    return out + ';';
+  }
+
+  function qrMatrix(text, ecLevel) {
+    if (!text) { throw new Error('اكتب حاجة تتكتب في الكود.'); }
+    if (typeof global.qrcode !== 'function') { throw new Error('مكتبة الكود مش محمّلة.'); }
+    var qr = global.qrcode(0, ecLevel || 'M');
+    qr.addData(text);
+    qr.make();
+    return qr;
+  }
+
+  function drawQr(qr, canvas, options) {
+    var scale = (options && options.scale) || 8;
+    var quiet = (options && options.quiet != null ? options.quiet : 4);
+    var count = qr.getModuleCount();
+    var size = (count + quiet * 2) * scale;
+    canvas.width = size; canvas.height = size;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = (options && options.dark) || '#0B0B0B';
+    for (var r = 0; r < count; r++) {
+      for (var c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) {
+          ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+        }
+      }
+    }
+    return { size: size, modules: count };
+  }
+
   global.MM = {
     fmtBytes: fmtBytes,
     imagesToPdf: imagesToPdf,
@@ -403,6 +506,10 @@
     pdfToImages: pdfToImages,
     compressPdf: compressPdf,
     upscaleImage: upscaleImage,
+    convertImage: convertImage,
+    wifiPayload: wifiPayload,
+    qrMatrix: qrMatrix,
+    drawQr: drawQr,
     parseRanges: parseRanges,
     limits: { MAX_IMAGES: MAX_IMAGES, MAX_PAGES: MAX_PAGES, MAX_TOTAL_BYTES: MAX_TOTAL_BYTES }
   };
